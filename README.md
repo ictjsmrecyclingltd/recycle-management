@@ -47,7 +47,7 @@ git clone <repo-url> recycle-rangement
 cd recycle-rangement
 
 #### Install dependencies
-composer install
+
 
 #### Copy environment and configure
 cp .env.example .env
