@@ -93,6 +93,26 @@ class MediaHelper
         return $mediaUrl;
     }
 
+    public static function defaultCompanyMedia($mediaType = "Image", $resulation = "1:1", $mediaName = null)
+    {
+        $mediaUrl = self::defaultDemoMedia($mediaType, $resulation) ?? null;
+        if ((strtolower($mediaType) === "image" && isset($mediaName))) {
+            $replacements = ['&' => 'and', "'" => ''];
+
+            $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
+            $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
+            $mediaPath         = "uploads/icons/company/{$mediaFileName}.png";
+
+            $mediaPublicPath = public_path($mediaPath);
+
+            if (file_exists($mediaPublicPath)) {
+                $mediaUrl = asset($mediaPath);
+            }
+        }
+
+        return $mediaUrl;
+    }
+
     public static function defaultPlaceholderMedia($mediaType = "Image", $resulation = "1:1")
     {
         return self::defaultDemoMedia($mediaType, $resulation);

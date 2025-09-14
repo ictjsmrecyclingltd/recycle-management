@@ -95,14 +95,14 @@
                     Media
                 </BNavItem>
 
-                <BNavItem role="button" @click.prevent="toggleShowSubMenu('RecycleManagment')"
+                <BNavItem role="button" @click.prevent="toggleShowSubMenu('RecycleManager')"
                     class="d-flex justify-content-between align-items-center">
                     <FontAwesomeIcon icon="star" class="me-2" />
-                    Recycle Managment
-                    <FontAwesomeIcon :icon="isSubMenuVisible('RecycleManagment') ? 'chevron-up' : 'chevron-down'" />
+                    Recycle Manager
+                    <FontAwesomeIcon :icon="isSubMenuVisible('RecycleManager') ? 'chevron-up' : 'chevron-down'" />
                 </BNavItem>
 
-                <BCollapse :visible="isSubMenuVisible('RecycleManagment')" class="ms-3">
+                <BCollapse :visible="isSubMenuVisible('RecycleManager')" class="ms-3">
                     <BNav pills vertical>
 
                         <BNavItem href=""
@@ -232,7 +232,7 @@ const searchForm = reactive({ search: "", errors: {} });
 
 const subMenus = ref({
     UserManagement: false,
-    RecycleManagment: false,
+    RecycleManager: false,
 });
 
 function toggleShowSidebar() {
@@ -246,7 +246,7 @@ function toggleShowSubMenu(key) {
 function isSubMenuVisible(key) {
     const routeMap = {
         UserManagement: '/back-office/user-management/*',
-        RecycleManagment: '/back-office/recycle-managment/*',
+        RecycleManager: '/back-office/recycle-manager/*',
     };
     const inRoute = isCurrentPage(routeMap[key] || '');
     return subMenus.value[key] || inRoute;

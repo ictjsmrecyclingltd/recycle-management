@@ -27,6 +27,7 @@ interface SearchServiceContract
     public function users(Request $request): array;
     public function medias(Request $request): array;
     public function clients(Request $request): array;
+    public function companies(Request $request): array;
 
     public function mediaModels(Request $request): array;
     public function mediaCollections(Request $request): array;
@@ -34,5 +35,6 @@ interface SearchServiceContract
     //
     public function user($slugOrId): User;
     public function client($slugOrId): User;
+    public function company($slugOrId): User;
     public function mediaModel($model, $slugOrId);
 }

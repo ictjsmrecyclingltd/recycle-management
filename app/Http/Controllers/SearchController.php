@@ -125,6 +125,12 @@ class SearchController extends Controller
         return response()->json($records);
     }
 
+    public function compenies(Request $request)
+    {
+        $records = $this->searchService->companies($request);
+        return response()->json($records);
+    }
+
     public function medias(Request $request)
     {
         $records = $this->searchService->medias($request);
@@ -155,6 +161,12 @@ class SearchController extends Controller
     public function client($slug)
     {
         $record = $this->searchService->client($slug);
+        return response()->json($record);
+    }
+
+    public function company($slug)
+    {
+        $record = $this->searchService->company($slug);
         return response()->json($record);
     }
 

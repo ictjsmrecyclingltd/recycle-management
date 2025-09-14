@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Contracts\Service\SearchServiceContract;
 use App\Helpers\MediaHelper;
 use App\Helpers\SystemHelper;
+use App\Models\Company;
 use App\Models\Media;
-use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -404,7 +404,7 @@ class SearchService implements SearchServiceContract
             });
         }
 
-        $records = $records->where("is_administator", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 50));
+        $records = $records->where("is_administator", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
@@ -431,7 +431,34 @@ class SearchService implements SearchServiceContract
             });
         }
 
-        $records = $records->where("is_client",true)->orderBy('id', 'desc')->paginate($request->input('per_page', 50));
+        $records = $records->where("is_client",true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+
+        $recordItems = $records->map(fn($record) => [
+            'id'   => $record->id,
+            'name' => $record->name,
+            'slug' => $record->slug,
+        ]);
+
+        return [
+            'items'        => $recordItems,
+            'total'        => $records->total(),
+            'current_page' => $records->currentPage(),
+            'last_page'    => $records->lastPage(),
+        ];
+    }
+
+    public function companies(Request $request): array
+    {
+        $records = Company::query();
+
+        if ($request->filled('search')) {
+            $records->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->input('search') . '%')
+                    ->orWhere('email', 'like', '%' . $request->input('search') . '%');
+            });
+        }
+
+        $records = $records->where("is_client",true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
@@ -463,7 +490,7 @@ class SearchService implements SearchServiceContract
             $records->where('mime_type', 'like', $request->input('media_type') . '%');
         }
 
-        $records = $records->orderBy('id', 'desc')->paginate($request->get('per_page', 50));
+        $records = $records->orderBy('id', 'desc')->paginate($request->get('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'              => $record->id,
@@ -523,6 +550,11 @@ class SearchService implements SearchServiceContract
     public function client($slugOrId): User
     {
         return User::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
+    }
+
+    public function company($slugOrId): User
+    {
+        return Company::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
     }
 
     public function mediaModel($model, $slugOrId)

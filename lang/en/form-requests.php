@@ -331,4 +331,49 @@ return [
         ],
     ],
 
+    'company'                   => [
+        'name'                               => [
+            'required' => 'Name is required.',
+            'string'   => 'Name must be string.',
+            'max'      => 'Name max chars is 200.',
+            'unique'   => 'Name must be unique.',
+        ],
+
+        'email'                              => [
+            'email' => 'Email must be email.',
+        ],
+
+        'url'                                => [
+            'url' => 'Url must be url.',
+        ],
+
+        'mobile'                             => [
+            'max'   => 'Mobile max char is 20.',
+            'regex' => 'Mobile must be number.',
+        ],
+
+        'contact_person_email'                      => [
+            'email' => 'Contact email must be email.',
+        ],
+
+        'contact_person_mobile'                     => [
+            'max'   => 'Contact mobile max char is 20.',
+            'regex' => 'Contact mobile must be number.',
+        ],
+
+        'upload_thumbnail_imag'              => [
+            'image'      => 'Upload feature image must be image.',
+            'mimes'      => 'Upload feature image is mimes must be one out of [jpg,jpeg,png,webp].',
+            'dimensions' => 'Upload feature image must be dimensions ratio is 1:1 and min size 512x512px.',
+            "select_one" => "Select one out of [Upload or select from media].",
+        ],
+        "media_selected_thumbnail_image_url" => [
+            "url"        => "Selecte feature image must be a valid url",
+            "select_one" => "Select one out of [Upload or select from media].",
+            'image'      => 'Selecte feature image must be image.',
+            'mimes'      => 'Selecte feature image is mimes must be one out of [jpg,jpeg,png,webp].',
+            'dimensions' => 'Selected feature image must be dimensions ratio is 1:1 and  min size 512x512px.',
+        ],
+    ],
+
 ];

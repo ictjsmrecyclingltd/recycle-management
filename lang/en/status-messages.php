@@ -76,6 +76,25 @@ return [
         ],
     ],
 
+    'company'      => [
+        'save'     => [
+            'success' => 'Company saved successfully.',
+            'failed'  => 'Failed to save company.',
+        ],
+        'active'   => [
+            'success' => 'Company active successfully.',
+            'failed'  => 'Failed to active company.',
+        ],
+        'inactive' => [
+            'success' => 'Company inactive successfully.',
+            'failed'  => 'Failed to inactive company.',
+        ],
+        'delete'   => [
+            'success' => 'Company deleted successfully.',
+            'failed'  => 'Failed to delete company.',
+        ],
+    ],
+
     // Auth
     'auth'         => [
         'login'              => [

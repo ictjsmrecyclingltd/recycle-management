@@ -1,17 +1,17 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 // Auth
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BackOffice\ActivityLogController;
 use App\Http\Controllers\BackOffice\MediaController;
 use App\Http\Controllers\BackOffice\SettingController;
+use App\Http\Controllers\BackOffice\RecycleManagerController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\SearchController;
 
 // Public
-use App\Http\Controllers\PageController;
-
+use Illuminate\Support\Facades\Route;
 use romanzipp\QueueMonitor\Controllers\ShowQueueMonitorController;
 
 Route::get('/', [PageController::class, 'home']);
@@ -62,6 +62,7 @@ Route::prefix('search')->name('search.')->group(function () {
     // Model || DB
     Route::get('users', [SearchController::class, 'users'])->name('users');
     Route::get('clients', [SearchController::class, 'clients'])->name('clients');
+    Route::get('companies', [SearchController::class, 'companies'])->name('companies');
     Route::get('medias', [SearchController::class, 'medias'])->name('medias');
 
     Route::get('media-models', [SearchController::class, 'mediaModels'])->name('media-models');
@@ -70,6 +71,7 @@ Route::prefix('search')->name('search.')->group(function () {
     //
     Route::get('user/{slugOrId}', [SearchController::class, 'user'])->name('user');
     Route::get('client/{slugOrId}', [SearchController::class, 'client'])->name('client');
+    Route::get('company/{slugOrId}', [SearchController::class, 'company'])->name('company');
     Route::get('media-model/{model}/{slugOrId}', [SearchController::class, 'mediaModel'])->name('media-model');
 });
 
@@ -110,6 +112,23 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
         Route::post('save', [MediaController::class, 'save'])->name('save');
         Route::patch('update/{slug}', [MediaController::class, 'update'])->name('update');
         Route::delete('delete/{slug}', [MediaController::class, 'delete'])->name('delete');
+    });
+
+    Route::prefix('recycle-manager')->name('recycle-manager.')->group(function () {
+        Route::get('/', [RecycleManagerController::class, 'index'])->name('index');
+
+        Route::prefix('companies')->name('companies.')->group(function () {
+            Route::get('/', [RecycleManagerController::class, 'companyIndex'])->name('index');
+            Route::get('create', [RecycleManagerController::class, 'companyCreate'])->name('create');
+            Route::get('edit/{slug}', [RecycleManagerController::class, 'companyEdit'])->name('edit');
+            Route::get('details/{slug}', [RecycleManagerController::class, 'companyDetails'])->name('details');
+
+            Route::post('save', [RecycleManagerController::class, 'companySave'])->name('save');
+            Route::patch('update/{slug}', [RecycleManagerController::class, 'companyUpdate'])->name('update');
+            Route::delete('delete/{slug}', [RecycleManagerController::class, 'companyDelete'])->name('delete');
+            Route::patch('active/{slug}', [RecycleManagerController::class, 'companyActive'])->name('active');
+            Route::patch('inactive/{slug}', [RecycleManagerController::class, 'companyInactive'])->name('inactive');
+        });
     });
 
     Route::prefix('activity-logs')->name('activity-logs.')->group(function () {
