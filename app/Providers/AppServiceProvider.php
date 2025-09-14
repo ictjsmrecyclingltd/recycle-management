@@ -14,15 +14,17 @@ use App\Services\SearchService;
 
 use App\Services\BackOffice\MediaService;
 use App\Services\BackOffice\SettingService;
+use App\Services\BackOffice\CompanyService;
 use App\Services\BackOffice\ActivityLogService;
+
 
 // Auth Interfaces
 use App\Contracts\Service\AuthServiceContract;
 use App\Contracts\Service\SearchServiceContract;
 
 use App\Contracts\Service\BackOffice\MediaServiceContract;
+use App\Contracts\Service\BackOffice\CompanyServiceContract;
 use App\Contracts\Service\BackOffice\SettingServiceContract;
-
 use App\Contracts\Service\BackOffice\ActivityLogServiceContract;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(MediaServiceContract::class, MediaService::class);
 
+        $this->app->bind(CompanyServiceContract::class, CompanyService::class);
         $this->app->bind(SettingServiceContract::class, SettingService::class);
         $this->app->bind(ActivityLogServiceContract::class, ActivityLogService::class);
     }

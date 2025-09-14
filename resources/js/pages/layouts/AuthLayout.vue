@@ -105,7 +105,7 @@
                 <BCollapse :visible="isSubMenuVisible('RecycleManager')" class="ms-3">
                     <BNav pills vertical>
 
-                        <BNavItem href=""
+                        <BNavItem :href="route('back-office.recycle-manager.companies.index')"
                             :link-class="{ active: isCurrentPage('/back-office/recycle-management/companies/*') }">
                             <FontAwesomeIcon icon="building" class="me-2" /> Companies
                         </BNavItem>
@@ -113,6 +113,12 @@
                         <BNavItem href=""
                             :link-class="{ active: isCurrentPage('/back-office/recycle-management/metal-compositions/*') }">
                             <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
+                        </BNavItem>
+
+
+                        <BNavItem href=""
+                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/clients/*') }">
+                            <FontAwesomeIcon icon="users" class="me-2" /> Clients
                         </BNavItem>
 
                         <BNavItem href=""
@@ -201,6 +207,7 @@ import {
     faChevronDown, faMagnifyingGlass, faRightFromBracket, faStar, faBuilding,
     faRecycle, faExplosion
 } from "@fortawesome/free-solid-svg-icons";
+import { route } from "ziggy-js";
 
 library.add(
     faBed, faBars, faUser, faXmark, faUsers, faGears, faGauge, faUserGear, faArrowUp,

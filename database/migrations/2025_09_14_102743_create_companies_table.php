@@ -20,9 +20,9 @@ return new class extends Migration
             $table->string('mobile',20)->nullable();
 
             $table->string('contact_person_name')->nullable();
-            $table->string('contact_designation')->nullable();
-            $table->string('contact_email')->nullable();
-            $table->string('contact_mobile',20)->nullable();
+            $table->string('contact_person_designation')->nullable();
+            $table->string('contact_person_email')->nullable();
+            $table->string('contact_person_mobile',20)->nullable();
 
             $table->boolean("is_active")->default(false);
 

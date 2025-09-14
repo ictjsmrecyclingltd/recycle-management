@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -17,12 +18,12 @@ class CompanyFactory extends Factory
             'url'                 => $this->faker->url,
             'mobile'              => '+8801' . $this->faker->numberBetween(3, 9) . $this->faker->numberBetween(100000000, 999999999),
 
-            'contact_person_name'      => $this->faker->name,
-            'contact_designation' => $this->faker->jobTitle,
-            'contact_email'       => $this->faker->unique()->safeEmail,
-            'contact_mobile'      => '+8801' . $this->faker->numberBetween(3, 9) . $this->faker->numberBetween(100000000, 999999999),
+            'contact_person_name' => $this->faker->name,
+            'contact_person_designation' => $this->faker->jobTitle,
+            'contact_person_email'       => $this->faker->unique()->safeEmail,
+            'contact_person_mobile'      => '+8801' . $this->faker->numberBetween(3, 9) . $this->faker->numberBetween(100000000, 999999999),
 
-            'is_active'           => false,
+            'is_active'           => true,
             'created_by_id'       => 1,
         ];
     }

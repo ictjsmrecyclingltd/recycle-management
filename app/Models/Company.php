@@ -47,7 +47,7 @@ class Company extends Model implements HasMedia
 
     protected $hidden = [];
 
-    protected $appends = ['public_url', 'media_collection_name'];
+    protected $appends = ['media_collection_name'];
 
     protected $casts = [
         "is_active"  => 'boolean',

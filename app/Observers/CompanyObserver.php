@@ -2,9 +2,15 @@
 namespace App\Observers;
 
 use App\Models\Company;
+use Illuminate\Support\Str;
 
 class CompanyObserver
 {
+    public function careationg(Company $record): void
+    {
+        $record->unique_id = Str::uuid();
+    }
+
     public function deleting(Company $record): void
     {
         if ($record->activities()->count() > 0) {

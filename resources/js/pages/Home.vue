@@ -10,8 +10,8 @@
                     <p class="text-muted small">Please log in to continue.</p>
                 </div>
 
-                <div class="d-flex justify-content-between mt-3">
-                    <BLink :href="route('login')" class="small text-primary">Login</BLink>
+                <div class="d-flex justify-content-center">
+                    <BLink :href="route('login')" class="small btn btn-sm btn-primary">Login</BLink>
                 </div>
             </BCard>
         </BCol>

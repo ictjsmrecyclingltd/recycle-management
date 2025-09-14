@@ -11,16 +11,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
 class CompanyService implements CompanyServiceContract
 {
-    public function treeById($id): array
-    {
-        $record = Company::where('id', $id)->firstOrFail();
-        return $record->bloodline()->pluck('id')->toArray();
-    }
-
     public function new(): Company
     {
         return new Company();
@@ -47,7 +42,7 @@ class CompanyService implements CompanyServiceContract
     {
         $perPage = 10;
 
-        $records = Company::query()->with('parent');
+        $records = Company::query();
         if ($request->filled("per_page")) {
             $perPage = $request->input('per_page', $perPage);
         }
@@ -93,16 +88,19 @@ class CompanyService implements CompanyServiceContract
 
             LogBatch::startBatch();
 
-            $record->name         = $request->input('name');
-            $record->is_active    = $request->input("is_active") ? true : false;
-            $record->description  = $request->input('description');
-            $record->address  = $request->input('address');
-            $record->email  = $request->input('email');
-            $record->url  = $request->input('url');
-            $record->mobile  = $request->input('mobile');
-            $record->contact_person_name  = $request->input('contact_person_name');
-            $record->contact_person_email  = $request->input('contact_person_email');
-            $record->contact_person_mobile  = $request->input('contact_person_mobile');
+            $record->name                       = $request->input('name');
+            $record->description                = $request->input('description');
+            $record->address                    = $request->input('address');
+            $record->email                      = $request->input('email');
+            $record->url                        = $request->input('url');
+            $record->mobile                     = $request->input('mobile');
+            $record->unique_id                  = Str::uuid();
+            $record->contact_person_name        = $request->input('contact_person_name');
+            $record->contact_person_email       = $request->input('contact_person_email');
+            $record->contact_person_mobile      = $request->input('contact_person_mobile');
+            $record->contact_person_designation = $request->input('contact_person_designation');
+
+            $record->is_active = $request->input("is_active") ? true : false;
 
             if ($isCreate) {
                 $record->created_by_id = $record->created_by_id ?? Auth::id();
@@ -116,7 +114,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.product_category.save.success"),
+                "message" => __("status-messages.company.save.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -128,7 +126,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.product_category.save.failed"),
+                "message" => __("status-messages.company.save.failed"),
             ];
         }
     }
@@ -147,7 +145,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.product_category.active.success"),
+                "message" => __("status-messages.company.active.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -159,7 +157,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.product_category.active.failed"),
+                "message" => __("status-messages.company.active.failed"),
             ];
         }
     }
@@ -178,7 +176,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.product_category.inactive.success"),
+                "message" => __("status-messages.company.inactive.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -190,7 +188,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.product_category.inactive.failed"),
+                "message" => __("status-messages.company.inactive.failed"),
             ];
         }
     }
@@ -208,7 +206,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.product_category.delete.success"),
+                "message" => __("status-messages.company.delete.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -220,7 +218,7 @@ class CompanyService implements CompanyServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.product_category.delete.failed"),
+                "message" => __("status-messages.company.delete.failed"),
             ];
         }
     }

@@ -3,32 +3,33 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Models\Company;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Log;
 
 class CompanyPolicy
 {
-    public function viewAny(User $loginUser): Response
+    public function viewAny(User $user): Response
     {
         return Response::allow();
     }
 
-    public function view(User $loginUser, User $user): Response
+    public function view(User $user, Company $company): Response
     {
         return Response::allow();
     }
 
-    public function create(User $loginUser): Response
+    public function create(User $user): Response
     {
         return Response::allow();
     }
 
-    public function update(User $loginUser, User $user): Response
+    public function update(User $user, Company $company): Response
     {
         return Response::allow();
     }
 
-    public function delete(User $loginUser, User $user): Response
+    public function delete(User $user, Company $company): Response
     {
 
         return Response::allow();
