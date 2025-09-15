@@ -5,7 +5,8 @@
         <BCard>
             <BRow class="g-3">
                 <BCol md="12">
-                    <BLink :href="route('back-office.recycle-manager.metal-compositions.create')" rel="noopener" class="btn btn-primary">
+                    <BLink :href="route('back-office.recycle-manager.companies.metal-compositions.create', { companySlug: props?.company?.slug })"
+                        rel="noopener" class="btn btn-primary">
                         <FontAwesomeIcon icon="plus" class="me-2" /> Create
                     </BLink>
                 </BCol>
@@ -25,14 +26,6 @@
                                     :multiple="false" fieldName="created_by_id" selectedLabelKey="name"
                                     selectedValueKey="id" apiLabelKey="name" apiValueKey="id" placeholder="Created by"
                                     selectedItem="" error="" v-if="pageReady" />
-                            </BCol>
-
-                            <BCol md="4">
-                                <VSelectInfinityLoadingApi :form="filterForm"
-                                    :apiUrl="route('search.companies')" :multiple="false"
-                                    fieldName="comnpany_id" selectedLabelKey="name" selectedValueKey="id"
-                                    apiLabelKey="name" apiValueKey="id" placeholder="Company"
-                                    :selectedItem="filterForm.comnpany_id" error="" v-if="pageReady" />
                             </BCol>
 
                             <BCol md="4">
@@ -92,16 +85,14 @@
                                 <BDropdown variant="secondary" size="sm" right text="Actions" boundary="document">
                                     <BDropdownItem>
                                         <BButton size="sm" variant="info"
-                                            :href="route('back-office.recycle-manager.metal-compositions.details', { slug: data.item.slug })"
-                                            class="m-1">
+                                            :href="route('back-office.recycle-manager.companies.metal-compositions.details', { companySlug: props?.company?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="info" class="me-1" /> Details
                                         </BButton>
                                     </BDropdownItem>
 
                                     <BDropdownItem>
                                         <BButton size="sm" variant="primary"
-                                            :href="route('back-office.recycle-manager.metal-compositions.edit', { slug: data.item.slug })"
-                                            class="m-1">
+                                            :href="route('back-office.recycle-manager.companies.metal-compositions.edit', { companySlug: props?.company?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="pen" class="me-1" /> Edit
                                         </BButton>
                                     </BDropdownItem>
@@ -195,6 +186,7 @@ const inactiveProcessing = ref(null)
 
 const props = defineProps({
     records: Object,
+    company: Object,
 })
 
 const tableFields = [
@@ -215,7 +207,6 @@ const paginationOnly = computed(() => {
 const filterForm = useForm({
     per_page: '',
     created_by_id: '',
-    comnpany_id: '',
     date: '',
     search: '',
     is_active: null,
@@ -226,7 +217,7 @@ const applyFilter = () => {
     if (filterForm.processing) return
 
     const cleanParams = itemListFilterParameters(window.location.search, filterForm.data())
-    intertiaJsRoute.get(route('back-office.recycle-manager.metal-compositions.index'), cleanParams, {
+    intertiaJsRoute.get(route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: props?.company?.slug }), cleanParams, {
         replace: true,
         preserveScroll: true,
         preserveState: true,
@@ -245,7 +236,7 @@ const handleDelete = (record) => {
     if (!record || deleteProcessing.value) return
 
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.delete', { slug: record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.metal-compositions.delete', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             showDeleteModal.value = false
             deletingRow.value = null
@@ -258,7 +249,7 @@ const handleInactive = (record) => {
     if (inactiveProcessing.value) return
     inactiveProcessing.value = true
 
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.inactive', { slug: record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.inactive', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             inactiveProcessing.value = false
         },
@@ -269,7 +260,7 @@ const handleActive = (record) => {
     if (activeProcessing.value) return
     activeProcessing.value = true
 
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.active', { slug: record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.active', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             activeProcessing.value = false
         },
@@ -281,19 +272,10 @@ onMounted(async () => {
 
     filterForm.per_page = urlParams.get('per_page') || ''
     filterForm.created_by_id = urlParams.get('created_by_id') || ''
-    filterForm.comnpany_id = urlParams.get('comnpany_id') || ''
     filterForm.date = urlParams.get('date') || ''
     filterForm.search = urlParams.get('search') || ''
     filterForm.is_active = urlParams.get('is_active') === 'true' ? true : null
     filterForm.is_inactive = urlParams.get('is_inactive') === 'true' ? true : null
-
-    if (filterForm.comnpany_id) {
-        const rComnpany = await fetchFromApi(
-            route('search.comnpany', { slugOrId: filterForm.comnpany_id })
-        )
-
-        filterForm.comnpany_id = rComnpany || null
-    }
 
     if (filterForm.created_by_id) {
         const rCreatedBy = await fetchFromApi(
@@ -308,6 +290,8 @@ onMounted(async () => {
             detail: [
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
+                { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
+                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
                 { text: 'Metal compositions', active: true },
             ],
         })

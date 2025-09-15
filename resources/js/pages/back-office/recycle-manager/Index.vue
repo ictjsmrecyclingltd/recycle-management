@@ -9,19 +9,7 @@
                             <figure class="figure">
                                 <img src="/public/uploads/icons/company/office.png" class="img-fluid img-thumbnail"
                                     width="225" height="225" />
-                                <figcaption class="figure-caption text-center">Categories</figcaption>
-                            </figure>
-                        </BLink>
-                    </div>
-                </BCol>
-
-                <BCol md="4">
-                    <div class="d-flex justify-content-center">
-                        <BLink :href="route('back-office.recycle-manager.metal-composition.index')" rel="noopener" class="btn btn-link">
-                            <figure class="figure">
-                                <img src="/public/uploads/icons/company/metal-composition.png" class="img-fluid img-thumbnail"
-                                    width="225" height="225" />
-                                <figcaption class="figure-caption text-center">Metal compositions</figcaption>
+                                <figcaption class="figure-caption text-center">Companies</figcaption>
                             </figure>
                         </BLink>
                     </div>

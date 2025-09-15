@@ -142,112 +142,130 @@ class RecycleManagerController extends Controller
     }
 
     // MetalComposition
-    public function metalCompositionIndex(Request $request)
+    public function metalCompositionIndex(Request $request, $companySlug)
     {
+        $company = $this->companyService->record($companySlug);
+
         $record = $this->metalCompositionService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->metalCompositionService->search($request);
+        $records = $this->metalCompositionService->search($request, $company);
 
-        return Inertia::render('back-office/recycle-manager/metal-compositions/Index', [
+        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Index', [
             'records' => $records,
+            'company' => $company,
         ]);
     }
 
-    public function metalCompositionDetails(Request $request, $slug)
+    public function metalCompositionDetails(Request $request, $companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->lazyLoad($request, $record);
+        $record = $this->metalCompositionService->record($company, $slug);
+
+        $record = $this->metalCompositionService->lazyLoad($request, $company, $record);
 
         Gate::authorize('create', $record);
 
-        return Inertia::render('back-office/recycle-manager/metal-compositions/Details', [
-            'record' => $record,
+        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Details', [
+            'record'  => $record,
+            'company' => $company,
         ]);
     }
 
-    public function metalCompositionCreate()
+    public function metalCompositionCreate($companySlug)
     {
+        $company = $this->companyService->record($companySlug);
+
         $record = $this->metalCompositionService->new();
         Gate::authorize('create', $record);
 
-        return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
-            'record' => $record,
+        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Create', [
+            'record'  => $record,
+            'company' => $company,
         ]);
     }
 
-    public function metalCompositionEdit(Request $request, $slug)
+    public function metalCompositionEdit(Request $request, $companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
-        $record = $this->metalCompositionService->lazyLoad($request, $record);
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->metalCompositionService->record($company, $slug);
+        $record = $this->metalCompositionService->lazyLoad($request, $company, $record);
         Gate::authorize('update', $record);
 
-        return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
-            'record' => $record,
+        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Create', [
+            'record'  => $record,
+            'company' => $company,
         ]);
     }
 
-    public function metalCompositionSave(MetalCompositionRequest $request)
+    public function metalCompositionSave(MetalCompositionRequest $request, $companySlug)
     {
+        $company = $this->companyService->record($companySlug);
+
         $record = $this->metalCompositionService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->metalCompositionService->save($request, $record);
+        $result = $this->metalCompositionService->save($request, $company, $record);
 
-        return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionUpdate(MetalCompositionRequest $request, $slug)
+    public function metalCompositionUpdate(MetalCompositionRequest $request, $companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->metalCompositionService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->save($request, $record);
+        $result = $this->metalCompositionService->save($request, $company, $record);
 
-        return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionActive($slug)
+    public function metalCompositionActive($companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->metalCompositionService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->active($record);
+        $result = $this->metalCompositionService->active($company, $record);
 
-        return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionInactive($slug)
+    public function metalCompositionInactive($companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->metalCompositionService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->inactive($record);
+        $result = $this->metalCompositionService->inactive($company, $record);
 
-        return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionDelete($slug)
+    public function metalCompositionDelete($companySlug, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->metalCompositionService->record($company, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->metalCompositionService->delete($record);
+        $result = $this->metalCompositionService->delete($company, $record);
 
-        return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);

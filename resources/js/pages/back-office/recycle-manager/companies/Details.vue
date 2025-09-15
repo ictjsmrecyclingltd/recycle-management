@@ -136,6 +136,12 @@
                             <BButton variant="outline-danger" @click="showDeleteModal = true">
                                 <font-awesome-icon icon="trash" class="me-2" /> Delete
                             </BButton>
+
+                            <BButton variant="outline-secondary"
+                                :href="route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: record?.slug })">
+                                <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
+                            </BButton>
+
                         </BButtonGroup>
 
                         <BModal v-model="showDeleteModal" title="Delete Confirmation" @ok="handleDelete"
@@ -168,11 +174,11 @@ import { Head, router as intertiaJsRoute } from '@inertiajs/vue3'
 
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { library as FontAwesomeLibrary } from '@fortawesome/fontawesome-svg-core'
-import { faTrash, faPen, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
+import { faTrash, faPen, faEye, faEyeSlash, faExplosion } from '@fortawesome/free-solid-svg-icons'
 
 import { formatDateTime } from '@/composables/useDateTime'
 
-FontAwesomeLibrary.add(faTrash, faPen, faEye, faEyeSlash)
+FontAwesomeLibrary.add(faTrash, faPen, faEye, faEyeSlash, faExplosion)
 
 defineOptions({ layout: Layout })
 

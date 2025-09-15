@@ -1,6 +1,7 @@
 <?php
 namespace App\Services\BackOffice;
 
+use App\Models\Company;
 use App\Contracts\Service\BackOffice\MetalCompositionServiceContract;
 use App\Http\Requests\MetalCompositionRequest;
 use App\Models\MetalComposition;
@@ -19,12 +20,12 @@ class MetalCompositionService implements MetalCompositionServiceContract
         return new MetalComposition();
     }
 
-    public function record($slug): MetalComposition
+    public function record(Company $company, $slug): MetalComposition
     {
-        return MetalComposition::where("slug", $slug)->firstOrFail();
+        return MetalComposition::where("company_id", $company->id)->where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, MetalComposition $record): MetalComposition
+    public function lazyLoad(Request $request, Company $company, MetalComposition $record): MetalComposition
     {
         $record->load([
             'company',
@@ -36,7 +37,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         return $record;
     }
 
-    public function search(Request $request)
+    public function search(Request $request, Company $company)
     {
         $perPage = 10;
 
@@ -51,10 +52,6 @@ class MetalCompositionService implements MetalCompositionServiceContract
 
         if ($request->filled("is_inactive")) {
             $records = $records->where("is_active", $request->input('is_inactive') ? false : true);
-        }
-
-        if ($request->filled("company_id")) {
-            $records = $records->whereIn('id', $request->input('company_id'));
         }
 
         if ($request->filled("created_by_id")) {
@@ -74,12 +71,12 @@ class MetalCompositionService implements MetalCompositionServiceContract
                 ->orWhere('weight', 'like', '%' . $request->input('search') . '%')
                 ->orWhere('lot_number', 'like', '%' . $request->input('search') . '%');
         }
-        $records = $records->orderBy("id", "desc")->paginate($perPage)->appends($request->all());
+        $records = $records->where('company_id', $company->id)->orderBy("id", "desc")->paginate($perPage)->appends($request->all());
 
         return $records;
     }
 
-    public function save(MetalCompositionRequest $request, MetalComposition $record): array
+    public function save(MetalCompositionRequest $request, Company $company, MetalComposition $record): array
     {
         DB::beginTransaction();
         try {
@@ -91,7 +88,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
             $record->is_active   = $request->input("is_active") ? true : false;
             $record->description = $request->input('description');
             $record->weight      = $request->input('weight', 0);
-            $record->company_id  = $request->input('company_id');
+            $record->company_id  = $company->id;
             $record->lot_number  = $request->input('lot_number') ?? Str::random(10);
             if ($isCreate) {
                 $record->created_by_id = $record->created_by_id ?? Auth::id();
@@ -108,7 +105,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category save failed.", [
+            Log::error("Metal composition save failed.", [
                 'exception'    => $ex,
                 'request_data' => $request->input(),
             ]);
@@ -120,7 +117,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         }
     }
 
-    public function active(MetalComposition $record): array
+    public function active(Company $company, MetalComposition $record): array
     {
         DB::beginTransaction();
         try {
@@ -139,7 +136,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category active failed.", [
+            Log::error("Metal composition active failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
@@ -151,7 +148,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         }
     }
 
-    public function inactive(MetalComposition $record): array
+    public function inactive(Company $company, MetalComposition $record): array
     {
         DB::beginTransaction();
         try {
@@ -170,7 +167,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category inactive failed.", [
+            Log::error("Metal composition inactive failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
@@ -182,7 +179,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         }
     }
 
-    public function delete(MetalComposition $record): array
+    public function delete(Company $company, MetalComposition $record): array
     {
         DB::beginTransaction();
         try {
@@ -200,7 +197,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category delete failed.", [
+            Log::error("Metal composition delete failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);

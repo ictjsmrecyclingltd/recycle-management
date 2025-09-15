@@ -20,23 +20,6 @@
                     </BCol>
 
                     <BCol md="6">
-                        <BFormGroup>
-                            <template #label>
-                                Company <span class="text-danger">*</span>
-                            </template>
-
-                            <VSelectInfinityLoadingApi :selectedItem="props.record?.company" fieldName="company_id"
-                                :form="saveForm" :apiUrl="route('search.companies')" :error="saveForm.errors.company_id"
-                                selectedLabelKey="name" selectedValueKey="id" apiLabelKey="name" apiValueKey="id"
-                                :multiple="false" v-if="pageReady" />
-
-                            <BFormInvalidFeedback v-if="saveForm.errors.company_id">
-                                {{ saveForm.errors.company_id }}
-                            </BFormInvalidFeedback>
-                        </BFormGroup>
-                    </BCol>
-
-                    <BCol md="6">
                         <BFormGroup label="Lot number">
                             <BFormInput v-model="saveForm.lot_number" type="text" size="sm"
                                 placeholder="Enter lot number" :state="saveForm.errors.lot_number ? false : null" />
@@ -95,7 +78,7 @@ import Layout from '@/pages/layouts/AuthLayout.vue'
 import VSelectInfinityLoadingApi from '@/components/common/form/VSelectInfinityLoadingApi.vue'
 import TinyMCEEditor from '@/components/common/tinymce/TinyMCEEditor.vue'
 
-import { computed, ref, onMounted, nextTick, inject } from 'vue'
+import { computed, onMounted, nextTick, inject } from 'vue'
 import { Head, useForm, router as intertiaJsRoute } from '@inertiajs/vue3'
 
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
@@ -108,7 +91,10 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({ record: Object })
+const props = defineProps({
+    record: Object,
+    company: Object
+})
 
 const isUpdate = computed(() => !!props.record?.slug)
 
@@ -118,7 +104,6 @@ const saveForm = useForm({
     name: props.record?.name || null,
     description: props.record?.description || null,
     is_active: props.record?.is_active ?? true,
-    company_id: props.record?.company_id || null,
     weight: props.record?.weight || null,
     lot_number: props.record?.lot_number || null,
 })
@@ -132,11 +117,6 @@ function validateForm() {
         valid = false
     } else if (saveForm.name.length > 200) {
         saveForm.setError('name', 'Name must not exceed 200 characters.')
-        valid = false
-    }
-
-    if (!saveForm.company_id) {
-        saveForm.setError('company_id', 'Company is required.')
         valid = false
     }
 
@@ -169,12 +149,12 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.metal-compositions.update', { slug: props.record?.slug }),
+            route('back-office.recycle-manager.companies.metal-compositions.update', { companySlug: props?.company?.slug,slug: props.record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
     } else {
-        saveForm.post(route('back-office.recycle-manager.metal-compositions.save'), requestConfig)
+        saveForm.post(route('back-office.recycle-manager.companies.metal-compositions.save',{companySlug: props?.company?.slug,}), requestConfig)
     }
 }
 
@@ -185,7 +165,8 @@ onMounted(async () => {
             detail: [
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
-                { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
+                { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
+                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
                 { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'Metal composition create'), active: true }
             ],
         })

@@ -110,12 +110,6 @@
                             <FontAwesomeIcon icon="building" class="me-2" /> Companies
                         </BNavItem>
 
-                        <BNavItem :href="route('back-office.recycle-manager.metal-compositions.index')"
-                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/metal-compositions/*') }">
-                            <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
-                        </BNavItem>
-
-
                         <BNavItem href=""
                             :link-class="{ active: isCurrentPage('/back-office/recycle-management/clients/*') }">
                             <FontAwesomeIcon icon="users" class="me-2" /> Clients
@@ -222,7 +216,7 @@ import {
     faBed, faBars, faUser, faXmark, faUsers, faGears, faGauge, faUserGear, faArrowUp,
     faUserTag, faLayerGroup, faPhotoFilm, faChevronUp, faChartLine, faBox, faGear,
     faChevronDown, faMagnifyingGlass, faRightFromBracket, faStar, faBuilding,
-    faRecycle, faExplosion
+    faRecycle
 } from "@fortawesome/free-solid-svg-icons";
 import { route } from "ziggy-js";
 
@@ -230,7 +224,6 @@ library.add(
     faBed, faBars, faUser, faXmark, faUsers, faGears, faGauge, faUserGear, faArrowUp,
     faUserTag, faLayerGroup, faPhotoFilm, faChevronUp, faChartLine, faBox, faGear,
     faChevronDown, faMagnifyingGlass, faRightFromBracket, faStar, faBuilding, faRecycle,
-    faExplosion
 );
 
 const pageReady = ref(false)

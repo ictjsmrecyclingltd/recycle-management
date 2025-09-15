@@ -81,16 +81,21 @@
                                 <BDropdown variant="secondary" size="sm" right text="Actions" boundary="document">
                                     <BDropdownItem>
                                         <BButton size="sm" variant="info"
-                                            :href="route('back-office.recycle-manager.companies.details', { slug: data.item.slug })"
-                                            class="m-1">
+                                            :href="route('back-office.recycle-manager.companies.details', { slug: data.item.slug })">
                                             <FontAwesomeIcon icon="info" class="me-1" /> Details
                                         </BButton>
                                     </BDropdownItem>
 
                                     <BDropdownItem>
+                                        <BButton size="sm" variant="secondary"
+                                            :href="route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
+                                        </BButton>
+                                    </BDropdownItem>
+
+                                    <BDropdownItem>
                                         <BButton size="sm" variant="primary"
-                                            :href="route('back-office.recycle-manager.companies.edit', { slug: data.item.slug })"
-                                            class="m-1">
+                                            :href="route('back-office.recycle-manager.companies.edit', { slug: data.item.slug })">
                                             <FontAwesomeIcon icon="pen" class="me-1" /> Edit
                                         </BButton>
                                     </BDropdownItem>
@@ -159,7 +164,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { library as FontAwesomeLibrary } from '@fortawesome/fontawesome-svg-core'
 import {
     faTrash, faFilter, faInfo,
-    faPlus, faPen, faEye, faEyeSlash
+    faPlus, faPen, faEye, faEyeSlash, faExplosion
 } from '@fortawesome/free-solid-svg-icons'
 
 import { formatDateTime } from '@/composables/useDateTime'
@@ -170,7 +175,7 @@ import {
 
 import 'vue-select/dist/vue-select.css'
 
-FontAwesomeLibrary.add(faTrash, faFilter, faInfo, faPlus, faPen, faEye, faEyeSlash)
+FontAwesomeLibrary.add(faTrash, faFilter, faInfo, faPlus, faPen, faEye, faEyeSlash, faExplosion)
 
 defineOptions({ layout: Layout })
 

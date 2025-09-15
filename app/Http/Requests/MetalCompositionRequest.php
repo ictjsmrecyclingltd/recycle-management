@@ -1,7 +1,6 @@
 <?php
 namespace App\Http\Requests;
 
-use App\Models\Company;
 use App\Models\MetalComposition;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -16,7 +15,6 @@ class MetalCompositionRequest extends FormRequest
     {
         return [
             "name"        => ["required", "string", "max:200"],
-            "company_id"  => ["required"],
 
             "description" => ["nullable"],
             "weight"      => ["nullable", "min:0"],
@@ -30,8 +28,6 @@ class MetalCompositionRequest extends FormRequest
             "name.required"       => __("form-requests.metal_composition.name.required"),
             "name.string"         => __("form-requests.metal_composition.name.string"),
             "name.max"            => __("form-requests.metal_composition.name.max"),
-
-            'company_id.required' => __("form-requests.metal_composition.company_id.required"),
 
             "weight.min"          => __("form-requests.metal_composition.weight.min"),
         ];
@@ -57,15 +53,6 @@ class MetalCompositionRequest extends FormRequest
                 if ($sameCount > 0) {
                     $validator->errors()->add(
                         'name', __("form-requests.metal_composition.name.unique"),
-                    );
-                }
-            }
-
-            if (isset($aVData["company_id"])) {
-                $company = Company::where("id", $aVData["company_id"])->where("is_active", true)->first();
-                if (! $company) {
-                    $validator->errors()->add(
-                        'company_id', __("form-requests.metal_composition.company_id.exit"),
                     );
                 }
             }

@@ -15,10 +15,8 @@
                                             <strong>Name</strong>: {{ record?.name || 'N/A' }}
                                         </BListGroupItem>
                                         <BListGroupItem>
-                                            <strong>Company</strong>: {{ record?.company?.name || 'N/A' }}
-                                        </BListGroupItem>
-                                        <BListGroupItem>
-                                            <strong>Weight</strong>: {{ record?.weight || 0 }} {{ metalConpositionUnit }}
+                                            <strong>Weight</strong>: {{ record?.weight || 0 }} {{ metalConpositionUnit
+                                            }}
                                         </BListGroupItem>
                                         <BListGroupItem>
                                             <strong>Active</strong>: {{ record?.is_active ? 'Yes' : 'No' }}
@@ -44,7 +42,8 @@
                                 <div class="p-2 border border-1 rounded-2">
                                     <BListGroup flush>
                                         <BListGroupItem>
-                                            <strong>Created At</strong>: {{ record?.created_at ? formatDateTime(record.created_at) : 'Not added' }}
+                                            <strong>Created At</strong>: {{ record?.created_at ?
+                                                formatDateTime(record.created_at) : 'Not added' }}
                                         </BListGroupItem>
                                         <BListGroupItem>
                                             <strong>Created By</strong>: {{ record?.created_by?.name || 'Not added' }}
@@ -58,10 +57,11 @@
                                     <BListGroup flush>
                                         <BListGroupItem>
                                             <strong>Updated At</strong>: {{ record?.updated_at ?
-                                            formatDateTime(record.updated_at) : 'Not updated.' }}
+                                                formatDateTime(record.updated_at) : 'Not updated.' }}
                                         </BListGroupItem>
                                         <BListGroupItem>
-                                            <strong>Updated By</strong>: {{ record?.updated_by?.name || 'Not updated.' }}
+                                            <strong>Updated By</strong>: {{ record?.updated_by?.name || 'Not updated.'
+                                            }}
                                         </BListGroupItem>
                                     </BListGroup>
                                 </div>
@@ -80,7 +80,7 @@
                     <BCard>
                         <BButtonGroup>
                             <BButton variant="outline-primary"
-                                :href="route('back-office.recycle-manager.metal-compositions.edit', { slug: record?.slug })">
+                                :href="route('back-office.recycle-manager.companies.metal-compositions.edit', { companySlug: props?.company?.slug, slug: record?.slug })">
                                 <font-awesome-icon icon="pen" class="me-2" /> Edit
                             </BButton>
 
@@ -145,12 +145,13 @@ const inactiveProcessing = ref(false)
 const metalConpositionUnit = import.meta.env.VITE_METAL_COMPOSITIONS_UNIT
 
 const props = defineProps({
-    record: Object
+    record: Object,
+    company: Object
 })
 
 const handleDelete = () => {
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.delete', { slug: props.record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.metal-compositions.delete', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
         onFinish: () => {
             deleteProcessing.value = false
         }
@@ -159,7 +160,7 @@ const handleDelete = () => {
 
 const handleActive = () => {
     activeProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.active', { slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.active', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
         onFinish: () => {
             activeProcessing.value = false
         }
@@ -168,7 +169,7 @@ const handleActive = () => {
 
 const handleInactive = () => {
     inactiveProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.inactive', { slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.inactive', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
         onFinish: () => {
             inactiveProcessing.value = false
         }
@@ -183,7 +184,8 @@ onMounted(async () => {
             detail: [
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
-                { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
+                { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
+                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
                 { text: `${props.record?.name}` + " details", active: true }
             ],
         })

@@ -129,19 +129,21 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
             Route::delete('delete/{slug}', [RecycleManagerController::class, 'companyDelete'])->name('delete');
             Route::patch('active/{slug}', [RecycleManagerController::class, 'companyActive'])->name('active');
             Route::patch('inactive/{slug}', [RecycleManagerController::class, 'companyInactive'])->name('inactive');
-        });
 
-        Route::prefix('metal-compositions')->name('metal-compositions.')->group(function () {
-            Route::get('/', [RecycleManagerController::class, 'metalCompositionIndex'])->name('index');
-            Route::get('create', [RecycleManagerController::class, 'metalCompositionCreate'])->name('create');
-            Route::get('edit/{slug}', [RecycleManagerController::class, 'metalCompositionEdit'])->name('edit');
-            Route::get('details/{slug}', [RecycleManagerController::class, 'metalCompositionDetails'])->name('details');
+            Route::prefix('{companySlug}')->group(function () {
+                Route::prefix('metal-compositions')->name('metal-compositions.')->group(function () {
+                    Route::get('/', [RecycleManagerController::class, 'metalCompositionIndex'])->name('index');
+                    Route::get('create', [RecycleManagerController::class, 'metalCompositionCreate'])->name('create');
+                    Route::get('edit/{slug}', [RecycleManagerController::class, 'metalCompositionEdit'])->name('edit');
+                    Route::get('details/{slug}', [RecycleManagerController::class, 'metalCompositionDetails'])->name('details');
 
-            Route::post('save', [RecycleManagerController::class, 'metalCompositionSave'])->name('save');
-            Route::patch('update/{slug}', [RecycleManagerController::class, 'metalCompositionUpdate'])->name('update');
-            Route::delete('delete/{slug}', [RecycleManagerController::class, 'metalCompositionDelete'])->name('delete');
-            Route::patch('active/{slug}', [RecycleManagerController::class, 'metalCompositionActive'])->name('active');
-            Route::patch('inactive/{slug}', [RecycleManagerController::class, 'metalCompositionInactive'])->name('inactive');
+                    Route::post('save', [RecycleManagerController::class, 'metalCompositionSave'])->name('save');
+                    Route::patch('update/{slug}', [RecycleManagerController::class, 'metalCompositionUpdate'])->name('update');
+                    Route::delete('delete/{slug}', [RecycleManagerController::class, 'metalCompositionDelete'])->name('delete');
+                    Route::patch('active/{slug}', [RecycleManagerController::class, 'metalCompositionActive'])->name('active');
+                    Route::patch('inactive/{slug}', [RecycleManagerController::class, 'metalCompositionInactive'])->name('inactive');
+                });
+            });
         });
     });
 

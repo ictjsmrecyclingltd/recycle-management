@@ -384,10 +384,6 @@ return [
             'unique'   => 'Name must be unique.',
         ],
 
-        'company_id'                              => [
-            'required' => 'Company is required.',
-        ],
-
         'weight'                                => [
             'weight' => 'Weight at least 0.',
         ],
