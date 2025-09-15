@@ -1,5 +1,5 @@
 # ♻️ Recycle manager
-This is the backend for the 'Fiat Consultant' built with **Laravel**, using:
+This is the backend for the **Recycle manager** built with **Laravel**, using:
 - Laravel 12+
 - Vite
 - Vue 3 (frontend via Inertia.js)
