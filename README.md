@@ -1,4 +1,4 @@
-# 🏨 Recycle Mangement
+# 🏨 Recycle manager
 This is the backend for the Fiat Consultant built with **Laravel**, using:
 - Laravel 12+
 - Vite
@@ -43,8 +43,8 @@ This is the backend for the Fiat Consultant built with **Laravel**, using:
 
 ## 🚀 Installation
 #### Clone Or download
-git clone <repo-url> recycle-rangement
-cd recycle-rangement
+git clone <repo-url> recycle-manager
+cd recycle-manager
 
 #### Install dependencies
 
