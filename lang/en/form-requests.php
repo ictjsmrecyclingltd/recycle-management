@@ -376,4 +376,21 @@ return [
         ],
     ],
 
+    'metal_composition'                   => [
+        'name'                               => [
+            'required' => 'Name is required.',
+            'string'   => 'Name must be string.',
+            'max'      => 'Name max chars is 200.',
+            'unique'   => 'Name must be unique.',
+        ],
+
+        'company_id'                              => [
+            'required' => 'Company is required.',
+        ],
+
+        'weight'                                => [
+            'weight' => 'Weight at least 0.',
+        ],
+    ],
+
 ];

@@ -6,7 +6,7 @@ use Illuminate\Support\Str;
 
 class CompanyObserver
 {
-    public function careationg(Company $record): void
+    public function creating(Company $record): void
     {
         $record->unique_id = Str::uuid();
     }
@@ -15,6 +15,10 @@ class CompanyObserver
     {
         if ($record->activities()->count() > 0) {
             $record->activities()->delete();
+        }
+
+        if ($record->metalCompositions()->count() > 0) {
+            $record->metalCompositions()->delete();
         }
 
         if ($record->getMedia($record->media_collection_name)->count() > 0) {

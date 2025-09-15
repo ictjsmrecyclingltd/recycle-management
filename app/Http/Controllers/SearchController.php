@@ -108,7 +108,6 @@ class SearchController extends Controller
         return response()->json($records);
     }
 
-
     // ─────────────────────────────────────────────
     // Dynamic Models
     // ─────────────────────────────────────────────
@@ -125,9 +124,15 @@ class SearchController extends Controller
         return response()->json($records);
     }
 
-    public function compenies(Request $request)
+    public function companies(Request $request)
     {
         $records = $this->searchService->companies($request);
+        return response()->json($records);
+    }
+
+    public function metalCompositions(Request $request)
+    {
+        $records = $this->searchService->metalCompositions($request);
         return response()->json($records);
     }
 
@@ -152,27 +157,33 @@ class SearchController extends Controller
     // ─────────────────────────────────────────────
     //
     // ─────────────────────────────────────────────
-    public function user($slug)
+    public function user($slugOrId)
     {
-        $record = $this->searchService->user($slug);
+        $record = $this->searchService->user($slugOrId);
         return response()->json($record);
     }
 
-    public function client($slug)
+    public function client($slugOrId)
     {
-        $record = $this->searchService->client($slug);
+        $record = $this->searchService->client($slugOrId);
         return response()->json($record);
     }
 
-    public function company($slug)
+    public function company($slugOrId)
     {
-        $record = $this->searchService->company($slug);
+        $record = $this->searchService->company($slugOrId);
         return response()->json($record);
     }
 
-    public function mediaModel($model, $id)
+    public function metalComposition($slugOrId)
     {
-        $record = $this->searchService->mediaModel($model, $id);
+        $record = $this->searchService->metalComposition($slugOrId);
+        return response()->json($record);
+    }
+
+    public function mediaModel($model, $slugOrId)
+    {
+        $record = $this->searchService->mediaModel($model, $slugOrId);
         return response()->json($record);
     }
 }

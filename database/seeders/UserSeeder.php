@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
             'email'             => "admin@gmail.com",
             'email_verified_at' => now(),
             'is_administrator'  => true,
-            'is_client'       => false,
+            'is_client'         => false,
             "is_default"        => true,
             "created_by_id"     => null,
         ])->create();

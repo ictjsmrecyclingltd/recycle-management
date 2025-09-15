@@ -22,7 +22,7 @@ class UserFactory extends Factory
             'updated_at'        => null,
             'created_by_id'     => 1,
             'is_administrator'  => false,
-            'is_client'       => true,
+            'is_client'         => true,
 
             "is_default"        => false,
             'created_at'        => now(),

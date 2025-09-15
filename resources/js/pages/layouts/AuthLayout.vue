@@ -90,19 +90,19 @@
                 </BNavItem>
 
                 <BNavItem :href="route('back-office.medias.index')"
-                    :link-class="{ active: isCurrentPage('/back-office/media/*') }">
+                    :link-class="{ active: isCurrentPage('/back-office/media/*') }" v-if="authUser?.is_administrator">
                     <FontAwesomeIcon icon="photo-film" class="me-2" />
                     Media
                 </BNavItem>
 
                 <BNavItem role="button" @click.prevent="toggleShowSubMenu('RecycleManager')"
-                    class="d-flex justify-content-between align-items-center">
+                    class="d-flex justify-content-between align-items-center" v-if="authUser?.is_administrator">
                     <FontAwesomeIcon icon="star" class="me-2" />
                     Recycle Manager
                     <FontAwesomeIcon :icon="isSubMenuVisible('RecycleManager') ? 'chevron-up' : 'chevron-down'" />
                 </BNavItem>
 
-                <BCollapse :visible="isSubMenuVisible('RecycleManager')" class="ms-3">
+                <BCollapse :visible="isSubMenuVisible('RecycleManager')" class="ms-3" v-if="authUser?.is_administrator">
                     <BNav pills vertical>
 
                         <BNavItem :href="route('back-office.recycle-manager.companies.index')"
@@ -110,7 +110,7 @@
                             <FontAwesomeIcon icon="building" class="me-2" /> Companies
                         </BNavItem>
 
-                        <BNavItem href=""
+                        <BNavItem :href="route('back-office.recycle-manager.metal-compositions.index')"
                             :link-class="{ active: isCurrentPage('/back-office/recycle-management/metal-compositions/*') }">
                             <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
                         </BNavItem>
@@ -128,11 +128,28 @@
                     </BNav>
                 </BCollapse>
 
-                <BNavItem href=""
-                    :link-class="{ active: isCurrentPage('/back-office/users/*') }">
+                <!-- User Management -->
+                <BNavItem role="button" @click.prevent="toggleShowSubMenu('UserManagement')"
+                    class="d-flex justify-content-between align-items-center" v-if="authUser?.is_administrator">
                     <FontAwesomeIcon icon="users" class="me-2" />
-                    Users
+                    User Management
+                    <FontAwesomeIcon :icon="isSubMenuVisible('UserManagement') ? 'chevron-up' : 'chevron-down'" />
                 </BNavItem>
+
+                <BCollapse :visible="isSubMenuVisible('UserManagement')" class="ms-3" v-if="authUser?.is_administrator">
+                    <BNav pills vertical>
+                        <BNavItem href="#"
+                            :link-class="{ active: isCurrentPage('/back-office/user-management/users/*') }">
+                            <FontAwesomeIcon icon="user" class="me-2" />
+                            Users
+                        </BNavItem>
+                        <BNavItem href="#"
+                            :link-class="{ active: isCurrentPage('/back-office/user-management/user-roles/*') }">
+                            <FontAwesomeIcon icon="user-tag" class="me-2" />
+                            User Roles
+                        </BNavItem>
+                    </BNav>
+                </BCollapse>
             </BNav>
         </aside>
 

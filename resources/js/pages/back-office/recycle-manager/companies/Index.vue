@@ -5,7 +5,8 @@
         <BCard>
             <BRow class="g-3">
                 <BCol md="12">
-                    <BLink :href="route('back-office.recycle-manager.companies.create')" rel="noopener" class="btn btn-primary">
+                    <BLink :href="route('back-office.recycle-manager.companies.create')" rel="noopener"
+                        class="btn btn-primary">
                         <FontAwesomeIcon icon="plus" class="me-2" /> Create
                     </BLink>
                 </BCol>
@@ -138,6 +139,7 @@
                 <BListGroup flush>
                     <BListGroupItem>Sync medias will be deleted.</BListGroupItem>
                     <BListGroupItem>Sync activity logs will be deleted.</BListGroupItem>
+                    <BListGroupItem>Sync metal compositions will be deleted.</BListGroupItem>
                 </BListGroup>
                 <p><strong>Are you sure you want to proceed?</strong></p>
             </BModal>

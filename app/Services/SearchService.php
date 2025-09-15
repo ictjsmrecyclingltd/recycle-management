@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Services;
 
 use App\Contracts\Service\SearchServiceContract;
@@ -7,10 +6,10 @@ use App\Helpers\MediaHelper;
 use App\Helpers\SystemHelper;
 use App\Models\Company;
 use App\Models\Media;
+use App\Models\MetalComposition;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class SearchService implements SearchServiceContract
 {
@@ -404,7 +403,7 @@ class SearchService implements SearchServiceContract
             });
         }
 
-        $records = $records->where("is_administator", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+        $records = $records->where("is_administrator", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
@@ -431,7 +430,7 @@ class SearchService implements SearchServiceContract
             });
         }
 
-        $records = $records->where("is_client",true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+        $records = $records->where("is_client", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
@@ -458,7 +457,38 @@ class SearchService implements SearchServiceContract
             });
         }
 
-        $records = $records->where("is_client",true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+        $records = $records->where("is_active", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+
+        $recordItems = $records->map(fn($record) => [
+            'id'   => $record->id,
+            'name' => $record->name,
+            'slug' => $record->slug,
+        ]);
+
+        return [
+            'items'        => $recordItems,
+            'total'        => $records->total(),
+            'current_page' => $records->currentPage(),
+            'last_page'    => $records->lastPage(),
+        ];
+    }
+
+    public function metalCompositions(Request $request): array
+    {
+        $records = MetalComposition::query();
+
+        if ($request->filled('search')) {
+            $records->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->input('search') . '%')
+                    ->orWhere('email', 'like', '%' . $request->input('search') . '%');
+            });
+        }
+
+        if ($request->filled('company_id')) {
+            $records->where("company_id", $request->input('company_id'));
+        }
+
+        $records = $records->where("is_client", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
@@ -552,9 +582,14 @@ class SearchService implements SearchServiceContract
         return User::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
     }
 
-    public function company($slugOrId): User
+    public function company($slugOrId): Company
     {
         return Company::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
+    }
+
+    public function metalComposition($slugOrId): MetalComposition
+    {
+        return MetalComposition::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
     }
 
     public function mediaModel($model, $slugOrId)

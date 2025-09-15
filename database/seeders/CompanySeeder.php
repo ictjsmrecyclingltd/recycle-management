@@ -25,7 +25,7 @@ class CompanySeeder extends Seeder
             Company::truncate();
         }
 
-        Company::factory(500)->create();
+        Company::factory(255)->create();
 
         $thumbnailImageUrl = MediaHelper::defaultCompanyMedia("Image", "1:1", "company");
         if ($thumbnailImageUrl) {

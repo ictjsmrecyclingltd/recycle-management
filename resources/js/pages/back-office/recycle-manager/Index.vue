@@ -17,7 +17,7 @@
 
                 <BCol md="4">
                     <div class="d-flex justify-content-center">
-                        <BLink href="" rel="noopener" class="btn btn-link">
+                        <BLink :href="route('back-office.recycle-manager.metal-composition.index')" rel="noopener" class="btn btn-link">
                             <figure class="figure">
                                 <img src="/public/uploads/icons/company/metal-composition.png" class="img-fluid img-thumbnail"
                                     width="225" height="225" />

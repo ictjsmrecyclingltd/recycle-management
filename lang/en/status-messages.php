@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'media'        => [
+    'media'             => [
         'save'   => [
             'success' => 'Media saved successfully.',
             'failed'  => 'Failed to save media.',
@@ -12,14 +12,14 @@ return [
         ],
     ],
 
-    'activity_log' => [
+    'activity_log'      => [
         'delete' => [
             'success' => 'Activity log deleted successfully.',
             'failed'  => 'Failed to delete activity log.',
         ],
     ],
 
-    'setting'      => [
+    'setting'           => [
         'robots_txt'    => [
             'success'                       => 'Robots.txt saved successfully.',
             'failed'                        => 'Failed to save robots.txt.',
@@ -76,7 +76,7 @@ return [
         ],
     ],
 
-    'company'      => [
+    'company'           => [
         'save'     => [
             'success' => 'Company saved successfully.',
             'failed'  => 'Failed to save company.',
@@ -95,8 +95,27 @@ return [
         ],
     ],
 
+    'metal_composition' => [
+        'save'     => [
+            'success' => 'Metal composition saved successfully.',
+            'failed'  => 'Failed to save metal composition.',
+        ],
+        'active'   => [
+            'success' => 'Metal composition active successfully.',
+            'failed'  => 'Failed to active metal composition.',
+        ],
+        'inactive' => [
+            'success' => 'Metal composition inactive successfully.',
+            'failed'  => 'Failed to inactive metal composition.',
+        ],
+        'delete'   => [
+            'success' => 'Metal composition deleted successfully.',
+            'failed'  => 'Failed to delete metal composition.',
+        ],
+    ],
+
     // Auth
-    'auth'         => [
+    'auth'              => [
         'login'              => [
             'success'         => 'Logged in successfully.',
             'fail'            => 'Login failed.',
