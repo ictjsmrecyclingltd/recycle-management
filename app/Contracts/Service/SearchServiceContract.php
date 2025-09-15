@@ -3,7 +3,7 @@ namespace App\Contracts\Service;
 
 use App\Models\User;
 use App\Models\Company;
-use App\Models\MetalComposition;
+use App\Models\EWaste;
 use Illuminate\Http\Request;
 
 interface SearchServiceContract
@@ -30,7 +30,7 @@ interface SearchServiceContract
     public function medias(Request $request): array;
     public function clients(Request $request): array;
     public function companies(Request $request): array;
-    public function metalCompositions(Request $request): array;
+    public function eWastes(Request $request): array;
 
     public function mediaModels(Request $request): array;
     public function mediaCollections(Request $request): array;
@@ -39,7 +39,7 @@ interface SearchServiceContract
     public function user($slugOrId): User;
     public function client($slugOrId): User;
     public function company($slugOrId): Company;
-    public function metalComposition($slugOrId): MetalComposition;
+    public function eWaste($slugOrId): EWaste;
 
     public function mediaModel($model, $slugOrId);
 }

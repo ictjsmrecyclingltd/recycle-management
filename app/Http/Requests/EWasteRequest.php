@@ -1,10 +1,10 @@
 <?php
 namespace App\Http\Requests;
 
-use App\Models\MetalComposition;
+use App\Models\EWaste;
 use Illuminate\Foundation\Http\FormRequest;
 
-class MetalCompositionRequest extends FormRequest
+class EWasteRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -25,23 +25,23 @@ class MetalCompositionRequest extends FormRequest
     public function messages()
     {
         return [
-            "name.required"       => __("form-requests.metal_composition.name.required"),
-            "name.string"         => __("form-requests.metal_composition.name.string"),
-            "name.max"            => __("form-requests.metal_composition.name.max"),
+            "name.required"       => __("form-requests.e_waste.name.required"),
+            "name.string"         => __("form-requests.e_waste.name.string"),
+            "name.max"            => __("form-requests.e_waste.name.max"),
 
-            "weight.min"          => __("form-requests.metal_composition.weight.min"),
+            "weight.min"          => __("form-requests.e_waste.weight.min"),
         ];
     }
 
     public function withValidator($validator)
     {
-        $record = MetalComposition::where('slug', $this->route('slug'))->first();
+        $record = EWaste::where('slug', $this->route('slug'))->first();
 
         $validator->after(function ($validator) use ($record) {
             $aVData = $validator->getData();
 
             if (isset($aVData["name"])) {
-                $sameCount = MetalComposition::where("name", $aVData["name"]);
+                $sameCount = EWaste::where("name", $aVData["name"]);
                 if ($record) {
                     $sameCount = $sameCount->where("id", "!=", $record->id);
                 }
@@ -52,7 +52,7 @@ class MetalCompositionRequest extends FormRequest
                 $sameCount = $sameCount->count();
                 if ($sameCount > 0) {
                     $validator->errors()->add(
-                        'name', __("form-requests.metal_composition.name.unique"),
+                        'name', __("form-requests.e_waste.name.unique"),
                     );
                 }
             }

@@ -128,9 +128,9 @@ class Company extends Model implements HasMedia
         return $this->belongsTo(User::class);
     }
 
-    public function metalCompositions(): HasMany
+    public function eWastes(): HasMany
     {
-        return $this->hasMany(MetalComposition::class);
+        return $this->hasMany(EWaste::class);
     }
 
     public function updatedBy(): ?User

@@ -6,7 +6,7 @@ use App\Helpers\MediaHelper;
 use App\Helpers\SystemHelper;
 use App\Models\Company;
 use App\Models\Media;
-use App\Models\MetalComposition;
+use App\Models\EWaste;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -473,9 +473,9 @@ class SearchService implements SearchServiceContract
         ];
     }
 
-    public function metalCompositions(Request $request): array
+    public function eWastes(Request $request): array
     {
-        $records = MetalComposition::query();
+        $records = EWaste::query();
 
         if ($request->filled('search')) {
             $records->where(function ($q) use ($request) {
@@ -587,9 +587,9 @@ class SearchService implements SearchServiceContract
         return Company::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
     }
 
-    public function metalComposition($slugOrId): MetalComposition
+    public function eWaste($slugOrId): EWaste
     {
-        return MetalComposition::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
+        return EWaste::where("id", $slugOrId)->orWhere("slug", $slugOrId)->firstOrFail();
     }
 
     public function mediaModel($model, $slugOrId)

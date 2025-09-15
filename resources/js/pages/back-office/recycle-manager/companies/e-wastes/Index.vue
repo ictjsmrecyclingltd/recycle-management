@@ -1,11 +1,11 @@
 <template>
 
-    <Head title="Metal compositions" />
+    <Head title="E Wastes" />
     <div class="dynamic-page">
         <BCard>
             <BRow class="g-3">
                 <BCol md="12">
-                    <BLink :href="route('back-office.recycle-manager.companies.metal-compositions.create', { companySlug: props?.company?.slug })"
+                    <BLink :href="route('back-office.recycle-manager.companies.e-wastes.create', { companySlug: props?.company?.slug })"
                         rel="noopener" class="btn btn-primary">
                         <FontAwesomeIcon icon="plus" class="me-2" /> Create
                     </BLink>
@@ -73,10 +73,6 @@
                                 {{ formatDateTime(data.item.created_at) }}
                             </template>
 
-                            <template #cell(comnpany)="data">
-                                {{ data.item.comnpany ? data.item.comnpany.name : 'Main' }}
-                            </template>
-
                             <template #cell(is_active)="data">
                                 {{ data.item.is_active ? 'Yes' : "No" }}
                             </template>
@@ -85,14 +81,14 @@
                                 <BDropdown variant="secondary" size="sm" right text="Actions" boundary="document">
                                     <BDropdownItem>
                                         <BButton size="sm" variant="info"
-                                            :href="route('back-office.recycle-manager.companies.metal-compositions.details', { companySlug: props?.company?.slug, slug: data.item.slug })">
+                                            :href="route('back-office.recycle-manager.companies.e-wastes.details', { companySlug: props?.company?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="info" class="me-1" /> Details
                                         </BButton>
                                     </BDropdownItem>
 
                                     <BDropdownItem>
                                         <BButton size="sm" variant="primary"
-                                            :href="route('back-office.recycle-manager.companies.metal-compositions.edit', { companySlug: props?.company?.slug, slug: data.item.slug })">
+                                            :href="route('back-office.recycle-manager.companies.e-wastes.edit', { companySlug: props?.company?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="pen" class="me-1" /> Edit
                                         </BButton>
                                     </BDropdownItem>
@@ -192,7 +188,6 @@ const props = defineProps({
 const tableFields = [
     { key: 'sl', label: 'SL' },
     { key: 'name', label: 'Name' },
-    { key: 'comnpany', label: 'Comnpany' },
     { key: 'created_at', label: 'Created At' },
     { key: 'is_active', label: 'Active' },
     { key: 'actions', label: '' },
@@ -217,7 +212,7 @@ const applyFilter = () => {
     if (filterForm.processing) return
 
     const cleanParams = itemListFilterParameters(window.location.search, filterForm.data())
-    intertiaJsRoute.get(route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: props?.company?.slug }), cleanParams, {
+    intertiaJsRoute.get(route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: props?.company?.slug }), cleanParams, {
         replace: true,
         preserveScroll: true,
         preserveState: true,
@@ -236,7 +231,7 @@ const handleDelete = (record) => {
     if (!record || deleteProcessing.value) return
 
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.metal-compositions.delete', { companySlug: props?.company?.slug, slug: record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.e-wastes.delete', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             showDeleteModal.value = false
             deletingRow.value = null
@@ -249,7 +244,7 @@ const handleInactive = (record) => {
     if (inactiveProcessing.value) return
     inactiveProcessing.value = true
 
-    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.inactive', { companySlug: props?.company?.slug, slug: record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.e-wastes.inactive', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             inactiveProcessing.value = false
         },
@@ -260,7 +255,7 @@ const handleActive = (record) => {
     if (activeProcessing.value) return
     activeProcessing.value = true
 
-    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.metal-compositions.active', { companySlug: props?.company?.slug, slug: record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.e-wastes.active', { companySlug: props?.company?.slug, slug: record?.slug }), {
         onFinish: () => {
             activeProcessing.value = false
         },
@@ -292,7 +287,7 @@ onMounted(async () => {
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
                 { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
-                { text: 'Metal compositions', active: true },
+                { text: 'E Wastes', active: true },
             ],
         })
     )

@@ -2,10 +2,10 @@
 namespace App\Http\Controllers\BackOffice;
 
 use App\Contracts\Service\BackOffice\CompanyServiceContract;
-use App\Contracts\Service\BackOffice\MetalCompositionServiceContract;
+use App\Contracts\Service\BackOffice\EWasteServiceContract;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CompanyRequest;
-use App\Http\Requests\MetalCompositionRequest;
+use App\Http\Requests\EWasteRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -13,14 +13,14 @@ use Inertia\Inertia;
 class RecycleManagerController extends Controller
 {
     protected CompanyServiceContract $companyService;
-    protected MetalCompositionServiceContract $metalCompositionService;
+    protected EWasteServiceContract $eWasteService;
 
     public function __construct(
         CompanyServiceContract $companyService,
-        MetalCompositionServiceContract $metalCompositionService
+        EWasteServiceContract $eWasteService
     ) {
         $this->companyService          = $companyService;
-        $this->metalCompositionService = $metalCompositionService;
+        $this->eWasteService = $eWasteService;
         $this->middleware(['auth', 'verified', 'administrator.only']);
     }
 
@@ -141,131 +141,131 @@ class RecycleManagerController extends Controller
         ]);
     }
 
-    // MetalComposition
-    public function metalCompositionIndex(Request $request, $companySlug)
+    // EWaste
+    public function eWasteIndex(Request $request, $companySlug)
     {
         $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->new();
+        $record = $this->eWasteService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->metalCompositionService->search($request, $company);
+        $records = $this->eWasteService->search($request, $company);
 
-        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Index', [
+        return Inertia::render('back-office/recycle-manager/companies/e-wastes/Index', [
             'records' => $records,
             'company' => $company,
         ]);
     }
 
-    public function metalCompositionDetails(Request $request, $companySlug, $slug)
+    public function eWasteDetails(Request $request, $companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->record($company, $slug);
+        $record = $this->eWasteService->record($company, $slug);
 
-        $record = $this->metalCompositionService->lazyLoad($request, $company, $record);
+        $record = $this->eWasteService->lazyLoad($request, $company, $record);
 
         Gate::authorize('create', $record);
 
-        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Details', [
+        return Inertia::render('back-office/recycle-manager/companies/e-wastes/Details', [
             'record'  => $record,
             'company' => $company,
         ]);
     }
 
-    public function metalCompositionCreate($companySlug)
+    public function eWasteCreate($companySlug)
     {
         $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->new();
+        $record = $this->eWasteService->new();
         Gate::authorize('create', $record);
 
-        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Create', [
+        return Inertia::render('back-office/recycle-manager/companies/e-wastes/Create', [
             'record'  => $record,
             'company' => $company,
         ]);
     }
 
-    public function metalCompositionEdit(Request $request, $companySlug, $slug)
+    public function eWasteEdit(Request $request, $companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->record($company, $slug);
-        $record = $this->metalCompositionService->lazyLoad($request, $company, $record);
+        $record = $this->eWasteService->record($company, $slug);
+        $record = $this->eWasteService->lazyLoad($request, $company, $record);
         Gate::authorize('update', $record);
 
-        return Inertia::render('back-office/recycle-manager/companies/metal-compositions/Create', [
+        return Inertia::render('back-office/recycle-manager/companies/e-wastes/Create', [
             'record'  => $record,
             'company' => $company,
         ]);
     }
 
-    public function metalCompositionSave(MetalCompositionRequest $request, $companySlug)
+    public function eWasteSave(EWasteRequest $request, $companySlug)
     {
         $company = $this->companyService->record($companySlug);
 
-        $record = $this->metalCompositionService->new();
+        $record = $this->eWasteService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->metalCompositionService->save($request, $company, $record);
+        $result = $this->eWasteService->save($request, $company, $record);
 
-        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionUpdate(MetalCompositionRequest $request, $companySlug, $slug)
+    public function eWasteUpdate(EWasteRequest $request, $companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->metalCompositionService->record($company, $slug);
+        $record  = $this->eWasteService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->save($request, $company, $record);
+        $result = $this->eWasteService->save($request, $company, $record);
 
-        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionActive($companySlug, $slug)
+    public function eWasteActive($companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->metalCompositionService->record($company, $slug);
+        $record  = $this->eWasteService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->active($company, $record);
+        $result = $this->eWasteService->active($company, $record);
 
-        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionInactive($companySlug, $slug)
+    public function eWasteInactive($companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->metalCompositionService->record($company, $slug);
+        $record  = $this->eWasteService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->inactive($company, $record);
+        $result = $this->eWasteService->inactive($company, $record);
 
-        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
     }
 
-    public function metalCompositionDelete($companySlug, $slug)
+    public function eWasteDelete($companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->metalCompositionService->record($company, $slug);
+        $record  = $this->eWasteService->record($company, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->metalCompositionService->delete($company, $record);
+        $result = $this->eWasteService->delete($company, $record);
 
-        return to_route('back-office.recycle-manager.companies.metal-compositions.index', ['companySlug' => $company->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);

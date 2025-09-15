@@ -111,6 +111,12 @@
                 </BCol>
 
                 <BCol md="12">
+                    <BCard header="Recent e-wastes" header-tag="header">
+                        <RecentEWastes :company="record" />
+                    </BCard>
+                </BCol>
+
+                <BCol md="12">
                     <BCard header="Activity Logs" header-tag="header">
                         <RecentActivities :model-slug="'company'" :model="record" />
                     </BCard>
@@ -138,8 +144,8 @@
                             </BButton>
 
                             <BButton variant="outline-secondary"
-                                :href="route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: record?.slug })">
-                                <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
+                                :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: record?.slug })">
+                                <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
                             </BButton>
 
                         </BButtonGroup>
@@ -154,7 +160,7 @@
                             <BListGroup flush>
                                 <BListGroupItem>Sync medias will be deleted.</BListGroupItem>
                                 <BListGroupItem>Sync activity logs will be deleted.</BListGroupItem>
-                                <BListGroupItem>Sync metal compositions will be deleted.</BListGroupItem>
+                                <BListGroupItem>Sync e wastes will be deleted.</BListGroupItem>
                             </BListGroup>
                             <p><strong>Are you sure you want to proceed?</strong></p>
                         </BModal>
@@ -167,6 +173,7 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
+import RecentEWastes from '@/components/back-office/company/RecentEWastes.vue'
 import RecentActivities from '@/components/back-office/activity-log/RecentModelActivities.vue'
 
 import { ref, onMounted, nextTick, inject } from 'vue'

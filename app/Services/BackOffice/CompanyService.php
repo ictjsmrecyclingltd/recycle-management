@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Services\BackOffice;
 
 use App\Contracts\Service\BackOffice\CompanyServiceContract;
@@ -16,7 +15,7 @@ use Spatie\Activitylog\Facades\LogBatch;
 
 class CompanyService implements CompanyServiceContract
 {
-    public function new(): Company
+    public function new (): Company
     {
         return new Company();
     }
@@ -29,6 +28,7 @@ class CompanyService implements CompanyServiceContract
     public function lazyLoad(Request $request, Company $record): Company
     {
         $record->load([
+            'eWastes'    => fn($query)    => $query->latest()->take(5),
             'createdBy',
             'activities' => fn($query) => $query->latest()->take(5),
             'activities.causer',

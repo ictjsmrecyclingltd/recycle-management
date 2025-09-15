@@ -95,22 +95,22 @@ return [
         ],
     ],
 
-    'metal_composition' => [
+    'e_waste' => [
         'save'     => [
-            'success' => 'Metal composition saved successfully.',
-            'failed'  => 'Failed to save metal composition.',
+            'success' => 'E Waste saved successfully.',
+            'failed'  => 'Failed to save e waste.',
         ],
         'active'   => [
-            'success' => 'Metal composition active successfully.',
-            'failed'  => 'Failed to active metal composition.',
+            'success' => 'E Waste active successfully.',
+            'failed'  => 'Failed to active e waste.',
         ],
         'inactive' => [
-            'success' => 'Metal composition inactive successfully.',
-            'failed'  => 'Failed to inactive metal composition.',
+            'success' => 'E Waste inactive successfully.',
+            'failed'  => 'Failed to inactive e waste.',
         ],
         'delete'   => [
-            'success' => 'Metal composition deleted successfully.',
-            'failed'  => 'Failed to delete metal composition.',
+            'success' => 'E Waste deleted successfully.',
+            'failed'  => 'Failed to delete e waste.',
         ],
     ],
 

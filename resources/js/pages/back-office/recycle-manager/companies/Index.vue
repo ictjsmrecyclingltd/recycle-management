@@ -88,8 +88,8 @@
 
                                     <BDropdownItem>
                                         <BButton size="sm" variant="secondary"
-                                            :href="route('back-office.recycle-manager.companies.metal-compositions.index', { companySlug: data.item?.slug })">
-                                            <FontAwesomeIcon icon="explosion" class="me-2" /> Metal Compositions
+                                            :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
                                         </BButton>
                                     </BDropdownItem>
 
@@ -144,7 +144,7 @@
                 <BListGroup flush>
                     <BListGroupItem>Sync medias will be deleted.</BListGroupItem>
                     <BListGroupItem>Sync activity logs will be deleted.</BListGroupItem>
-                    <BListGroupItem>Sync metal compositions will be deleted.</BListGroupItem>
+                    <BListGroupItem>Sync e wastes will be deleted.</BListGroupItem>
                 </BListGroup>
                 <p><strong>Are you sure you want to proceed?</strong></p>
             </BModal>

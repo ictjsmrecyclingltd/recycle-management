@@ -130,9 +130,9 @@ class SearchController extends Controller
         return response()->json($records);
     }
 
-    public function metalCompositions(Request $request)
+    public function eWastes(Request $request)
     {
-        $records = $this->searchService->metalCompositions($request);
+        $records = $this->searchService->eWastes($request);
         return response()->json($records);
     }
 
@@ -175,9 +175,9 @@ class SearchController extends Controller
         return response()->json($record);
     }
 
-    public function metalComposition($slugOrId)
+    public function eWaste($slugOrId)
     {
-        $record = $this->searchService->metalComposition($slugOrId);
+        $record = $this->searchService->eWaste($slugOrId);
         return response()->json($record);
     }
 

@@ -1,9 +1,9 @@
 <template>
 
-    <Head :title="isUpdate ? `${props.record?.name}` + ' edit' : 'Metal composition create'" />
+    <Head :title="isUpdate ? `${props.record?.name}` + ' edit' : 'E Waste create'" />
 
     <div class="dynamic-page">
-        <BCard :header="isUpdate ? `${props.record?.name}` + ' edit' : 'Metal composition create'" header-tag="header">
+        <BCard :header="isUpdate ? `${props.record?.name}` + ' edit' : 'E Waste create'" header-tag="header">
             <BForm @submit.prevent="handleSave" enctype="multipart/form-data" name="saveForm">
                 <BRow class="g-3">
                     <BCol md="6">
@@ -98,7 +98,7 @@ const props = defineProps({
 
 const isUpdate = computed(() => !!props.record?.slug)
 
-const metalConpositionUnit = import.meta.env.VITE_METAL_COMPOSITIONS_UNIT
+const metalConpositionUnit = import.meta.env.VITE_E_WASTES_UNIT
 
 const saveForm = useForm({
     name: props.record?.name || null,
@@ -149,12 +149,12 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.companies.metal-compositions.update', { companySlug: props?.company?.slug,slug: props.record?.slug }),
+            route('back-office.recycle-manager.companies.e-wastes.update', { companySlug: props?.company?.slug,slug: props.record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
     } else {
-        saveForm.post(route('back-office.recycle-manager.companies.metal-compositions.save',{companySlug: props?.company?.slug,}), requestConfig)
+        saveForm.post(route('back-office.recycle-manager.companies.e-wastes.save',{companySlug: props?.company?.slug,}), requestConfig)
     }
 }
 
@@ -167,7 +167,7 @@ onMounted(async () => {
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
                 { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
-                { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'Metal composition create'), active: true }
+                { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'E Waste create'), active: true }
             ],
         })
     )

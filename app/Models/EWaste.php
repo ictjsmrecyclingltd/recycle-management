@@ -1,8 +1,8 @@
 <?php
 namespace App\Models;
 
-use App\Observers\MetalCompositionObserver;
-use App\Policies\MetalCompositionPolicy;
+use App\Observers\EWasteObserver;
+use App\Policies\EWastePolicy;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,13 +14,13 @@ use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
-#[UsePolicy(MetalCompositionPolicy::class)]
-#[ObservedBy([MetalCompositionObserver::class])]
-class MetalComposition extends Model
+#[UsePolicy(EWastePolicy::class)]
+#[ObservedBy([EWasteObserver::class])]
+class EWaste extends Model
 {
     use HasSlug, HasFactory, LogsActivity;
 
-    protected $table = 'metal_compositions';
+    protected $table = 'e_wastes';
 
     protected $fillable = [
         'name',
@@ -77,7 +77,7 @@ class MetalComposition extends Model
 
                 "is_active",
             ])
-            ->useLogName('Metal Composition')
+            ->useLogName('E Waste')
             ->setDescriptionForEvent(fn(string $eventName) => "The record has been {$eventName}.")
             ->logOnlyDirty()
             ->logExcept([

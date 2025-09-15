@@ -3,18 +3,18 @@
 namespace App\Policies;
 
 use App\Models\User;
-use App\Models\MetalComposition;
+use App\Models\EWaste;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Log;
 
-class MetalCompositionPolicy
+class EWastePolicy
 {
     public function viewAny(User $user): Response
     {
         return Response::allow();
     }
 
-    public function view(User $user, MetalComposition $metalComposition): Response
+    public function view(User $user, EWaste $eWaste): Response
     {
         return Response::allow();
     }
@@ -24,12 +24,12 @@ class MetalCompositionPolicy
         return Response::allow();
     }
 
-    public function update(User $user, MetalComposition $metalComposition): Response
+    public function update(User $user, EWaste $eWaste): Response
     {
         return Response::allow();
     }
 
-    public function delete(User $user, MetalComposition $metalComposition): Response
+    public function delete(User $user, EWaste $eWaste): Response
     {
 
         return Response::allow();

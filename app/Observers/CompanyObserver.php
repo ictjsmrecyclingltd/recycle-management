@@ -17,8 +17,8 @@ class CompanyObserver
             $record->activities()->delete();
         }
 
-        if ($record->metalCompositions()->count() > 0) {
-            $record->metalCompositions()->delete();
+        if ($record->eWastes()->count() > 0) {
+            $record->eWastes()->delete();
         }
 
         if ($record->getMedia($record->media_collection_name)->count() > 0) {

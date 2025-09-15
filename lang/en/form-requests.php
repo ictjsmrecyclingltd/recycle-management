@@ -376,7 +376,7 @@ return [
         ],
     ],
 
-    'metal_composition'                   => [
+    'e_waste'                   => [
         'name'                               => [
             'required' => 'Name is required.',
             'string'   => 'Name must be string.',
