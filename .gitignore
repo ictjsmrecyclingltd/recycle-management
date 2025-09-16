@@ -18,6 +18,8 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/storage/media-library
+/storage/media-library/*
 /vendor
 Homestead.json
 Homestead.yaml
