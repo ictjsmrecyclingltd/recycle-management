@@ -63,11 +63,11 @@
                                     <BListGroup flush>
                                         <BListGroupItem>
                                             <strong>Created At</strong>:
-                                            {{ record?.created_at ? formatDateTime(record.created_at) : 'Not added' }}
+                                            {{ record?.created_at ? formatDateTime(record.created_at) : 'N/A' }}
                                         </BListGroupItem>
                                         <BListGroupItem>
                                             <strong>Created By</strong>:
-                                            {{ record?.created_by?.name || 'Not added' }}
+                                            {{ record?.created_by?.name || 'N/A' }}
                                         </BListGroupItem>
                                     </BListGroup>
                                 </div>

@@ -49,7 +49,7 @@
                             <BCol md="6">
                                 <BCard>
                                     <h5>Description</h5>
-                                    {{ record?.description || 'Not added.' }}
+                                    {{ record?.description || 'N/A' }}
                                 </BCard>
                             </BCol>
 
@@ -84,10 +84,10 @@
                                     <BListGroup flush>
                                         <BListGroupItem>
                                             <strong>Created At</strong>: {{ record?.created_at ?
-                                            formatDateTime(record.created_at) : 'Not added' }}
+                                            formatDateTime(record.created_at) : 'N/A' }}
                                         </BListGroupItem>
                                         <BListGroupItem>
-                                            <strong>Created By</strong>: {{ record?.created_by?.name || 'Not added' }}
+                                            <strong>Created By</strong>: {{ record?.created_by?.name || 'N/A' }}
                                         </BListGroupItem>
                                     </BListGroup>
                                 </div>
