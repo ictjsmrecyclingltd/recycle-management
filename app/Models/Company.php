@@ -136,7 +136,7 @@ class Company extends Model implements HasMedia
 
     public function users(): BelongsToMany
     {
-        return $this->belongsToMany(User::class)->withPivot('is_contact_person');
+        return $this->belongsToMany(User::class);
     }
 
     public function updatedBy(): ?User

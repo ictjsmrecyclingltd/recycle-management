@@ -18,7 +18,7 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password'          => static::$password ??= Hash::make('password'),
             'remember_token'    => Str::random(10),
-            'birth_date'        => fake()->dateTimeBetween('-70 years', '-18 years')->format('Y-m-d'),
+            'birth_date'        => fake()->dateTimeBetween('-25 years', '-18 years')->format('Y-m-d'),
 
             'gender'            => fake()->randomElement(['Male', 'Female']),
             'religion'          => fake()->randomElement(['Islam', 'Hindu', 'Christian', 'Other']),

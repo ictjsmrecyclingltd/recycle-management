@@ -107,7 +107,7 @@ class ClientService implements ClientServiceContract
             }
             $record->save();
 
-            self::syncCompany($request, $company, $record);
+            self::syncCompany($company, $record);
             self::saveImage($request, $record);
 
             LogBatch::endBatch();
@@ -224,15 +224,9 @@ class ClientService implements ClientServiceContract
         }
     }
 
-    private static function syncCompany(ClientRequest $request, Company $company, Client $record)
+    private static function syncCompany(Company $company, Client $record)
     {
-        $syncCompnayIds = [];
-
-        $syncCompnayIds[$company->id] = [
-            'is_contact_person' => $request->input("is_contact_person") ? true : false,
-        ];
-
-        $record->companies()->sync($syncCompnayIds);
+        $record->companies()->sync($company->id);
     }
 
     private static function saveImage(ClientRequest $request, Client $record)

@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('company_user', function (Blueprint $table) {
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('company_id')->constrained()->onDelete('cascade');
-            $table->boolean('is_contact_person')->default(false);
             $table->primary(['user_id', 'company_id']);
         });
     }

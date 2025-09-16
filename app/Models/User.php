@@ -178,7 +178,7 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
 
     public function companies(): BelongsToMany
     {
-        return $this->belongsToMany(Company::class) ->withPivot('is_contact_person');
+        return $this->belongsToMany(Company::class);
     }
 
     public function updatedBy(): ?User

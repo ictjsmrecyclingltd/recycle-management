@@ -26,7 +26,6 @@ class ClientRequest extends FormRequest
             'profession'            => ["nullable", "max:255"],
             'profile_image'         => ["nullable", "image", "mimes:jpg,jpeg,png,webp"],
 
-            "is_contact_person"     => ["required", "boolean"],
             "set_as_verify_email"   => ["required", "boolean"],
             "change_password"       => ["required", "boolean"],
 
@@ -67,8 +66,6 @@ class ClientRequest extends FormRequest
             'change_password.required'          => __('form-requests.client.change_password.required'),
             'change_password.boolean'           => __('form-requests.client.change_password.boolean'),
 
-            'is_contact_person.required'        => __('form-requests.client.is_contact_person.required'),
-            'is_contact_person.boolean'         => __('form-requests.client.is_contact_person.boolean'),
 
             'set_as_verify_email.required'      => __('form-requests.client.set_as_verify_email.required'),
             'set_as_verify_email.boolean'       => __('form-requests.client.set_as_verify_email.boolean'),

@@ -124,16 +124,16 @@
                                     </BDropdownItem>
 
                                     <BDropdownItem>
-                                        <BButton size="sm" variant="secondary"
-                                            :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: data.item?.slug })">
-                                            <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
+                                        <BButton size="sm" variant="dark"
+                                            :href="route('back-office.recycle-manager.companies.clients.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="users" class="me-2" /> Clients
                                         </BButton>
                                     </BDropdownItem>
 
                                     <BDropdownItem>
-                                        <BButton size="sm" variant="dark"
-                                            :href="route('back-office.recycle-manager.companies.clients.index', { companySlug: data.item?.slug })">
-                                            <FontAwesomeIcon icon="users" class="me-2" /> Clients
+                                        <BButton size="sm" variant="secondary"
+                                            :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
                                         </BButton>
                                     </BDropdownItem>
                                 </BDropdown>

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 use App\Models\Company;
 use App\Models\User as Client;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Log;
 
 class ClientSeeder extends Seeder
 {
@@ -15,12 +14,10 @@ class ClientSeeder extends Seeder
             $syncClientIds = [];
             $clients       = Client::where("is_client", true)->whereNull("deleted_at")->inRandomOrder()->take(15)->get();
 
-            foreach ($clients as $index => $client) {
-                $syncClientIds[$client->id] = [
-                    'is_contact_person' => ($index == 0) ? true : false,
-                ];
+            foreach ($clients as $client) {
+                $syncClientIds[] = $client->id;
             }
-            $company->users()->sync($syncClientIds);
+            $company->users()->sync($client->id);
         }
     }
 }

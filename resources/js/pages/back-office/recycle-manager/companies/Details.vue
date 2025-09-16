@@ -151,14 +151,14 @@
                                 <FontAwesomeIcon icon="trash" class="me-2" /> Delete
                             </BButton>
 
-                            <BButton variant="outline-secondary"
-                                :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: record?.slug })">
-                                <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
-                            </BButton>
-
                             <BButton variant="outline-dark"
                                 :href="route('back-office.recycle-manager.companies.clients.index', { companySlug: record?.slug })">
                                 <FontAwesomeIcon icon="users" class="me-2" /> Clients
+                            </BButton>
+
+                            <BButton variant="outline-secondary"
+                                :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: record?.slug })">
+                                <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
                             </BButton>
 
                         </BButtonGroup>

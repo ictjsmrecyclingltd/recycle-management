@@ -434,10 +434,7 @@ return [
             'boolean'  => 'Change password must be true or false.',
         ],
 
-        'is_contact_person'     => [
-            'required' => 'Is contact person is required.',
-            'boolean'  => 'Is contact person must be true or false.',
-        ],
+
         'password_confirmation' => [
             'required_if' => 'Password confirmation is required.',
             'boolean'     => 'Password confirmation must be true or false.',
