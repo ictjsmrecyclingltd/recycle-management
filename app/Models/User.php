@@ -12,6 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 // Activity log
 use Spatie\Activitylog\LogOptions;
@@ -82,7 +83,7 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     }
 
     protected $appends = [
-        'age',
+        'age','is_active'
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -160,6 +161,11 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
         return $this->birth_date ? Carbon::parse($this->birth_date)->age : null;
     }
 
+    public function getIsActiveAttribute(): bool
+    {
+        return ($this->deleted_at == null) ? true : false;
+    }
+
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by_id');
@@ -168,6 +174,11 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     public function createdUsers(): HasMany
     {
         return $this->hasMany(User::class, 'created_by_id');
+    }
+
+    public function companies(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class) ->withPivot('is_contact_person');
     }
 
     public function updatedBy(): ?User

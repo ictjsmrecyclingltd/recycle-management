@@ -87,13 +87,6 @@
                                     </BDropdownItem>
 
                                     <BDropdownItem>
-                                        <BButton size="sm" variant="secondary"
-                                            :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: data.item?.slug })">
-                                            <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
-                                        </BButton>
-                                    </BDropdownItem>
-
-                                    <BDropdownItem>
                                         <BButton size="sm" variant="primary"
                                             :href="route('back-office.recycle-manager.companies.edit', { slug: data.item.slug })">
                                             <FontAwesomeIcon icon="pen" class="me-1" /> Edit
@@ -127,6 +120,20 @@
                                                 v-if="deleteProcessing && deletingRow?.slug === data.item.slug"
                                                 class="me-1" />
                                             <FontAwesomeIcon icon="trash" /> Delete
+                                        </BButton>
+                                    </BDropdownItem>
+
+                                    <BDropdownItem>
+                                        <BButton size="sm" variant="secondary"
+                                            :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
+                                        </BButton>
+                                    </BDropdownItem>
+
+                                    <BDropdownItem>
+                                        <BButton size="sm" variant="dark"
+                                            :href="route('back-office.recycle-manager.companies.clients.index', { companySlug: data.item?.slug })">
+                                            <FontAwesomeIcon icon="users" class="me-2" /> Clients
                                         </BButton>
                                     </BDropdownItem>
                                 </BDropdown>
@@ -164,7 +171,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { library as FontAwesomeLibrary } from '@fortawesome/fontawesome-svg-core'
 import {
     faTrash, faFilter, faInfo,
-    faPlus, faPen, faEye, faEyeSlash, faExplosion
+    faPlus, faPen, faEye, faEyeSlash, faExplosion, faUsers
 } from '@fortawesome/free-solid-svg-icons'
 
 import { formatDateTime } from '@/composables/useDateTime'
@@ -175,7 +182,7 @@ import {
 
 import 'vue-select/dist/vue-select.css'
 
-FontAwesomeLibrary.add(faTrash, faFilter, faInfo, faPlus, faPen, faEye, faEyeSlash, faExplosion)
+FontAwesomeLibrary.add(faTrash, faFilter, faInfo, faPlus, faPen, faEye, faEyeSlash, faExplosion, faUsers)
 
 defineOptions({ layout: Layout })
 

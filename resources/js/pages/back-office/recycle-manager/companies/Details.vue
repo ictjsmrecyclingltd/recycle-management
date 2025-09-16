@@ -117,6 +117,12 @@
                 </BCol>
 
                 <BCol md="12">
+                    <BCard header="Recent clients" header-tag="header">
+                        <RecentClients :company="record" />
+                    </BCard>
+                </BCol>
+
+                <BCol md="12">
                     <BCard header="Activity Logs" header-tag="header">
                         <RecentActivities :model-slug="'company'" :model="record" />
                     </BCard>
@@ -132,10 +138,12 @@
 
                             <BButton v-if="record?.is_active" variant="outline-secondary" @click="handleInactive"
                                 :disabled="inactiveProcessing">
+                                <FontAwesomeIcon icon="eye-slash" class="me-2" />
                                 <BSpinner small v-if="inactiveProcessing" class="me-2" /> Inactive
                             </BButton>
                             <BButton v-else variant="outline-success" @click="handleActive"
                                 :disabled="activeProcessing">
+                                <FontAwesomeIcon icon="eye" class="me-2" />
                                 <BSpinner small v-if="activeProcessing" class="me-2" /> Active
                             </BButton>
 
@@ -146,6 +154,11 @@
                             <BButton variant="outline-secondary"
                                 :href="route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: record?.slug })">
                                 <FontAwesomeIcon icon="explosion" class="me-2" /> E Wastes
+                            </BButton>
+
+                            <BButton variant="outline-dark"
+                                :href="route('back-office.recycle-manager.companies.clients.index', { companySlug: record?.slug })">
+                                <FontAwesomeIcon icon="users" class="me-2" /> Clients
                             </BButton>
 
                         </BButtonGroup>
@@ -174,6 +187,7 @@
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
 import RecentEWastes from '@/components/back-office/company/RecentEWastes.vue'
+import RecentClients from '@/components/back-office/company/RecentClients.vue'
 import RecentActivities from '@/components/back-office/activity-log/RecentModelActivities.vue'
 
 import { ref, onMounted, nextTick, inject } from 'vue'
@@ -181,11 +195,11 @@ import { Head, router as intertiaJsRoute } from '@inertiajs/vue3'
 
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome"
 import { library as FontAwesomeLibrary } from '@fortawesome/fontawesome-svg-core'
-import { faTrash, faPen, faEye, faEyeSlash, faExplosion } from '@fortawesome/free-solid-svg-icons'
+import { faTrash, faPen, faEye, faEyeSlash, faExplosion, faUsers, faInfo } from '@fortawesome/free-solid-svg-icons'
 
 import { formatDateTime } from '@/composables/useDateTime'
 
-FontAwesomeLibrary.add(faTrash, faPen, faEye, faEyeSlash, faExplosion)
+FontAwesomeLibrary.add(faTrash, faPen, faEye, faEyeSlash, faExplosion, faUsers, faInfo)
 
 defineOptions({ layout: Layout })
 

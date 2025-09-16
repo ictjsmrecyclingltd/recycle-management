@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'media'             => [
+    'media'        => [
         'save'   => [
             'success' => 'Media saved successfully.',
             'failed'  => 'Failed to save media.',
@@ -12,14 +12,14 @@ return [
         ],
     ],
 
-    'activity_log'      => [
+    'activity_log' => [
         'delete' => [
             'success' => 'Activity log deleted successfully.',
             'failed'  => 'Failed to delete activity log.',
         ],
     ],
 
-    'setting'           => [
+    'setting'      => [
         'robots_txt'    => [
             'success'                       => 'Robots.txt saved successfully.',
             'failed'                        => 'Failed to save robots.txt.',
@@ -76,7 +76,7 @@ return [
         ],
     ],
 
-    'company'           => [
+    'company'      => [
         'save'     => [
             'success' => 'Company saved successfully.',
             'failed'  => 'Failed to save company.',
@@ -95,7 +95,7 @@ return [
         ],
     ],
 
-    'e_waste' => [
+    'e_waste'      => [
         'save'     => [
             'success' => 'E Waste saved successfully.',
             'failed'  => 'Failed to save e waste.',
@@ -114,8 +114,27 @@ return [
         ],
     ],
 
+    'client'       => [
+        'save'     => [
+            'success' => 'Client saved successfully.',
+            'failed'  => 'Failed to save client.',
+        ],
+        'active'   => [
+            'success' => 'Client active successfully.',
+            'failed'  => 'Failed to active client.',
+        ],
+        'inactive' => [
+            'success' => 'Client inactive successfully.',
+            'failed'  => 'Failed to inactive client.',
+        ],
+        'delete'   => [
+            'success' => 'Client deleted successfully.',
+            'failed'  => 'Failed to delete client.',
+        ],
+    ],
+
     // Auth
-    'auth'              => [
+    'auth'         => [
         'login'              => [
             'success'         => 'Logged in successfully.',
             'fail'            => 'Login failed.',

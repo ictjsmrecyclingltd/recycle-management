@@ -28,6 +28,7 @@ class CompanyService implements CompanyServiceContract
     public function lazyLoad(Request $request, Company $record): Company
     {
         $record->load([
+            'users'    => fn($query)    => $query->latest()->take(5),
             'eWastes'    => fn($query)    => $query->latest()->take(5),
             'createdBy',
             'activities' => fn($query) => $query->latest()->take(5),

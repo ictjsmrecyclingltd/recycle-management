@@ -143,6 +143,19 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
                     Route::patch('active/{slug}', [RecycleManagerController::class, 'eWasteActive'])->name('active');
                     Route::patch('inactive/{slug}', [RecycleManagerController::class, 'eWasteInactive'])->name('inactive');
                 });
+
+                Route::prefix('clients')->name('clients.')->group(function () {
+                    Route::get('/', [RecycleManagerController::class, 'clientIndex'])->name('index');
+                    Route::get('create', [RecycleManagerController::class, 'clientCreate'])->name('create');
+                    Route::get('edit/{slug}', [RecycleManagerController::class, 'clientEdit'])->name('edit');
+                    Route::get('details/{slug}', [RecycleManagerController::class, 'clientDetails'])->name('details');
+
+                    Route::post('save', [RecycleManagerController::class, 'clientSave'])->name('save');
+                    Route::patch('update/{slug}', [RecycleManagerController::class, 'clientUpdate'])->name('update');
+                    Route::delete('delete/{slug}', [RecycleManagerController::class, 'clientDelete'])->name('delete');
+                    Route::patch('active/{slug}', [RecycleManagerController::class, 'clientActive'])->name('active');
+                    Route::patch('inactive/{slug}', [RecycleManagerController::class, 'clientInactive'])->name('inactive');
+                });
             });
         });
     });

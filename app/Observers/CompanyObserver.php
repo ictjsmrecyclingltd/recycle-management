@@ -24,5 +24,9 @@ class CompanyObserver
         if ($record->getMedia($record->media_collection_name)->count() > 0) {
             $record->clearMediaCollection($record->media_collection_name);
         }
+
+        if($record->users()->count() > 0){
+            $record->users()->detach();
+        }
     }
 }

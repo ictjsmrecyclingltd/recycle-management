@@ -19,18 +19,6 @@
                     <div class="d-flex justify-content-center">
                         <BLink href="" rel="noopener" class="btn btn-link">
                             <figure class="figure">
-                                <img src="/public/uploads/icons/company/client.png" class="img-fluid img-thumbnail"
-                                    width="225" height="225" />
-                                <figcaption class="figure-caption text-center">Clients</figcaption>
-                            </figure>
-                        </BLink>
-                    </div>
-                </BCol>
-
-                <BCol md="4">
-                    <div class="d-flex justify-content-center">
-                        <BLink href="" rel="noopener" class="btn btn-link">
-                            <figure class="figure">
                                 <img src="/public/uploads/icons/company/recycle.png" class="img-fluid img-thumbnail"
                                     width="225" height="225" />
                                 <figcaption class="figure-caption text-center">Recycles</figcaption>

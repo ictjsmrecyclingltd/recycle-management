@@ -167,6 +167,7 @@ onMounted(async () => {
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
                 { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
+                { text: "E Wastes", href: route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: props?.company?.slug }) },
                 { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'E Waste create'), active: true }
             ],
         })

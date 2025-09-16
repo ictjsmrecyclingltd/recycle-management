@@ -3,15 +3,12 @@ namespace App\Providers;
 
 use App\Contracts\Service\AuthServiceContract;
 
-// Services
-
-// Interfaces
-
 // Auth Services
 use App\Contracts\Service\BackOffice\ActivityLogServiceContract;
 use App\Contracts\Service\BackOffice\CompanyServiceContract;
 use App\Contracts\Service\BackOffice\MediaServiceContract;
 use App\Contracts\Service\BackOffice\EWasteServiceContract;
+use App\Contracts\Service\BackOffice\ClientServiceContract;
 use App\Contracts\Service\BackOffice\SettingServiceContract;
 use App\Contracts\Service\SearchServiceContract;
 use App\Services\AuthService;
@@ -21,6 +18,7 @@ use App\Services\BackOffice\ActivityLogService;
 use App\Services\BackOffice\CompanyService;
 use App\Services\BackOffice\MediaService;
 use App\Services\BackOffice\EWasteService;
+use App\Services\BackOffice\ClientService;
 use App\Services\BackOffice\SettingService;
 use App\Services\SearchService;
 use Illuminate\Support\ServiceProvider;
@@ -37,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(CompanyServiceContract::class, CompanyService::class);
         $this->app->bind(EWasteServiceContract::class, EWasteService::class);
+        $this->app->bind(ClientServiceContract::class, ClientService::class);
 
         $this->app->bind(SettingServiceContract::class, SettingService::class);
         $this->app->bind(ActivityLogServiceContract::class, ActivityLogService::class);

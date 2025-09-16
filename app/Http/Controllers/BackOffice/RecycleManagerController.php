@@ -1,9 +1,11 @@
 <?php
 namespace App\Http\Controllers\BackOffice;
 
+use App\Contracts\Service\BackOffice\ClientServiceContract;
 use App\Contracts\Service\BackOffice\CompanyServiceContract;
 use App\Contracts\Service\BackOffice\EWasteServiceContract;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ClientRequest;
 use App\Http\Requests\CompanyRequest;
 use App\Http\Requests\EWasteRequest;
 use Illuminate\Http\Request;
@@ -14,13 +16,16 @@ class RecycleManagerController extends Controller
 {
     protected CompanyServiceContract $companyService;
     protected EWasteServiceContract $eWasteService;
+    protected ClientServiceContract $clientService;
 
     public function __construct(
         CompanyServiceContract $companyService,
-        EWasteServiceContract $eWasteService
+        EWasteServiceContract $eWasteService,
+        ClientServiceContract $clientService
     ) {
-        $this->companyService          = $companyService;
-        $this->eWasteService = $eWasteService;
+        $this->companyService = $companyService;
+        $this->eWasteService  = $eWasteService;
+        $this->clientService  = $clientService;
         $this->middleware(['auth', 'verified', 'administrator.only']);
     }
 
@@ -266,6 +271,136 @@ class RecycleManagerController extends Controller
         $result = $this->eWasteService->delete($company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    // Client
+    public function clientIndex(Request $request, $companySlug)
+    {
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->clientService->new();
+        Gate::authorize('viewAny', $record);
+
+        $records = $this->clientService->search($request, $company);
+
+        return Inertia::render('back-office/recycle-manager/companies/clients/Index', [
+            'records' => $records,
+            'company' => $company,
+        ]);
+    }
+
+    public function clientDetails(Request $request, $companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->clientService->record($company, $slug);
+
+        $record = $this->clientService->lazyLoad($request, $company, $record);
+
+        Gate::authorize('create', $record);
+
+        return Inertia::render('back-office/recycle-manager/companies/clients/Details', [
+            'record'  => $record,
+            'company' => $company,
+        ]);
+    }
+
+    public function clientCreate($companySlug)
+    {
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->clientService->new();
+        Gate::authorize('create', $record);
+
+        return Inertia::render('back-office/recycle-manager/companies/clients/Create', [
+            'record'  => $record,
+            'company' => $company,
+        ]);
+    }
+
+    public function clientEdit(Request $request, $companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->clientService->record($company, $slug);
+        $record = $this->clientService->lazyLoad($request, $company, $record);
+        Gate::authorize('update', $record);
+
+        return Inertia::render('back-office/recycle-manager/companies/clients/Create', [
+            'record'  => $record,
+            'company' => $company,
+        ]);
+    }
+
+    public function clientSave(ClientRequest $request, $companySlug)
+    {
+        $company = $this->companyService->record($companySlug);
+
+        $record = $this->clientService->new();
+        Gate::authorize('create', $record);
+
+        $result = $this->clientService->save($request, $company, $record);
+
+        return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function clientUpdate(ClientRequest $request, $companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->clientService->record($company, $slug);
+        Gate::authorize('update', $record);
+
+        $result = $this->clientService->save($request, $company, $record);
+
+        return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function clientActive($companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->clientService->record($company, $slug);
+        Gate::authorize('update', $record);
+
+        $result = $this->clientService->active($company, $record);
+
+        return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function clientInactive($companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->clientService->record($company, $slug);
+        Gate::authorize('update', $record);
+
+        $result = $this->clientService->inactive($company, $record);
+
+        return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function clientDelete($companySlug, $slug)
+    {
+        $company = $this->companyService->record($companySlug);
+        $record  = $this->clientService->record($company, $slug);
+        Gate::authorize('delete', $record);
+
+        $result = $this->clientService->delete($company, $record);
+
+        return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);

@@ -24,6 +24,6 @@ class EWasteSeeder extends Seeder
             EWaste::truncate();
         }
 
-        EWaste::factory(765)->create();
+        EWaste::factory(375)->create();
     }
 }

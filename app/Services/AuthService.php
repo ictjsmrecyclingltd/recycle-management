@@ -10,6 +10,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\ResetPasswordRequest;
 use App\Models\User;
+use Exception;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified as VerifiedEvent;
@@ -20,7 +21,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Spatie\Activitylog\Facades\LogBatch;
-use Exception;
 
 class AuthService implements AuthServiceContract
 {
@@ -37,7 +37,7 @@ class AuthService implements AuthServiceContract
             'activities.causer',
         ]);
         $record->updatedBy         = $record->updatedBy() ?? null;
-        $record->profile_image_url = $record->profileImage()->getUrl() ?? null;
+        $record->profile_image = $record->profileImage() ?? null;
         return $record;
     }
 
@@ -79,6 +79,7 @@ class AuthService implements AuthServiceContract
                 'updated_at'       => null,
                 'created_by_id'    => null,
                 'is_administrator' => false,
+                'is_client'        => false,
                 'is_default'       => false,
 
                 'created_at'       => now(),
@@ -136,8 +137,8 @@ class AuthService implements AuthServiceContract
             $status = Password::sendResetLink($request->only('email'));
 
             return $status === Password::RESET_LINK_SENT
-            ? ['status' => "success", 'message' => __("status-messages.auth.forget_password.success")]
-            : ['status' => "error", 'message' => __("status-messages.auth.forget_password.fail")];
+                ? ['status' => "success", 'message' => __("status-messages.auth.forget_password.success")]
+                : ['status' => "error", 'message' => __("status-messages.auth.forget_password.fail")];
         } catch (Exception $ex) {
             Log::error("Forget password error.", [
                 'exception'    => $ex,
@@ -171,8 +172,8 @@ class AuthService implements AuthServiceContract
             );
 
             return $status === Password::PASSWORD_RESET
-            ? ['status' => "success", "message" => __("status-messages.auth.reset_password.success")]
-            : ['status' => "error", "message" => __("status-messages.auth.reset_password.fail")];
+                ? ['status' => "success", "message" => __("status-messages.auth.reset_password.success")]
+                : ['status' => "error", "message" => __("status-messages.auth.reset_password.fail")];
         } catch (Exception $ex) {
             Log::error("Reset password error.", [
                 'exception'    => $ex,
@@ -241,7 +242,7 @@ class AuthService implements AuthServiceContract
             $user->religion       = $request->input('religion');
             $user->marital_status = $request->input('marital_status');
             $user->mobile         = $request->input('mobile');
-            $user->profession    = $request->input('profession');
+            $user->profession     = $request->input('profession');
             $user->save();
 
             self::saveUserProfileImage($request, $user);
