@@ -10,7 +10,7 @@ class EWasteFactory extends Factory
 {
     public function definition(): array
     {
-        $company = Company::where("is_active",true)->randomOrder()->first() ?? null;
+        $company = Company::where("is_active",true)->inRandomOrder()->first() ?? null;
         $user = User::where("id", 1)->first() ?? null;
         return [
             'name'          => Str::upper($this->faker->unique()->words(7, true)),

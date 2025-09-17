@@ -9,7 +9,7 @@ class MediaFactory extends Factory
     public function definition(): array
     {
         $user = User::where("id", 1)->first() ?? null;
-        $name = fake()->name();
+        $name = $this->faker->name();
         return [
             'name'                  => $name,
             'collection_name'       => 'default',
@@ -26,7 +26,7 @@ class MediaFactory extends Factory
             "model_id"              => $user?->id ?? 1,
             "media_type"            => "Url",
             "url"                   => "https://dummyimage.com/512x512/d9d9d9/080808.png",
-            "created_by_id"         => $user?->id ?? 1,
+            "created_by_id"         => $user?->id ?? "1",
         ];
     }
 }

@@ -11,5 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call(CompanySeeder::class);
         $this->call(EWasteSeeder::class);
         $this->call(ClientSeeder::class);
+        $this->call(MetalCompositionSeeder::class);
+        $this->call(MetalCompositionItemSeeder::class);
     }
 }
