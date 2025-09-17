@@ -434,7 +434,6 @@ return [
             'boolean'  => 'Change password must be true or false.',
         ],
 
-
         'password_confirmation' => [
             'required_if' => 'Password confirmation is required.',
             'boolean'     => 'Password confirmation must be true or false.',
@@ -444,6 +443,35 @@ return [
             'required'  => 'Please enter a password.',
             'min'       => 'Password must be at least 8 characters.',
             'confirmed' => 'Password confirmation does not match.',
+        ],
+    ],
+
+    'metal_composition'         => [
+        'date'       => [
+            'required' => 'Date is required.',
+            'date'     => 'Dte must be date.',
+        ],
+
+        'company_id' => [
+            'required' => 'Company is required.',
+            'unknown'  => 'Unknown company.',
+        ],
+
+        'e_waste_id' => [
+            'required' => 'E waste is required.',
+            'unknown'  => 'Unknown e waste.',
+        ],
+    ],
+
+    'metal_composition_items'   => [
+        'quantity' => [
+            'required' => 'Quantity is required.',
+            'numeric'  => 'Quantity must be numeric.',
+        ],
+
+        'weight'   => [
+            'required' => 'Weight is required.',
+            'numeric'  => 'Weight must be numeric.',
         ],
     ],
 

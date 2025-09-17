@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'media'        => [
+    'media'                  => [
         'save'   => [
             'success' => 'Media saved successfully.',
             'failed'  => 'Failed to save media.',
@@ -12,14 +12,14 @@ return [
         ],
     ],
 
-    'activity_log' => [
+    'activity_log'           => [
         'delete' => [
             'success' => 'Activity log deleted successfully.',
             'failed'  => 'Failed to delete activity log.',
         ],
     ],
 
-    'setting'      => [
+    'setting'                => [
         'robots_txt'    => [
             'success'                       => 'Robots.txt saved successfully.',
             'failed'                        => 'Failed to save robots.txt.',
@@ -76,7 +76,7 @@ return [
         ],
     ],
 
-    'company'      => [
+    'company'                => [
         'save'     => [
             'success' => 'Company saved successfully.',
             'failed'  => 'Failed to save company.',
@@ -95,7 +95,7 @@ return [
         ],
     ],
 
-    'e_waste'      => [
+    'e_waste'                => [
         'save'     => [
             'success' => 'E Waste saved successfully.',
             'failed'  => 'Failed to save e waste.',
@@ -114,7 +114,7 @@ return [
         ],
     ],
 
-    'client'       => [
+    'client'                 => [
         'save'     => [
             'success' => 'Client saved successfully.',
             'failed'  => 'Failed to save client.',
@@ -133,8 +133,46 @@ return [
         ],
     ],
 
+    'metal_composition'      => [
+        'save'     => [
+            'success' => 'Metal Composition saved successfully.',
+            'failed'  => 'Failed to save metal composition.',
+        ],
+        'active'   => [
+            'success' => 'Metal Composition active successfully.',
+            'failed'  => 'Failed to active metal composition.',
+        ],
+        'inactive' => [
+            'success' => 'Metal Composition inactive successfully.',
+            'failed'  => 'Failed to inactive metal composition.',
+        ],
+        'delete'   => [
+            'success' => 'Metal Composition deleted successfully.',
+            'failed'  => 'Failed to delete metal composition.',
+        ],
+    ],
+
+    'metal_composition_item' => [
+        'save'     => [
+            'success' => 'Metal Composition item saved successfully.',
+            'failed'  => 'Failed to save metal composition item.',
+        ],
+        'active'   => [
+            'success' => 'Metal Composition item active successfully.',
+            'failed'  => 'Failed to active metal composition item.',
+        ],
+        'inactive' => [
+            'success' => 'Metal Composition item inactive successfully.',
+            'failed'  => 'Failed to inactive metal composition item.',
+        ],
+        'delete'   => [
+            'success' => 'Metal Composition item deleted successfully.',
+            'failed'  => 'Failed to delete metal composition item.',
+        ],
+    ],
+
     // Auth
-    'auth'         => [
+    'auth'                   => [
         'login'              => [
             'success'         => 'Logged in successfully.',
             'fail'            => 'Login failed.',
