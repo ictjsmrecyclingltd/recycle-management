@@ -493,6 +493,8 @@ class SearchService implements SearchServiceContract
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
             'name' => $record->name,
+            'full_name' => $record->full_name,
+            'lot_number' => $record->lot_number,
             'slug' => $record->slug,
         ]);
 

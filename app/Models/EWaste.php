@@ -36,7 +36,7 @@ class EWaste extends Model
 
     protected $hidden = [];
 
-    protected $appends = [];
+    protected $appends = ['full_name'];
 
     protected $casts = [
         "is_active"  => 'boolean',
@@ -86,6 +86,11 @@ class EWaste extends Model
                 'created_at',
             ])
             ->dontSubmitEmptyLogs();
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return "{$this->name} ({$this->lot_number})";
     }
 
     public function createdBy(): BelongsTo
