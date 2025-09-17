@@ -26,7 +26,7 @@ class CompanyFactory extends Factory
             'contact_person_mobile'      => '+8801' . $this->faker->numberBetween(3, 9) . $this->faker->numberBetween(100000000, 999999999),
 
             'is_active'           => true,
-            'created_by_id'       => $user?->id ?? "1",
+            'created_by_id'       => $user?->id ?? 1,
         ];
     }
 }

@@ -23,10 +23,10 @@ class MediaFactory extends Factory
             'responsive_images'     => [],
             'order_column'          => 1,
             "model_type"            => $user?->getMorphClass() ?? "App\Models\User",
-            "model_id"              => $user?->id ?? "1",
+            "model_id"              => $user?->id ?? 1,
             "media_type"            => "Url",
             "url"                   => "https://dummyimage.com/512x512/d9d9d9/080808.png",
-            "created_by_id"         => $user?->id ?? "1",
+            "created_by_id"         => $user?->id ?? 1,
         ];
     }
 }
