@@ -120,7 +120,7 @@ class CompanyService implements CompanyServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category save failed.", [
+            Log::error("Company save failed.", [
                 'exception'    => $ex,
                 'request_data' => $request->input(),
             ]);
@@ -151,7 +151,7 @@ class CompanyService implements CompanyServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category active failed.", [
+            Log::error("Company active failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
@@ -182,7 +182,7 @@ class CompanyService implements CompanyServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category inactive failed.", [
+            Log::error("Company inactive failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
@@ -212,7 +212,7 @@ class CompanyService implements CompanyServiceContract
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Product category delete failed.", [
+            Log::error("Company delete failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
