@@ -45,9 +45,6 @@ class EWasteRequest extends FormRequest
                 if ($record) {
                     $sameCount = $sameCount->where("id", "!=", $record->id);
                 }
-                if (isset($aVData["has_parent"])) {
-                    $sameCount = $sameCount->where("parent_id", $aVData["parent_id"]);
-                }
 
                 $sameCount = $sameCount->count();
                 if ($sameCount > 0) {
