@@ -28,12 +28,10 @@ class UserFactory extends Factory
             'profession'        => fake()->jobTitle(),
             'mobile'            => "+8801" . fake()->numberBetween(3, 9) . fake()->numberBetween(10000000, 99999999),
 
-            'updated_at'        => null,
             'created_by_id'     => $user?->id ?? "1",
             'is_administrator'  => false,
             'is_client'         => true,
             'is_default'        => false,
-            'created_at'        => now(),
         ];
     }
 
