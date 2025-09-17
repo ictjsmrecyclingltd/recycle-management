@@ -14,7 +14,7 @@ class EWastePolicy
         return Response::allow();
     }
 
-    public function view(User $user, EWaste $eWaste): Response
+    public function view(User $user, EWaste $record): Response
     {
         return Response::allow();
     }
@@ -24,12 +24,12 @@ class EWastePolicy
         return Response::allow();
     }
 
-    public function update(User $user, EWaste $eWaste): Response
+    public function update(User $user, EWaste $record): Response
     {
         return Response::allow();
     }
 
-    public function delete(User $user, EWaste $eWaste): Response
+    public function delete(User $user, EWaste $record): Response
     {
 
         return Response::allow();

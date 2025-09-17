@@ -14,7 +14,7 @@ class CompanyPolicy
         return Response::allow();
     }
 
-    public function view(User $user, Company $company): Response
+    public function view(User $user, Company $record): Response
     {
         return Response::allow();
     }
@@ -24,12 +24,12 @@ class CompanyPolicy
         return Response::allow();
     }
 
-    public function update(User $user, Company $company): Response
+    public function update(User $user, Company $record): Response
     {
         return Response::allow();
     }
 
-    public function delete(User $user, Company $company): Response
+    public function delete(User $user, Company $record): Response
     {
 
         return Response::allow();

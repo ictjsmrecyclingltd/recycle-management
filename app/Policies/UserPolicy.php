@@ -13,7 +13,7 @@ class UserPolicy
         return Response::allow();
     }
 
-    public function view(User $loginUser, User $user): Response
+    public function view(User $loginUser, User $record): Response
     {
         return Response::allow();
     }
@@ -23,12 +23,12 @@ class UserPolicy
         return Response::allow();
     }
 
-    public function update(User $loginUser, User $user): Response
+    public function update(User $loginUser, User $record): Response
     {
         return Response::allow();
     }
 
-    public function delete(User $loginUser, User $user): Response
+    public function delete(User $loginUser, User $record): Response
     {
 
         return Response::allow();
