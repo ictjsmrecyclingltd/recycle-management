@@ -1,7 +1,7 @@
 <?php
-
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -12,6 +12,7 @@ class UserFactory extends Factory
 
     public function definition(): array
     {
+        $user = User::where("id", 1)->first() ?? null;
         return [
             'name'              => fake()->name(),
             'email'             => fake()->unique()->safeEmail(),
@@ -28,7 +29,7 @@ class UserFactory extends Factory
             'mobile'            => "+8801" . fake()->numberBetween(3, 9) . fake()->numberBetween(10000000, 99999999),
 
             'updated_at'        => null,
-            'created_by_id'     => 1,
+            'created_by_id'     => $user?->id ?? "1",
             'is_administrator'  => false,
             'is_client'         => true,
             'is_default'        => false,
