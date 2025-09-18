@@ -26,6 +26,7 @@ class MetalComposition extends Model
     protected $fillable = [
         'date',
         'slug',
+        'uuid',
         'company_id',
         'e_waste_id',
 
@@ -70,6 +71,7 @@ class MetalComposition extends Model
             ->logOnly([
                 'date',
                 'slug',
+                'uuid',
                 'company_id',
                 'e_waste_id',
 

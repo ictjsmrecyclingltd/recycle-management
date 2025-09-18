@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
 class MetalCompositionService implements MetalCompositionServiceContract
@@ -40,7 +41,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
     {
         $perPage = 10;
 
-        $records = MetalComposition::query()->with(['company',"eWaste"]);
+        $records = MetalComposition::query()->with(['company', "eWaste"]);
         if ($request->filled("per_page")) {
             $perPage = $request->input('per_page', $perPage);
         }
@@ -83,6 +84,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
 
             LogBatch::startBatch();
 
+            $record->uuid       = Str::uuid();
             $record->date       = $request->input('date', now());
             $record->company_id = $request->input('company_id');
             $record->e_waste_id = $request->input('e_waste_id');
@@ -100,7 +102,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
             return [
                 "status"  => "success",
                 "message" => __("status-messages.metal-composition.save.success"),
-                'record' => $record
+                'record'  => $record,
             ];
         } catch (Exception $ex) {
             DB::rollback();

@@ -5,6 +5,7 @@ use App\Models\Company;
 use App\Models\EWaste;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 class MetalCompositionFactory extends Factory
 {
@@ -14,6 +15,7 @@ class MetalCompositionFactory extends Factory
         $eWaste  = EWaste::where("is_active", true)->inRandomOrder()->first() ?? null;
         $user    = User::where("id", 1)->first() ?? null;
         return [
+            'uuid'          => Str::uuid(),
             'date'          => now(),
             'company_id'    => $company?->id ?? 1,
             'e_waste_id'    => $eWaste?->id ?? 1,

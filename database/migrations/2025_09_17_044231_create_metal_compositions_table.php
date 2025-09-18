@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('metal_compositions', function (Blueprint $table) {
             $table->id();
+            $table->string('uuid')->unique();
             $table->date('date');
             $table->string('slug')->unique();
             $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
