@@ -218,7 +218,7 @@ import { faSave, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
 import { VueTelInput } from 'vue-tel-input'
 
-import { formatDateTime } from '@/composables/useDateTime'
+import { formatDate } from '@/composables/useDateTime'
 import {
     showPassword,
     showConfirmPassword,
@@ -246,7 +246,7 @@ const saveForm = useForm({
     email: props.record?.email || '',
     gender: props.record?.gender || null,
     religion: props.record?.religion || null,
-    birth_date: props.record?.birth_date ? formatDateTime(props.record?.birth_date) : null,
+    birth_date: props.record?.birth_date ? formatDate(props.record?.birth_date,'Y-m-d') : null,
     profession: props.record?.profession || null,
     marital_status: props.record?.marital_status || null,
     mobile: props.record?.mobile || null,

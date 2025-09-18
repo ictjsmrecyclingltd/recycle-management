@@ -323,7 +323,7 @@ onMounted(async () => {
             detail: [
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
-                { text: 'Categories', href: route('back-office.recycle-manager.companies.index') },
+                { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
                 { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'Company create'), active: true }
             ],
         })

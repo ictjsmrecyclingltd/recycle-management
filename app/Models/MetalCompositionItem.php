@@ -25,6 +25,7 @@ class MetalCompositionItem extends Model
 
     protected $fillable = [
         'slug',
+        'description',
         'weight',
         'quantity',
         'remark',

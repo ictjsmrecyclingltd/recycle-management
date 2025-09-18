@@ -110,9 +110,9 @@
                             <FontAwesomeIcon icon="building" class="me-2" /> Companies
                         </BNavItem>
 
-                        <BNavItem href=""
-                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/recycles/*') }">
-                            <FontAwesomeIcon icon="recycle" class="me-2" /> Recycles
+                        <BNavItem :href="route('back-office.recycle-manager.metal-compositions.index')"
+                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/metal-compositions/*') }">
+                            <FontAwesomeIcon icon="recycle" class="me-2" /> Metal compositions
                         </BNavItem>
                     </BNav>
                 </BCollapse>

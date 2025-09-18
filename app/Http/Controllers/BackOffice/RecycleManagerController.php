@@ -433,12 +433,14 @@ class RecycleManagerController extends Controller
     {
         $record = $this->metalCompositionService->record($slug);
 
-        $record = $this->metalCompositionService->lazyLoad($request, $record);
+        $record                = $this->metalCompositionService->lazyLoad($request, $record);
+        $metalCompositionItems = $this->metalCompositionItemService->search($request, $record);
 
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Details', [
-            'record' => $record,
+            'record'                => $record,
+            'metalCompositionItems' => $metalCompositionItems,
         ]);
     }
 
@@ -449,6 +451,7 @@ class RecycleManagerController extends Controller
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
             'record' => $record,
+            'metalCompositionItems' => [],
         ]);
     }
 
@@ -456,10 +459,12 @@ class RecycleManagerController extends Controller
     {
         $record = $this->metalCompositionService->record($slug);
         $record = $this->metalCompositionService->lazyLoad($request, $record);
+        $metalCompositionItems = $this->metalCompositionItemService->search($request, $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
             'record' => $record,
+            'metalCompositionItems' => $metalCompositionItems,
         ]);
     }
 
@@ -595,7 +600,7 @@ class RecycleManagerController extends Controller
         ]);
     }
 
-    public function metalCompositionItemSave(metalCompositionItemRequest $request, $metalCompositionSlug)
+    public function metalCompositionItemSave(MetalCompositionItemRequest $request, $metalCompositionSlug)
     {
         $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
 
@@ -610,41 +615,13 @@ class RecycleManagerController extends Controller
         ]);
     }
 
-    public function metalCompositionItemUpdate(metalCompositionItemRequest $request, $metalCompositionSlug, $slug)
+    public function metalCompositionItemUpdate(MetalCompositionItemRequest $request, $metalCompositionSlug, $slug)
     {
         $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
         $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
         Gate::authorize('update', $record);
 
         $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
-
-        return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
-            'message' => $result['message'],
-            'status'  => $result['status'],
-        ]);
-    }
-
-    public function metalCompositionItemActive($metalCompositionSlug, $slug)
-    {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
-        Gate::authorize('update', $record);
-
-        $result = $this->metalCompositionItemService->active($metalComposition, $record);
-
-        return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
-            'message' => $result['message'],
-            'status'  => $result['status'],
-        ]);
-    }
-
-    public function metalCompositionItemInactive($metalCompositionSlug, $slug)
-    {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
-        Gate::authorize('update', $record);
-
-        $result = $this->metalCompositionItemService->inactive($metalComposition, $record);
 
         return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -665,4 +642,48 @@ class RecycleManagerController extends Controller
             'status'  => $result['status'],
         ]);
     }
+
+    public function metalCompositionItemSyncSave(MetalCompositionItemRequest $request, $metalCompositionSlug)
+    {
+        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+
+        $record = $this->metalCompositionItemService->new();
+        Gate::authorize('create', $record);
+
+        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+
+        return back()->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function metalCompositionItemSyncUpdate(MetalCompositionItemRequest $request, $metalCompositionSlug, $slug)
+    {
+        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        Gate::authorize('update', $record);
+
+        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+
+        return back()->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
+    public function metalCompositionItemSyncDelete($metalCompositionSlug, $slug)
+    {
+        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        Gate::authorize('delete', $record);
+
+        $result = $this->metalCompositionItemService->delete($metalComposition, $record);
+
+        return back()->with('flash_message', [
+            'message' => $result['message'],
+            'status'  => $result['status'],
+        ]);
+    }
+
 }

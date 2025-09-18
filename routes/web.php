@@ -181,11 +181,16 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
                     Route::post('save', [RecycleManagerController::class, 'metalCompositionItemSave'])->name('save');
                     Route::patch('update/{slug}', [RecycleManagerController::class, 'metalCompositionItemUpdate'])->name('update');
                     Route::delete('delete/{slug}', [RecycleManagerController::class, 'metalCompositionItemDelete'])->name('delete');
-                    Route::patch('active/{slug}', [RecycleManagerController::class, 'metalCompositionItemActive'])->name('active');
-                    Route::patch('inactive/{slug}', [RecycleManagerController::class, 'metalCompositionItemInactive'])->name('inactive');
-                });
 
+                    Route::prefix('sync')->name('sync.')->group(function () {
+                        Route::post('save', [RecycleManagerController::class, 'metalCompositionItemSyncSave'])->name('save');
+                        Route::patch('update/{slug}', [RecycleManagerController::class, 'metalCompositionItemSyncUpdate'])->name('update');
+                        Route::delete('delete/{slug}', [RecycleManagerController::class, 'metalCompositionItemSyncDelete'])->name('delete');
+                    });
+
+                });
             });
+
         });
     });
 

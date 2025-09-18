@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
 class MetalCompositionItemService implements MetalCompositionItemServiceContract
@@ -77,12 +76,11 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
 
             LogBatch::startBatch();
 
-            $record->name                 = $request->input('name');
-            $record->is_active            = $request->input("is_active") ? true : false;
             $record->description          = $request->input('description');
+            $record->remark               = $request->input('remark');
             $record->weight               = $request->input('weight', 0);
+            $record->quantity             = $request->input('quantity', 0);
             $record->metal_composition_id = $metalComposition->id;
-            $record->lot_number           = $request->input('lot_number') ?? Str::random(10);
             if ($isCreate) {
                 $record->created_by_id = $record->created_by_id ?? Auth::id();
             }
@@ -93,7 +91,7 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal_composition_item..save.success"),
+                "message" => __("status-messages.metal_composition_item.save.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -105,69 +103,7 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal_composition_item..save.failed"),
-            ];
-        }
-    }
-
-    public function active(MetalComposition $metalComposition, MetalCompositionItem $record): array
-    {
-        DB::beginTransaction();
-        try {
-            LogBatch::startBatch();
-
-            $record->is_active = true;
-            $record->save();
-
-            LogBatch::endBatch();
-            DB::commit();
-
-            return [
-                "status"  => "success",
-                "message" => __("status-messages.metal_composition_item..active.success"),
-            ];
-        } catch (Exception $ex) {
-            DB::rollback();
-
-            Log::error("Metal Composition Item active failed.", [
-                'exception'    => $ex,
-                'request_data' => $record,
-            ]);
-
-            return [
-                "status"  => "error",
-                "message" => __("status-messages.metal_composition_item..active.failed"),
-            ];
-        }
-    }
-
-    public function inactive(MetalComposition $metalComposition, MetalCompositionItem $record): array
-    {
-        DB::beginTransaction();
-        try {
-            LogBatch::startBatch();
-
-            $record->is_active = false;
-            $record->save();
-
-            LogBatch::endBatch();
-            DB::commit();
-
-            return [
-                "status"  => "success",
-                "message" => __("status-messages.metal_composition_item..inactive.success"),
-            ];
-        } catch (Exception $ex) {
-            DB::rollback();
-
-            Log::error("Metal Composition Item inactive failed.", [
-                'exception'    => $ex,
-                'request_data' => $record,
-            ]);
-
-            return [
-                "status"  => "error",
-                "message" => __("status-messages.metal_composition_item..inactive.failed"),
+                "message" => __("status-messages.metal_composition_item.save.failed"),
             ];
         }
     }
@@ -185,7 +121,7 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal_composition_item..delete.success"),
+                "message" => __("status-messages.metal_composition_item.delete.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
@@ -197,7 +133,7 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal_composition_item..delete.failed"),
+                "message" => __("status-messages.metal_composition_item.delete.failed"),
             ];
         }
     }
