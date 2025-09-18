@@ -40,7 +40,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
     {
         $perPage = 10;
 
-        $records = MetalComposition::query();
+        $records = MetalComposition::query()->with(['company',"eWaste"]);
         if ($request->filled("per_page")) {
             $perPage = $request->input('per_page', $perPage);
         }

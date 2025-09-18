@@ -38,6 +38,7 @@ class MetalComposition extends Model
     protected $appends = [];
 
     protected $casts = [
+        'date'       => "date",
         "is_active"  => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

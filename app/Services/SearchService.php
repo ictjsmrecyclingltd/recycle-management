@@ -488,7 +488,7 @@ class SearchService implements SearchServiceContract
             $records->where("company_id", $request->input('company_id'));
         }
 
-        $records = $records->where("is_client", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
+        $records = $records->where("is_active", true)->orderBy('id', 'desc')->paginate($request->input('per_page', 25));
 
         $recordItems = $records->map(fn($record) => [
             'id'   => $record->id,
