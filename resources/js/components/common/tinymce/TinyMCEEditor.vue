@@ -22,7 +22,7 @@ const props = defineProps({
     inputField: { type: String, required: true },
     errorField: { type: String, default: '' },
     isSimple: { type: Boolean, default: true },
-    height: { type: Number, default: 450 },
+    textBoxHeight: { type: Number, default: 450 },
 })
 
 const pageReady = inject('pageReady')
@@ -33,7 +33,7 @@ const tinymceLicenceKey =
 const baseConfig = {
     base_url: '/vendor/tinymce',
     suffix: '.min',
-    height: props.height,
+    height: props.textBoxHeight,
     toolbar_sticky: false,
 }
 
