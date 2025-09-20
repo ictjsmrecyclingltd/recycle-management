@@ -18,35 +18,44 @@ import 'tinymce/plugins/help'
 import 'tinymce/plugins/wordcount'
 
 const props = defineProps({
-    form: Object,
+    form: { type: Object, required: true },
     inputField: { type: String, required: true },
-    errorField: String,
+    errorField: { type: String, default: '' },
     isSimple: { type: Boolean, default: true },
+    height: { type: Number, default: 450 },
 })
 
 const pageReady = inject('pageReady')
-const tinymceLicenceKey = import.meta.env.VITE_TINY_MCE_TEXT_EDITOR_LICENSE_KEY || 'gpl'
 
-const simpleConfig = {
+const tinymceLicenceKey =
+    import.meta.env.VITE_TINY_MCE_TEXT_EDITOR_LICENSE_KEY || 'gpl'
+
+const baseConfig = {
     base_url: '/vendor/tinymce',
     suffix: '.min',
-    height: 450,
-    menubar: false,
+    height: props.height,
     toolbar_sticky: false,
+}
+
+const simpleConfig = {
+    ...baseConfig,
+    menubar: false,
     plugins: 'lists link table code help wordcount',
     toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | table | code',
 }
 
 const fullConfig = {
-    base_url: '/vendor/tinymce',
-    suffix: '.min',
-    height: 450,
-    toolbar_sticky: false,
+    ...baseConfig,
     menubar: 'file edit view insert format tools table help',
     plugins:
-        'preview importcss searchreplace autolink autosave save directionality code visualblocks visualchars fullscreen link media codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons',
+        'preview importcss searchreplace autolink autosave save directionality code ' +
+        'visualblocks visualchars fullscreen link media codesample table charmap pagebreak ' +
+        'nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons',
     toolbar:
-        'undo redo | bold italic underline strikethrough | fontfamily fontsize blocks | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor backcolor removeformat | pagebreak | charmap emoticons | fullscreen preview save print | media link anchor codesample | ltr rtl',
+        'undo redo | bold italic underline strikethrough | fontfamily fontsize blocks | ' +
+        'alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | ' +
+        'forecolor backcolor removeformat | pagebreak | charmap emoticons | fullscreen preview ' +
+        'save print | media link anchor codesample | ltr rtl',
     quickbars_insert_toolbar: '',
     block_unsupported_drop: true,
     image_title: true,
