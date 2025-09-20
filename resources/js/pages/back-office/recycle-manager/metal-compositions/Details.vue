@@ -159,12 +159,6 @@ const props = defineProps({
     metalCompositionItems: Object
 })
 
-const metalCompositionItemsPaginationOnly = computed(() => {
-    if (!props.metalCompositionItems) return {}
-    const { data, ...rest } = props.metalCompositionItems
-    return rest
-})
-
 const handleDelete = () => {
     deleteProcessing.value = true
     intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.delete', { slug: props.record?.slug }), {

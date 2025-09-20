@@ -609,7 +609,7 @@ class RecycleManagerController extends Controller
 
         $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
 
-        return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
@@ -623,7 +623,7 @@ class RecycleManagerController extends Controller
 
         $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
 
-        return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);
@@ -637,7 +637,7 @@ class RecycleManagerController extends Controller
 
         $result = $this->metalCompositionItemService->delete($metalComposition, $record);
 
-        return to_route('back-office.recycle-manager.companies.metalCompositionItems.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
+        return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],
         ]);

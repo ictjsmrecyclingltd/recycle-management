@@ -63,6 +63,12 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
             $records = $records->whereDate("created_at", '<=', $date);
         }
 
+        if ($request->filled("search")) {
+            $records = $records->where('quentity', 'like', '%' . $request->input('search') . '%')
+                                ->where('weight', 'like', '%' . $request->input('search') . '%')
+                                ->where('description', 'like', '%' . $request->input('search') . '%');
+        }
+
         $records = $records->where('metal_composition_id', $metalComposition->id)->orderBy("id", "desc")->paginate($perPage)->appends($request->all());
 
         return $records;

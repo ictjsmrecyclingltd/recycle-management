@@ -39,14 +39,12 @@
     </BRow>
 
     <!-- Save / Update Modal -->
-    <BModal v-model="showSaveModal" :title="isUpdate ? 'Update Row' : 'Add Row'" no-footer>
+    <BModal v-model="showSaveModal" :title="isUpdate ? 'Update Row' : 'Add Row'" size="lg" no-footer>
         <BForm @submit.stop.prevent="handleSave">
             <BRow class="g-3">
                 <BCol md="12">
                     <BFormGroup label="Description" label-for="description">
-                        <BFormTextarea v-model="saveForm.description"
-                            :state="saveForm.errors.description ? false : null" placeholder="Enter description"
-                            rows="2" />
+                        <TinyMCEEditor input-field="description" :form="saveForm" error-field="description" :isSimple="true" :textBoxHeight="250"/>
                         <BFormInvalidFeedback v-if="saveForm.errors.description">
                             {{ saveForm.errors.description }}
                         </BFormInvalidFeedback>
@@ -81,8 +79,7 @@
 
                 <BCol md="12">
                     <BFormGroup label="Remark" label-for="remark">
-                        <BFormTextarea v-model="saveForm.remark" :state="saveForm.errors.remark ? false : null"
-                            placeholder="Enter remark" rows="2" />
+                        <TinyMCEEditor input-field="remark" :form="saveForm" error-field="remark" :isSimple="true" :textBoxHeight="250"/>
                         <BFormInvalidFeedback v-if="saveForm.errors.remark">
                             {{ saveForm.errors.remark }}
                         </BFormInvalidFeedback>
@@ -117,6 +114,8 @@
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
 import Pagination from '@/components/common/model/Pagination.vue'
+import TinyMCEEditor from '@/components/common/tinymce/TinyMCEEditor.vue'
+
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { useForm, router as intertiaJsRoute } from '@inertiajs/vue3'
 
