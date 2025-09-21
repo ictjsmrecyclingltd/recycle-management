@@ -127,16 +127,16 @@
 
                 <BCollapse :visible="isSubMenuVisible('UserManagement')" class="ms-3" v-if="authUser?.is_administrator">
                     <BNav pills vertical>
-                        <BNavItem href="#"
+                        <BNavItem :href="route('back-office.user-manager.users.index')"
                             :link-class="{ active: isCurrentPage('/back-office/user-management/users/*') }">
                             <FontAwesomeIcon icon="user" class="me-2" />
                             Users
                         </BNavItem>
-                        <BNavItem href="#"
+                        <!-- <BNavItem href="#"
                             :link-class="{ active: isCurrentPage('/back-office/user-management/user-roles/*') }">
                             <FontAwesomeIcon icon="user-tag" class="me-2" />
                             User Roles
-                        </BNavItem>
+                        </BNavItem> -->
                     </BNav>
                 </BCollapse>
             </BNav>

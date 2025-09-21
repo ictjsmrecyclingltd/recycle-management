@@ -6,17 +6,20 @@ use App\Contracts\Service\AuthServiceContract;
 // Auth Services
 use App\Services\AuthService;
 use App\Services\SearchService;
+use App\Services\BackOffice\UserService;
 use App\Services\BackOffice\MediaService;
 use App\Services\BackOffice\EWasteService;
 use App\Services\BackOffice\ClientService;
 use App\Services\BackOffice\SettingService;
 use App\Services\BackOffice\CompanyService;
 use App\Services\BackOffice\ActivityLogService;
+
 use App\Services\BackOffice\MetalCompositionService;
 use App\Services\BackOffice\MetalCompositionItemService;
 
 // Auth ServiceContract
 use App\Contracts\Service\SearchServiceContract;
+use App\Contracts\Service\BackOffice\UserServiceContract;
 use App\Contracts\Service\BackOffice\MediaServiceContract;
 use App\Contracts\Service\BackOffice\EWasteServiceContract;
 use App\Contracts\Service\BackOffice\ClientServiceContract;
@@ -37,6 +40,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SearchServiceContract::class, SearchService::class);
 
         $this->app->bind(MediaServiceContract::class, MediaService::class);
+
+        $this->app->bind(UserServiceContract::class, UserService::class);
 
         $this->app->bind(EWasteServiceContract::class, EWasteService::class);
         $this->app->bind(ClientServiceContract::class, ClientService::class);

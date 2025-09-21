@@ -7,6 +7,7 @@ use App\Http\Controllers\BackOffice\ActivityLogController;
 use App\Http\Controllers\BackOffice\MediaController;
 use App\Http\Controllers\BackOffice\RecycleManagerController;
 use App\Http\Controllers\BackOffice\SettingController;
+use App\Http\Controllers\BackOffice\UserManagerController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SearchController;
 
@@ -191,6 +192,22 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
                 });
             });
 
+        });
+    });
+
+    Route::prefix('user-manager')->name('user-manager.')->group(function () {
+        Route::get('/', [UserManagerController::class, 'index'])->name('index');
+        Route::prefix('users')->name('users.')->group(function () {
+            Route::get('/', [UserManagerController::class, 'userIndex'])->name('index');
+            Route::get('create', [UserManagerController::class, 'userCreate'])->name('create');
+            Route::get('edit/{slug}', [UserManagerController::class, 'userEdit'])->name('edit');
+            Route::get('details/{slug}', [UserManagerController::class, 'userDetails'])->name('details');
+
+            Route::post('save', [UserManagerController::class, 'save'])->name('userSave');
+            Route::patch('update/{slug}', [UserManagerController::class, 'userUpdate'])->name('update');
+            Route::delete('delete/{slug}', [UserManagerController::class, 'userDelete'])->name('delete');
+            Route::patch('active/{slug}', [UserManagerController::class, 'userActive'])->name('active');
+            Route::patch('inactive/{slug}', [UserManagerController::class, 'userInactive'])->name('inactive');
         });
     });
 

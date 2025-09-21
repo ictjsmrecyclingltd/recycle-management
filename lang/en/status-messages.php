@@ -171,6 +171,25 @@ return [
         ],
     ],
 
+    'user'                 => [
+        'save'     => [
+            'success' => 'User saved successfully.',
+            'failed'  => 'Failed to save user.',
+        ],
+        'active'   => [
+            'success' => 'User active successfully.',
+            'failed'  => 'Failed to active user.',
+        ],
+        'inactive' => [
+            'success' => 'User inactive successfully.',
+            'failed'  => 'Failed to inactive user.',
+        ],
+        'delete'   => [
+            'success' => 'User deleted successfully.',
+            'failed'  => 'Failed to delete user.',
+        ],
+    ],
+
     // Auth
     'auth'                   => [
         'login'              => [
