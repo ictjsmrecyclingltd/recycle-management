@@ -377,7 +377,7 @@ class RecycleManagerController extends Controller
     public function clientActive($companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->record($company, $slug);
+        $record  = $this->clientService->recordOnlyTrash($company, $slug);
         Gate::authorize('update', $record);
 
         $result = $this->clientService->active($company, $record);
@@ -405,7 +405,7 @@ class RecycleManagerController extends Controller
     public function clientDelete($companySlug, $slug)
     {
         $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->record($company, $slug);
+        $record  = $this->clientService->recordWithTrash($company, $slug);
         Gate::authorize('delete', $record);
 
         $result = $this->clientService->delete($company, $record);

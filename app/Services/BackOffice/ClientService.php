@@ -26,6 +26,16 @@ class ClientService implements ClientServiceContract
         return $company->users()->getQuery()->where("slug", $slug)->firstOrFail();
     }
 
+    public function recordOnlyTrash(Company $company, $slug): Client
+    {
+        return $company->users()->onlyTrashed()->where("slug", $slug)->firstOrFail();
+    }
+
+    public function recordWithTrash(Company $company, $slug): Client
+    {
+        return $company->users()->withTrashed()->where("slug", $slug)->firstOrFail();
+    }
+
     public function lazyLoad(Request $request, Company $company, Client $record): Client
     {
         $record->load([
@@ -42,7 +52,7 @@ class ClientService implements ClientServiceContract
     {
         $perPage = 10;
 
-        $records = $company->users()->getQuery();
+        $records = $company->users()->withTrashed();
         if ($request->filled("per_page")) {
             $perPage = $request->input('per_page', $perPage);
         }
@@ -138,8 +148,7 @@ class ClientService implements ClientServiceContract
         try {
             LogBatch::startBatch();
 
-            $record->is_active = true;
-            $record->save();
+            $record->restore();
 
             LogBatch::endBatch();
             DB::commit();
@@ -169,8 +178,7 @@ class ClientService implements ClientServiceContract
         try {
             LogBatch::startBatch();
 
-            $record->is_active = false;
-            $record->save();
+            $record->delete();
 
             LogBatch::endBatch();
             DB::commit();
@@ -200,7 +208,7 @@ class ClientService implements ClientServiceContract
         try {
             LogBatch::startBatch();
 
-            $record->delete();
+            $record->forcedelete();
 
             LogBatch::endBatch();
             DB::commit();
