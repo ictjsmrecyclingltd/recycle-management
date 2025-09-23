@@ -95,6 +95,12 @@
                     Media
                 </BNavItem>
 
+                <BNavItem :href="route('back-office.recycles.metal-compositions.index')"
+                    :link-class="{ active: isCurrentPage('/back-office/recycles/*') }">
+                    <FontAwesomeIcon icon="recycle" class="me-2" />
+                    Recycles
+                </BNavItem>
+
                 <BNavItem role="button" @click.prevent="toggleShowSubMenu('RecycleManager')"
                     class="d-flex justify-content-between align-items-center" v-if="authUser?.is_administrator">
                     <FontAwesomeIcon icon="star" class="me-2" />

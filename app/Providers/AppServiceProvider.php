@@ -12,6 +12,7 @@ use App\Services\BackOffice\EWasteService;
 use App\Services\BackOffice\ClientService;
 use App\Services\BackOffice\SettingService;
 use App\Services\BackOffice\CompanyService;
+use App\Services\BackOffice\RecycleService;
 use App\Services\BackOffice\ActivityLogService;
 
 use App\Services\BackOffice\MetalCompositionService;
@@ -25,6 +26,7 @@ use App\Contracts\Service\BackOffice\EWasteServiceContract;
 use App\Contracts\Service\BackOffice\ClientServiceContract;
 use App\Contracts\Service\BackOffice\SettingServiceContract;
 use App\Contracts\Service\BackOffice\CompanyServiceContract;
+use App\Contracts\Service\BackOffice\RecycleServiceContract;
 use App\Contracts\Service\BackOffice\ActivityLogServiceContract;
 use App\Contracts\Service\BackOffice\MetalCompositionServiceContract;
 use App\Contracts\Service\BackOffice\MetalCompositionItemServiceContract;
@@ -42,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(MediaServiceContract::class, MediaService::class);
 
         $this->app->bind(UserServiceContract::class, UserService::class);
+        $this->app->bind(RecycleServiceContract::class, RecycleService::class);
 
         $this->app->bind(EWasteServiceContract::class, EWasteService::class);
         $this->app->bind(ClientServiceContract::class, ClientService::class);

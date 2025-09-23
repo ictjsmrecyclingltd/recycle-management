@@ -8,6 +8,7 @@ use App\Http\Controllers\BackOffice\MediaController;
 use App\Http\Controllers\BackOffice\RecycleManagerController;
 use App\Http\Controllers\BackOffice\SettingController;
 use App\Http\Controllers\BackOffice\UserManagerController;
+use App\Http\Controllers\BackOffice\RecycleController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SearchController;
 
@@ -114,6 +115,13 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
         Route::post('save', [MediaController::class, 'save'])->name('save');
         Route::patch('update/{slug}', [MediaController::class, 'update'])->name('update');
         Route::delete('delete/{slug}', [MediaController::class, 'delete'])->name('delete');
+    });
+
+    Route::prefix('recycles')->name('recycles.')->group(function () {
+        Route::prefix('metal-compositions')->name('metal-compositions.')->group(function () {
+            Route::get('/', [RecycleController::class, 'metalCompositionIndex'])->name('index');
+            Route::get('details/{slug}', [RecycleController::class, 'metalCompositionDetails'])->name('details');
+        });
     });
 
     Route::prefix('recycle-manager')->name('recycle-manager.')->group(function () {
