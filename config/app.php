@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', "UTC"),
 
     /*
     |--------------------------------------------------------------------------
@@ -122,5 +122,14 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Custom config
+    |--------------------------------------------------------------------------
+    */
+    'logo' => env('APP_LOGO', "http://127.0.0.1:8000/uploads/icons/app/logo.png"),
+    'favicon' => env('APP_LOGO', "http://127.0.0.1:8000/uploads/icons/app/favicon.png"),
 
 ];

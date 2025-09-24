@@ -3,32 +3,14 @@ namespace App\Services\BackOffice;
 
 use App\Contracts\Service\BackOffice\SettingServiceContract;
 use App\Helpers\ArtisanCommandHelper;
-use App\Helpers\EnvEditorHelper;
-use App\Helpers\MediaHelper;
-use App\Http\Requests\SettingRequest;
-use App\Models\Media;
-use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Fluent;
-use Illuminate\Support\Str;
 use Exception;
 
 class SettingService implements SettingServiceContract
 {
-    public function settings(): Collection
-    {
-        return Setting::all();
-    }
-
-    public function setting(string $slug): Fluent
-    {
-        return Setting::firstOrFail("slug", $slug);
-    }
-
     public function queueStart(): array
     {
         try {
@@ -194,65 +176,6 @@ class SettingService implements SettingServiceContract
             return [
                 "status"  => "error",
                 "message" => __("status-messages.setting.storage_link.failed"),
-            ];
-        }
-    }
-
-    public function settingSave(string $slug, SettingRequest $request): array
-    {
-        try {
-            $setting = $this->setting($slug);
-
-            $envOptions = $setting->env_options->toArray() ?? [];
-
-            $inputs = $request->except(['_method', '_token']);
-
-            foreach ($inputs as $input => $value) {
-                if (array_key_exists($input, $envOptions)) {
-                    $envOptions[$input] = $value;
-                }
-            }
-
-            if ($setting->id === "App") {
-                foreach (["logo", "favicon"] as $perItem) {
-                    if ($request->hasFile($perItem)) {
-                        $name = Str::replace('_', ' ', Str::title($perItem));
-                        $role = ($perItem == "logo") ? MediaHelper::MEDIA_ROLE_APP_LOGO_IMAGE : MediaHelper::MEDIA_ROLE_APP_FAVICON_IMAGE;
-
-                        $media = (new Media())
-                            ->addNullModelMedia($request[$perItem])
-                            ->usingName($name)
-                            ->usingFileName($name)
-                            ->withCustomProperties([
-                                'caption' => env("APP_NAME"),
-                                'alt'     => env("APP_NAME"),
-                                'role'    => $role,
-                            ])
-                            ->toMediaCollection();
-
-                        $envOptions["app_{$perItem}"] = $media->getUrl();
-                    }
-                }
-            }
-
-            if ((! ($envOptions == null) || ! empty($envOptions)) && (count($envOptions) > 0)) {
-                EnvEditorHelper::updateEnv($envOptions);
-            }
-
-            return [
-                "status"  => "success",
-                "message" => __("status-messages.setting.setting.success"),
-            ];
-
-        } catch (Exception $ex) {
-            Log::error("Failed to update setting.", [
-                'exception'    => $ex->getMessage(),
-                'request_data' => $request->all(),
-            ]);
-
-            return [
-                "status"  => "error",
-                "message" => __("status-messages.setting.setting.failed"),
             ];
         }
     }

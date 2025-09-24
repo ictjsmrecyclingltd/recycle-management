@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'back_to_system_url' => env('LOG_VIEWER_BACK_TO_SYSTEM', null),
+    'back_to_system_url' => env('LOG_VIEWER_BACK_TO_SYSTEM', env("APP_URL")),
 
     'back_to_system_label' => null, // Displayed by default: "Back to {{ app.name }}"
 
@@ -65,7 +65,7 @@ return [
     |
     */
 
-    'timezone' => null,
+    'timezone' => env("LOG_VIEWER_TIMEZONE",env("APP_TIMEZONE","UTC")),
 
     /*
     |--------------------------------------------------------------------------
@@ -75,7 +75,7 @@ return [
     |
     */
 
-    'datetime_format' =>  env('LOG_VIEWER_DATETIME_FORMAT', 'Y-m-d H:i:s'),
+    'datetime_format' =>  env('LOG_VIEWER_DATETIME_FORMAT', 'd-m-Y H:i:s'),
 
     /*
     |--------------------------------------------------------------------------

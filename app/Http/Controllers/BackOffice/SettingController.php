@@ -20,25 +20,12 @@ class SettingController extends Controller
 
     public function index()
     {
-        $records  = $this->settingService->settings();
         $robotsTxt = $this->settingService->robotsTxtFromRobotsTxtFile();
         $adsTxt    = $this->settingService->adsTxtFromAdsTxtFile();
 
         return Inertia::render('back-office/settings/Index', [
             'robotsTxt' => $robotsTxt,
             'adsTxt'    => $adsTxt,
-            'records'  => $records,
-
-        ]);
-    }
-
-    public function settingEdit($slug)
-    {
-        $record = $this->settingService->setting($slug);
-
-        $viewName = Str::studly($record->name);
-        return Inertia::render("back-office/settings/{$viewName}Edit", [
-            'record' => $record,
         ]);
     }
 
@@ -134,15 +121,6 @@ class SettingController extends Controller
     public function adsTxtSave(Request $request)
     {
         $result = $this->settingService->adsTxtSave($request);
-        return to_route('back-office.settings.index')->with('flash_message', [
-            'message' => $result['message'],
-            'status'  => $result['status'],
-        ]);
-    }
-
-    public function settingSave(string $slug, SettingRequest $request)
-    {
-        $result = $this->settingService->settingSave($slug, $request);
         return to_route('back-office.settings.index')->with('flash_message', [
             'message' => $result['message'],
             'status'  => $result['status'],

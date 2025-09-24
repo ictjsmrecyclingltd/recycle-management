@@ -27,7 +27,7 @@ class MediaResponsiveImageGeneratorJob implements ShouldQueue, ShouldBeUnique
     public function __construct(Media $media)
     {
         $this->media      = $media;
-        $this->fail_limit = env('QUEUE_FAIL_LIMIT', 3);
+        $this->fail_limit = config('queue.fail_limit');
     }
 
     public function progressCooldown(): int
