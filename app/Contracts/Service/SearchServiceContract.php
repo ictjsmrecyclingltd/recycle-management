@@ -16,14 +16,6 @@ interface SearchServiceContract
     public function maritalStatuses(Request $request): array;
     public function activityLogEvents(Request $request): array;
     public function activityLogSubjectTypes(Request $request): array;
-    public function appEnvironments(Request $request): array;
-    public function sessionDrivers(Request $request): array;
-    public function mailMailers(Request $request): array;
-    public function mailEncryptions(Request $request): array;
-    public function dateTimeDateFormats(Request $request): array;
-    public function dateTimeTimeFormats(Request $request): array;
-    public function mediaMediaLibraryMediaDisks(Request $request): array;
-    public function logViewerDatetimeFormats(Request $request): array;
 
     // Non System model methods
     public function users(Request $request): array;

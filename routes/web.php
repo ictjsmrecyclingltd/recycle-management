@@ -52,15 +52,6 @@ Route::prefix('search')->name('search.')->group(function () {
     Route::get('activity-log-events', [SearchController::class, 'activityLogEvents'])->name('activity-log-events');
     Route::get('activity-log-subject-types', [SearchController::class, 'activityLogSubjectTypes'])->name('activity-log-subject-types');
 
-    Route::get('app-environments', [SearchController::class, 'appEnvironments'])->name('app-environments');
-    Route::get('sesion-drivers', [SearchController::class, 'sessionDrivers'])->name('session-drivers');
-    Route::get('mail-mailers', [SearchController::class, 'mailMailers'])->name('mail-mailers');
-    Route::get('mail-encryptions', [SearchController::class, 'mailEncryptions'])->name('mail-encryptions');
-    Route::get('date-time-date-formats', [SearchController::class, 'dateTimeDateFormats'])->name('date-time-date-formats');
-    Route::get('date-time-time-formats', [SearchController::class, 'dateTimeTimeFormats'])->name('date-time-time-formats');
-    Route::get('media-media-library-media-disks', [SearchController::class, 'mediaMediaLibraryMediaDisks'])->name('media-media-library-media-disks');
-    Route::get('log-viewer-date-time-formats', [SearchController::class, 'logViewerDatetimeFormats'])->name('log-viewer-date-time-formats');
-
     // Model || DB
     Route::get('users', [SearchController::class, 'users'])->name('users');
     Route::get('clients', [SearchController::class, 'clients'])->name('clients');
