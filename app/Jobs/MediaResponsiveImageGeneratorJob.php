@@ -65,7 +65,7 @@ class MediaResponsiveImageGeneratorJob implements ShouldQueue, ShouldBeUnique
 
             }
         } catch (Exception $ex) {
-            Log::error('Media reponsive cached job error: ' . $ex->getMessage());
+            //Log::error('Media reponsive cached job error: ' . $ex->getMessage());
         }
     }
 
