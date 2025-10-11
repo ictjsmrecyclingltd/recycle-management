@@ -141,7 +141,7 @@
                                 <BFormGroup label="Upload Thumbnail Image">
                                     <BFormFile v-model="saveForm.upload_thumbnail_image" size="sm" accept="image/*"
                                         :state="saveForm.errors.upload_thumbnail_image ? false : null"
-                                        @change="onUploadImageChange" />
+                                        @change="onUploadThumbnailImageChange" />
                                     <BFormInvalidFeedback>
                                         {{ saveForm.errors.upload_thumbnail_image }}
                                     </BFormInvalidFeedback>
@@ -161,7 +161,7 @@
                             <BCol md="6">
                                 <BFormGroup label="Select form media libery"></BFormGroup>
                                 <SelectMediaFromMediaLibery input-prefix="thumbnail_image" :media-type="'image'"
-                                    :fetch-url="route('search.medias')" @media-selected="onMediaSelected" />
+                                    :fetch-url="route('search.medias')" @media-selected="onThumbnailMediaSelected" />
                                 <BFormInvalidFeedback>
                                     {{ saveForm.errors.media_selected_thumbnail_image_url }}
                                 </BFormInvalidFeedback>
@@ -257,11 +257,11 @@ const previewUploadThumbnailImage = computed(() =>
         : null
 )
 
-function onUploadImageChange() {
+function onUploadThumbnailImageChange() {
     saveForm.media_selected_thumbnail_image_url = null
 }
 
-function onMediaSelected(media) {
+function onThumbnailMediaSelected(media) {
     saveForm.media_selected_thumbnail_image_url = media.url
     saveForm.upload_thumbnail_image = null
 }
