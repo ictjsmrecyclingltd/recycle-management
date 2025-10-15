@@ -39,14 +39,10 @@
                             </BCol>
 
                             <BCol md="4">
-                                <div class="d-flex gap-3">
-                                    <BFormRadio v-model="filterForm.is_active" :value="true">
-                                        Active
-                                    </BFormRadio>
-                                    <BFormRadio v-model="filterForm.is_inactive" :value="true">
-                                        Inactive
-                                    </BFormRadio>
-                                </div>
+                                <VSelectInfinityLoadingApi :form="filterForm" :apiUrl="route('search.record-statuses')"
+                                    :multiple="false" fieldName="status" selectedLabelKey="name"
+                                    selectedValueKey="id" apiLabelKey="name" apiValueKey="id" placeholder="Status"
+                                    selectedItem="" error="" v-if="pageReady" />
                             </BCol>
 
                             <BCol md="12">
@@ -218,8 +214,7 @@ const filterForm = useForm({
     created_by_id: '',
     date: '',
     search: '',
-    is_active: null,
-    is_inactive: null,
+    status: '',
 })
 
 const applyFilter = () => {
@@ -283,8 +278,7 @@ onMounted(async () => {
     filterForm.created_by_id = urlParams.get('created_by_id') || ''
     filterForm.date = urlParams.get('date') || ''
     filterForm.search = urlParams.get('search') || ''
-    filterForm.is_active = urlParams.get('is_active') === 'true' ? true : null
-    filterForm.is_inactive = urlParams.get('is_inactive') === 'true' ? true : null
+    filterForm.status = urlParams.get('status') || ''
 
     if (filterForm.created_by_id) {
         const rCreatedBy = await fetchFromApi(

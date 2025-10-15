@@ -52,6 +52,8 @@ Route::prefix('search')->name('search.')->group(function () {
     Route::get('activity-log-events', [SearchController::class, 'activityLogEvents'])->name('activity-log-events');
     Route::get('activity-log-subject-types', [SearchController::class, 'activityLogSubjectTypes'])->name('activity-log-subject-types');
 
+    Route::get('record-statuses', [SearchController::class, 'recordStatuses'])->name('record-statuses');
+
     // Model || DB
     Route::get('users', [SearchController::class, 'users'])->name('users');
     Route::get('clients', [SearchController::class, 'clients'])->name('clients');

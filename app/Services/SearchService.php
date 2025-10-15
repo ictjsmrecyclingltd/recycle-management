@@ -189,6 +189,30 @@ class SearchService implements SearchServiceContract
         ];
     }
 
+    public function recordStatuses(Request $request): array
+    {
+        $records = SystemHelper::recordStatuses();
+
+        if ($request->filled('search')) {
+            $search  = $request->input('search');
+            $records = $records->filter(fn($row) =>
+                stripos($row->id, $search) !== false || stripos($row->name, $search) !== false
+            );
+        }
+
+        $recordItems = $records->map(fn($row) => [
+            'id'   => $row->id,
+            'name' => $row->name,
+        ]);
+
+        return [
+            'items'        => $recordItems,
+            'total'        => 1,
+            'current_page' => 1,
+            'last_page'    => 1,
+        ];
+    }
+
     // Non System model
     public function users(Request $request): array
     {

@@ -17,6 +17,8 @@ interface SearchServiceContract
     public function activityLogEvents(Request $request): array;
     public function activityLogSubjectTypes(Request $request): array;
 
+    public function recordStatuses(Request $request): array;
+
     // Non System model methods
     public function users(Request $request): array;
     public function medias(Request $request): array;

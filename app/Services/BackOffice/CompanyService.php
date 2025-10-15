@@ -48,12 +48,9 @@ class CompanyService implements CompanyServiceContract
             $perPage = $request->input('per_page', $perPage);
         }
 
-        if ($request->filled("is_active")) {
-            $records = $records->where("is_active", $request->input('is_active') ? true : false);
-        }
-
-        if ($request->filled("is_inactive")) {
-            $records = $records->where("is_active", $request->input('is_inactive') ? false : true);
+        if ($request->filled('status')) {
+            $isActive = Str::lower($request->input('status')) === 'active';
+            $records  = $records->where('is_active', $isActive);
         }
 
         if ($request->filled("created_by_id")) {

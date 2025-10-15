@@ -60,4 +60,12 @@ class SystemHelper {
             (object) ['id' => 'Media', 'name' => 'Media'],
         ]);
     }
+
+    public static function recordStatuses()
+    {
+        return collect([
+            (object) ['id' => 'Active', 'name' => 'Active'],
+            (object) ['id' => 'Inactive', 'name' => 'Inactive'],
+        ]);
+    }
 }

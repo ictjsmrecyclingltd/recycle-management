@@ -7,6 +7,7 @@ use App\Http\Requests\ClientRequest;
 use App\Models\Company;
 use App\Models\User as Client;
 use Exception;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -57,12 +58,14 @@ class ClientService implements ClientServiceContract
             $perPage = $request->input('per_page', $perPage);
         }
 
-        if ($request->filled("is_active") && ($request->input('is_active') == true)) {
-            $records = $records->whereNot("deleted_at");
-        }
-
-        if ($request->filled("is_inactive") && ($request->input('is_inactive') == true)) {
-            $records = $records->whereNotNull("deleted_at");
+        if ($request->filled('status')) {
+            $isActive = Str::lower($request->input('status')) === 'active';
+            if($isActive){
+                $records = $records->where("deleted_at", null);
+            }
+            else{
+                $records = $records->whereNotNull("deleted_at");
+            }
         }
 
         if ($request->filled("created_by_id")) {

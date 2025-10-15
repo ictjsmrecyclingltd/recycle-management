@@ -60,51 +60,9 @@ class SearchController extends Controller
         return response()->json($records);
     }
 
-    public function appEnvironments(Request $request)
+    public function recordStatuses(Request $request)
     {
-        $records = $this->searchService->appEnvironments($request);
-        return response()->json($records);
-    }
-
-    public function sessionDrivers(Request $request)
-    {
-        $records = $this->searchService->sessionDrivers($request);
-        return response()->json($records);
-    }
-
-    public function mailMailers(Request $request)
-    {
-        $records = $this->searchService->mailMailers($request);
-        return response()->json($records);
-    }
-
-    public function mailEncryptions(Request $request)
-    {
-        $records = $this->searchService->mailEncryptions($request);
-        return response()->json($records);
-    }
-
-    public function dateTimeDateFormats(Request $request)
-    {
-        $records = $this->searchService->dateTimeDateFormats($request);
-        return response()->json($records);
-    }
-
-    public function dateTimeTimeFormats(Request $request)
-    {
-        $records = $this->searchService->dateTimeTimeFormats($request);
-        return response()->json($records);
-    }
-
-    public function mediaMediaLibraryMediaDisks(Request $request)
-    {
-        $records = $this->searchService->mediaMediaLibraryMediaDisks($request);
-        return response()->json($records);
-    }
-
-    public function logViewerDatetimeFormats(Request $request)
-    {
-        $records = $this->searchService->logViewerDatetimeFormats($request);
+        $records = $this->searchService->recordStatuses($request);
         return response()->json($records);
     }
 

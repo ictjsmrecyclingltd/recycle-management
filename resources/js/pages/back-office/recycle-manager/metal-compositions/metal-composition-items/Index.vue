@@ -166,7 +166,6 @@ const tableFields = [
     { key: 'weight', label: 'Weight' },
     { key: 'quantity', label: 'Quantity' },
     { key: 'created_at', label: 'Created At' },
-    { key: 'is_active', label: 'Active' },
     { key: 'actions', label: '' },
 ]
 

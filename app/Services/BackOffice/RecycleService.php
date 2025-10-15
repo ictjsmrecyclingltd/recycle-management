@@ -5,6 +5,7 @@ use App\Contracts\Service\BackOffice\RecycleServiceContract;
 use App\Models\MetalComposition;
 use App\Models\MetalCompositionItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 
 class RecycleService implements RecycleServiceContract
@@ -46,12 +47,9 @@ class RecycleService implements RecycleServiceContract
             $perPage = $request->input('per_page', $perPage);
         }
 
-        if ($request->filled("is_active")) {
-            $records = $records->where("is_active", $request->input('is_active') ? true : false);
-        }
-
-        if ($request->filled("is_inactive")) {
-            $records = $records->where("is_active", $request->input('is_inactive') ? false : true);
+        if ($request->filled('status')) {
+            $isActive = Str::lower($request->input('status')) === 'active';
+            $records  = $records->where('is_active', $isActive);
         }
 
         if ($request->filled("date")) {
