@@ -352,11 +352,15 @@ class SearchService implements SearchServiceContract
             'id'              => $record->id,
             'name'            => $record->name,
             'slug'            => $record->slug,
+            'icon'            => $record->icon,
             'caption'         => $record->getCustomProperty('caption'),
             'alt'             => $record->getCustomProperty('alt'),
             'media_type'      => $record->getTypeFromMime(),
             'media_mime_type' => $record->mime_type,
             'url'             => $record->getUrl(),
+            'media_url'       => $record->media_url,
+            'media_srcset'    => $record->media_srcset,
+            'media_srcset'    => $record->media_srcset,
         ]);
 
         return [
