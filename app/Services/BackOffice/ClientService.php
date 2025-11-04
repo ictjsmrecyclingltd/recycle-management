@@ -37,7 +37,7 @@ class ClientService implements ClientServiceContract
         return $company->users()->withTrashed()->where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, Company $company, Client $record): Client
+    public function lazyLoad( Company $company, Client $record): Client
     {
         $record->load([
             'createdBy',

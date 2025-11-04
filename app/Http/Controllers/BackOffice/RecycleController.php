@@ -28,7 +28,7 @@ class RecycleController extends Controller
     public function metalCompositionDetails(Request $request, $slug)
     {
         $record                = $this->recycleService->metalComposition($slug);
-        $record                = $this->recycleService->metalCompositionLazyLoad($request,$record);
+        $record                = $this->recycleService->metalCompositionLazyLoad($record);
         $metalCompositionItems = $this->recycleService->metalCompositionItemSearch($request, $record);
 
         return Inertia::render('back-office/recycles/metal-compositions/Details', [

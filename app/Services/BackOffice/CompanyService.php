@@ -25,7 +25,7 @@ class CompanyService implements CompanyServiceContract
         return Company::where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, Company $record): Company
+    public function lazyLoad( Company $record): Company
     {
         $record->load([
             'users'    => fn($query)    => $query->latest()->take(5),

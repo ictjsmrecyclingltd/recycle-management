@@ -24,7 +24,7 @@ class MetalCompositionService implements MetalCompositionServiceContract
         return MetalComposition::where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, MetalComposition $record): MetalComposition
+    public function lazyLoad( MetalComposition $record): MetalComposition
     {
         $record->load([
             'company'    => fn($query)    => $query->latest()->take(5),

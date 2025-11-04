@@ -10,7 +10,7 @@ interface MetalCompositionItemServiceContract
 {
     public function new (): MetalCompositionItem;
     public function record(MetalComposition $metalComposition, string $slug): MetalCompositionItem;
-    public function lazyLoad(Request $request, MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem;
+    public function lazyLoad( MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem;
     public function search(Request $request, MetalComposition $metalComposition);
     public function save(MetalCompositionItemRequest $request, MetalComposition $metalComposition, MetalCompositionItem $record): array;
     public function delete(MetalComposition $metalComposition, MetalCompositionItem $record): array;

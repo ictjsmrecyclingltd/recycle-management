@@ -27,7 +27,7 @@ class RecycleService implements RecycleServiceContract
         return $record;
     }
 
-    public function metalCompositionLazyLoad(Request $request, MetalComposition $record): MetalComposition
+    public function metalCompositionLazyLoad( MetalComposition $record): MetalComposition
     {
         $record->load([
             'company',
@@ -72,7 +72,7 @@ class RecycleService implements RecycleServiceContract
         return MetalCompositionItem::where("metal_composition_id", $metalComposition->id)->where("slug", $slug)->firstOrFail();
     }
 
-    public function metalCompositionItemLazyLoad(Request $request, MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem
+    public function metalCompositionItemLazyLoad( MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem
     {
         $record->load([
             'metalComposition',

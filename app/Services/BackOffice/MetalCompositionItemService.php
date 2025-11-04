@@ -25,7 +25,7 @@ class MetalCompositionItemService implements MetalCompositionItemServiceContract
         return MetalCompositionItem::where("metal_composition_id", $metalComposition->id)->where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem
+    public function lazyLoad( MetalComposition $metalComposition, MetalCompositionItem $record): MetalCompositionItem
     {
         $record->load([
             'metalComposition',

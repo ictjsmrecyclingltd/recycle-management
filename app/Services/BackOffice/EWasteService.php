@@ -25,7 +25,7 @@ class EWasteService implements EWasteServiceContract
         return EWaste::where("company_id", $company->id)->where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad(Request $request, Company $company, EWaste $record): EWaste
+    public function lazyLoad( Company $company, EWaste $record): EWaste
     {
         $record->load([
             'company',
