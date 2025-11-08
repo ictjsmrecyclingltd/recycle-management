@@ -206,7 +206,7 @@ class Media extends SpatieMedia implements HasMedia
 
     public function generateThumbnailImageHTML(string $conversion = '', string $class = '', array $attributes = []): string
     {
-        $defaultImageUrl = MediaHelper::defaultPlaceholderMedia('Image', '16:9');
+        $defaultImageUrl = MediaHelper::defaultPlaceholderMedia('Image', '16:9', "Media");
 
         $src = $this->hasGeneratedConversion($conversion)
         ? $this->getUrl($conversion)

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Helpers;
 
 use Illuminate\Support\Facades\Auth;
@@ -8,7 +7,7 @@ use Illuminate\Support\Str;
 class MediaHelper
 {
     public const MEDIA_ROLE_DEFAULT           = 'default';
-    public const MEDIA_ROLE_FEATURE_IMAGE    = 'feature_image';
+    public const MEDIA_ROLE_FEATURE_IMAGE     = 'feature_image';
     public const MEDIA_ROLE_PROFILE_IMAGE     = 'profile_image';
     public const MEDIA_ROLE_APP_LOGO_IMAGE    = 'app_logo_image';
     public const MEDIA_ROLE_APP_CPT_IMAGE     = 'app_cpt_image';
@@ -58,8 +57,8 @@ class MediaHelper
         if ((strtolower($mediaType) === "image" && isset($mediaName))) {
             $replacements = ['&' => 'and', "'" => ''];
 
-            $formatedMediaName    = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
-            $mediaFileName    = Str::lower(Str::slug($formatedMediaName));
+            $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
+            $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
 
             $mediaPath = "uploads/icons/app/{$mediaFileName}.png";
 
@@ -113,54 +112,17 @@ class MediaHelper
         return $mediaUrl;
     }
 
-    public static function defaultPlaceholderMedia($mediaType = "Image", $resulation = "1:1")
+    public static function defaultPlaceholderMedia($mediaType = "Image", $resulation = "1:1", $text = null)
     {
-        return self::defaultDemoMedia($mediaType, $resulation);
+        return self::defaultDemoMedia($mediaType, $resulation, $text);
     }
 
-    private static function defaultDemoMedia($mediaType = "File", $resulation = null)
+    private static function defaultDemoMedia($mediaType = "File", $resulation = null, $text = null)
     {
         $mediaUrl = asset('uploads/placeholders/16x9-1280x720.jpg');
-
         switch ($mediaType) {
             case 'Image':
-                switch ($resulation) {
-                    case "16:9":
-                        $mediaUrl = asset('uploads/placeholders/16x9-1280x720.jpg');
-                        break;
-
-                    case "4:3":
-                        $mediaUrl = asset('uploads/placeholders/4x3-400x300.jpg');
-                        break;
-
-                    case "3:4":
-                        $mediaUrl = asset('uploads/placeholders/3x4-300x400.jpg');
-                        break;
-
-                    case "2:3":
-                        $mediaUrl = asset('uploads/placeholders/2x3-400x600.jpg');
-                        break;
-
-                    case "3:2":
-                        $mediaUrl = asset('uploads/placeholders/3x2-600x400.jpg');
-                        break;
-
-                    case "1:1":
-                        $mediaUrl = asset('uploads/placeholders/1x1-512x512.jpg');
-                        break;
-
-                    case "8:1":
-                        $mediaUrl = asset('uploads/placeholders/8x1-728x90.jpg');
-                        break;
-
-                    case "1:1.2":
-                        $mediaUrl = asset('uploads/placeholders/1x1o2-300x250.jpg');
-                        break;
-
-                    default:
-                        $mediaUrl = asset('uploads/placeholders/16x9-400x255.jpg');
-                        break;
-                }
+                $mediaUrl = self::defaultImageOnlineUrl($resulation, null, $text);
                 break;
 
             case 'Video':
@@ -177,5 +139,80 @@ class MediaHelper
         }
 
         return $mediaUrl;
+    }
+
+    private static function defaultImageOnlineUrl($resulation, $text = null)
+    {
+        $imageSize = self::imageWidthHeightByRatio($resulation);
+
+        $imageWidth       = $imageSize["width"];
+        $imageHeight      = $imageSize["height"];
+        $imageBgColor     = "ededed";
+        $imageBgTextColor = "ededed";
+
+        $url = "https://dummyimage.com/{$imageWidth}x{$imageHeight}/{$imageBgColor}/{$imageBgTextColor}";
+
+        if ($text && ! ($text == null)) {
+            $url = $url+"&text={$text}";
+        }
+        return $url;
+    }
+
+    private static function imageWidthHeightByRatio($resulation = "1:1")
+    {
+        $width  = 512;
+        $height = 512;
+
+        switch ($resulation) {
+            case "16:9":
+                $width  = 1280;
+                $height = 7200;
+                break;
+
+            case "4:3":
+                $width  = 400;
+                $height = 300;
+                break;
+
+            case "3:4":
+                $width  = 300;
+                $height = 400;
+                break;
+
+            case "2:3":
+                $width  = 400;
+                $height = 600;
+                break;
+
+            case "3:2":
+                $width  = 600;
+                $height = 400;
+                break;
+
+            case "1:1":
+                $width  = 512;
+                $height = 512;
+                break;
+
+            case "8:1":
+                $width  = 728;
+                $height = 90;
+                break;
+
+            case "1:1.2":
+                $width  = 300;
+                $height = 250;
+                break;
+
+            default:
+                $width  = 400;
+                $height = 255;
+                break;
+        }
+
+        return [
+            "width"  => $width,
+            "height" => $height,
+        ];
     }
 }
