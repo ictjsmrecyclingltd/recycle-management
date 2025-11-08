@@ -27,11 +27,12 @@ class CompanySeeder extends Seeder
 
         Company::factory(155)->create();
 
-        $thumbnailImageUrl = MediaHelper::defaultCompanyMedia("Image", "1:1", "company");
+        $thumbnailImageUrl = MediaHelper::defaultCompanyImage("1:1", "company");
         if ($thumbnailImageUrl) {
             $companies = Company::orderBy("id", "desc")->get();
             foreach ($companies as $company) {
                 $thumbnailImageExtension = pathinfo($thumbnailImageUrl, PATHINFO_EXTENSION);
+                $thumbnailImageExtension = in_array($thumbnailImageExtension, ["png", "jpg", "jpeg"]) ? $thumbnailImageExtension : "png";
                 $thumbnailImageFileName  = MediaHelper::generateMediaName($company->name, $thumbnailImageExtension, 200);
                 $company->addMediaFromUrl($thumbnailImageUrl)
                     ->usingName($company->name)

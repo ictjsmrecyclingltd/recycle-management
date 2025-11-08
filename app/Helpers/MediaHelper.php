@@ -51,109 +51,93 @@ class MediaHelper
         return $cleanUrl;
     }
 
-    public static function defaultAppMedia($mediaType = "Image", $resulation = "1:1", $mediaName = null)
+    public static function defaultAppImage($resulation = "1:1", $mediaName = null)
     {
-        $mediaUrl = self::defaultDemoMedia($mediaType, $resulation) ?? null;
-        if ((strtolower($mediaType) === "image" && isset($mediaName))) {
-            $replacements = ['&' => 'and', "'" => ''];
+        $mediaUrl     = self::defaultDemoImage($resulation, $mediaName) ?? null;
+        $replacements = ['&' => 'and', "'" => ''];
 
-            $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
-            $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
+        $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
+        $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
 
-            $mediaPath = "uploads/icons/app/{$mediaFileName}.png";
+        $mediaPath = "uploads/icons/app/{$mediaFileName}.png";
 
-            $mediaPublicPath = public_path($mediaPath);
+        $mediaPublicPath = public_path($mediaPath);
 
-            if (file_exists($mediaPublicPath)) {
-                $mediaUrl = asset($mediaPath);
-            }
+        if (file_exists($mediaPublicPath)) {
+            $mediaUrl = asset($mediaPath);
         }
 
         return $mediaUrl;
     }
 
-    public static function defaultAuthMedia($mediaType = "Image", $resulation = "1:1", $mediaName = null)
+    public static function defaultAuthImage($resulation = "1:1", $mediaName = null)
     {
-        $mediaUrl = self::defaultDemoMedia($mediaType, $resulation) ?? null;
-        if ((strtolower($mediaType) === "image" && isset($mediaName))) {
-            $replacements = ['&' => 'and', "'" => ''];
+        $mediaUrl          = self::defaultDemoImage($resulation, $mediaName) ?? null;
+        $replacements      = ['&' => 'and', "'" => ''];
+        $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
+        $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
+        $mediaPath         = "uploads/icons/auth/{$mediaFileName}.png";
 
-            $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
-            $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
-            $mediaPath         = "uploads/icons/auth/{$mediaFileName}.png";
+        $mediaPublicPath = public_path($mediaPath);
 
-            $mediaPublicPath = public_path($mediaPath);
-
-            if (file_exists($mediaPublicPath)) {
-                $mediaUrl = asset($mediaPath);
-            }
+        if (file_exists($mediaPublicPath)) {
+            $mediaUrl = asset($mediaPath);
         }
 
         return $mediaUrl;
     }
 
-    public static function defaultCompanyMedia($mediaType = "Image", $resulation = "1:1", $mediaName = null)
+    public static function defaultCompanyImage($resulation = "1:1", $mediaName = null)
     {
-        $mediaUrl = self::defaultDemoMedia($mediaType, $resulation) ?? null;
-        if ((strtolower($mediaType) === "image" && isset($mediaName))) {
-            $replacements = ['&' => 'and', "'" => ''];
+        $mediaUrl     = self::defaultDemoImage($resulation, $mediaName) ?? null;
+        $replacements = ['&' => 'and', "'" => ''];
 
-            $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
-            $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
-            $mediaPath         = "uploads/icons/company/{$mediaFileName}.png";
+        $formatedMediaName = Str::replace(array_keys($replacements), array_values($replacements), $mediaName);
+        $mediaFileName     = Str::lower(Str::slug($formatedMediaName));
+        $mediaPath         = "uploads/icons/company/{$mediaFileName}.png";
 
-            $mediaPublicPath = public_path($mediaPath);
+        $mediaPublicPath = public_path($mediaPath);
 
-            if (file_exists($mediaPublicPath)) {
-                $mediaUrl = asset($mediaPath);
-            }
+        if (file_exists($mediaPublicPath)) {
+            $mediaUrl = asset($mediaPath);
         }
-
         return $mediaUrl;
     }
 
-    public static function defaultPlaceholderMedia($mediaType = "Image", $resulation = "1:1", $text = null)
+    public static function defaultDemoImage($resulation = "1:1", $text = null)
     {
-        return self::defaultDemoMedia($mediaType, $resulation, $text);
+        return self::defaultImageOnlineUrl($resulation, $text);
     }
 
-    private static function defaultDemoMedia($mediaType = "File", $resulation = null, $text = null)
+    public static function defaultDemoFile($fileType = "pdf")
     {
-        $mediaUrl = asset('uploads/placeholders/16x9-1280x720.jpg');
-        switch ($mediaType) {
-            case 'Image':
-                $mediaUrl = self::defaultImageOnlineUrl($resulation, null, $text);
-                break;
+        return asset('uploads/files/pdf.pdf');
+    }
 
-            case 'Video':
-                $mediaUrl = asset('uploads/videos/16x9.mp4');
-                break;
+    public static function defaultDemoAudio($fileType = "mp3")
+    {
+        return asset('uploads/audios/mp3.mp3');
+    }
 
-            case 'Audio':
-                $mediaUrl = asset('uploads/audios/mp3.mp3');
-                break;
-
-            default:
-                $mediaUrl = asset('uploads/files/pdf.pdf');
-                break;
-        }
-
-        return $mediaUrl;
+    public static function defaultDemoVideo($fileType = "mp4")
+    {
+        return asset('uploads/videos/16x9.mp4');
     }
 
     private static function defaultImageOnlineUrl($resulation, $text = null)
     {
+        $url       = asset('uploads/images/16x9-1280x720.jpg');
         $imageSize = self::imageWidthHeightByRatio($resulation);
 
         $imageWidth       = $imageSize["width"];
         $imageHeight      = $imageSize["height"];
         $imageBgColor     = "ededed";
-        $imageBgTextColor = "ededed";
+        $imageBgTextColor = "000000";
 
         $url = "https://dummyimage.com/{$imageWidth}x{$imageHeight}/{$imageBgColor}/{$imageBgTextColor}";
 
         if ($text && ! ($text == null)) {
-            $url = $url+"&text={$text}";
+            $url = "$url&text={$text}";
         }
         return $url;
     }
@@ -166,7 +150,7 @@ class MediaHelper
         switch ($resulation) {
             case "16:9":
                 $width  = 1280;
-                $height = 7200;
+                $height = 720;
                 break;
 
             case "4:3":
