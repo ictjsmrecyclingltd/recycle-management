@@ -1,6 +1,6 @@
 <template>
 
-    <Head :title="`${props.record?.name}` + ' details'" />
+    <Head :title="`${record?.name}` + ' details'" />
     <div class="dynamic-page">
         <BCard>
             <BRow class="g-3">
@@ -39,8 +39,7 @@
                                         </BListGroupItem>
                                         <BListGroupItem>
                                             <strong>File name</strong> :
-                                            {{ (record?.media_type == "Upload") ? (record?.file_name || 'N/A') :
-                                                'N/A' }}
+                                            {{ (record?.media_type == "Upload") ? (record?.file_name || 'N/A') : 'N/A' }}
                                         </BListGroupItem>
                                     </BListGroup>
                                 </div>
@@ -99,8 +98,7 @@
                                                     v-if="record?.generated_conversions && Object.keys(record.generated_conversions).length">
                                                     <BListGroupItem v-for="(value, key) in record.generated_conversions"
                                                         :key="key">
-                                                        <strong>{{ titleFormat(key) }}</strong>: {{ value ? 'Yes' : 'No'
-                                                        }}
+                                                        <strong>{{ titleFormat(key) }}</strong>: {{ value ? 'Yes' : 'No' }}
                                                     </BListGroupItem>
                                                 </template>
                                             </BListGroup>
@@ -146,7 +144,6 @@
                                 </div>
                             </BCol>
 
-
                             <BCol md="12" v-if="record?.media_type == 'Upload'">
                                 <div class="p-2 border border-1 rounded-2 h-100">
                                     <strong>Media</strong> :
@@ -186,7 +183,7 @@
 
                                         <BListGroupItem>
                                             <strong>Created by</strong> :
-                                            {{ record?.updatedBy?.name || 'N/A' }}
+                                            {{ record?.updated_by?.name || 'N/A' }}
                                         </BListGroupItem>
                                     </BListGroup>
                                 </div>
@@ -247,7 +244,7 @@ FontAwesomeLibrary.add(faTrash)
 
 defineOptions({ layout: Layout })
 
-const props = defineProps({
+const { record } = defineProps({
     record: Object,
 })
 
@@ -262,7 +259,7 @@ function handleDelete() {
 
     deleting.value = true
 
-    intertiaJsRoute.delete(route('back-office.medias.delete', { slug: props.media?.slug }), {
+    intertiaJsRoute.delete(route('back-office.medias.delete', { slug: record?.slug }), {
         onFinish: () => {
             deleting.value = false
             showDeleteModal.value = false
@@ -271,8 +268,8 @@ function handleDelete() {
 }
 
 onMounted(async () => {
-    if (props.media?.model_type && props.media?.model_id > 0) {
-        modelData.value = await fetchMediaModel(props.media?.model_type, props.media?.model_id)
+    if (record?.model_type && record?.model_id > 0) {
+        modelData.value = await fetchMediaModel(record?.model_type, record?.model_id)
     }
 
     await nextTick()
@@ -281,7 +278,7 @@ onMounted(async () => {
             detail: [
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Medias', href: route('back-office.medias.index') },
-                { text: `${props.record?.name}` + " details", active: true }
+                { text: `${record?.name}` + " details", active: true }
             ],
         })
     )

@@ -1,9 +1,9 @@
 <template>
 
-    <Head :title="isUpdate ? `${props.record?.name}` + ' edit' : 'E Waste create'" />
+    <Head :title="isUpdate ? `${record?.name}` + ' edit' : 'E Waste create'" />
 
     <div class="dynamic-page">
-        <BCard :header="isUpdate ? `${props.record?.name}` + ' edit' : 'E Waste create'" header-tag="header">
+        <BCard :header="isUpdate ? `${record?.name}` + ' edit' : 'E Waste create'" header-tag="header">
             <BForm @submit.prevent="handleSave" enctype="multipart/form-data" name="saveForm">
                 <BRow class="g-3">
                     <BCol md="6">
@@ -91,21 +91,21 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
+const { record, company } = defineProps({
     record: Object,
-    company: Object
+    company: Object,
 })
 
-const isUpdate = computed(() => !!props.record?.slug)
+const isUpdate = computed(() => !!record?.slug)
 
 const metalConpositionUnit = import.meta.env.VITE_E_WASTES_UNIT
 
 const saveForm = useForm({
-    name: props.record?.name || null,
-    description: props.record?.description || null,
-    is_active: props.record?.is_active ?? true,
-    weight: props.record?.weight || null,
-    lot_number: props.record?.lot_number || null,
+    name: record?.name || null,
+    description: record?.description || null,
+    is_active: record?.is_active ?? true,
+    weight: record?.weight || null,
+    lot_number: record?.lot_number || null,
 })
 
 function validateForm() {
@@ -149,12 +149,12 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.companies.e-wastes.update', { companySlug: props?.company?.slug,slug: props.record?.slug }),
+            route('back-office.recycle-manager.companies.e-wastes.update', { companySlug: company?.slug,slug: record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
     } else {
-        saveForm.post(route('back-office.recycle-manager.companies.e-wastes.save',{companySlug: props?.company?.slug,}), requestConfig)
+        saveForm.post(route('back-office.recycle-manager.companies.e-wastes.save',{companySlug: company?.slug,}), requestConfig)
     }
 }
 
@@ -166,9 +166,9 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
-                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
-                { text: "E Wastes", href: route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: props?.company?.slug }) },
-                { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'E Waste create'), active: true }
+                { text: `${company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: company?.slug }) },
+                { text: "E Wastes", href: route('back-office.recycle-manager.companies.e-wastes.index', { companySlug: company?.slug }) },
+                { text: (isUpdate.value ? `${record?.name}` + " edit" : 'E Waste create'), active: true }
             ],
         })
     )

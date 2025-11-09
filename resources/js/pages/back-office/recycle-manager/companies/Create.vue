@@ -1,9 +1,9 @@
 <template>
 
-    <Head :title="isUpdate ? `${props.record?.name}` + ' edit' : 'Company create'" />
+    <Head :title="isUpdate ? `${record?.name}` + ' edit' : 'Company create'" />
 
     <div class="dynamic-page">
-        <BCard :header="isUpdate ? `${props.record?.name}` + ' edit' : 'Company create'" header-tag="header">
+        <BCard :header="isUpdate ? `${record?.name}` + ' edit' : 'Company create'" header-tag="header">
             <BForm @submit.prevent="handleSave" enctype="multipart/form-data" name="saveForm">
                 <BRow class="g-3">
                     <BCol md="6">
@@ -229,23 +229,25 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({ record: Object })
+const { record } = defineProps({
+    record: Object,
+})
 
-const isUpdate = computed(() => !!props.record?.slug)
+const isUpdate = computed(() => !!record?.slug)
 
 const saveForm = useForm({
-    name: props.record?.name || null,
-    brief: props.record?.brief || null,
-    description: props.record?.description || null,
-    address: props.record?.address || null,
-    email: props.record?.email || null,
-    url: props.record?.url || null,
-    mobile: props.record?.mobile || null,
-    contact_person_name: props.record?.contact_person_name || null,
-    contact_person_designation: props.record?.contact_person_designation || null,
-    contact_person_email: props.record?.contact_person_email || null,
-    contact_person_mobile: props.record?.contact_person_mobile || null,
-    is_active: props.record?.is_active ?? true,
+    name: record?.name || null,
+    brief: record?.brief || null,
+    description: record?.description || null,
+    address: record?.address || null,
+    email: record?.email || null,
+    url: record?.url || null,
+    mobile: record?.mobile || null,
+    contact_person_name: record?.contact_person_name || null,
+    contact_person_designation: record?.contact_person_designation || null,
+    contact_person_email: record?.contact_person_email || null,
+    contact_person_mobile: record?.contact_person_mobile || null,
+    is_active: record?.is_active ?? true,
 
     upload_thumbnail_image: null,
     media_selected_thumbnail_image_url: null,
@@ -307,7 +309,7 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.companies.update', { slug: props.record?.slug }),
+            route('back-office.recycle-manager.companies.update', { slug: record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
@@ -324,7 +326,7 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
-                { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'Company create'), active: true }
+                { text: (isUpdate.value ? `${record?.name}` + " edit" : 'Company create'), active: true }
             ],
         })
     )

@@ -1,10 +1,10 @@
 <template>
 
-    <Head :title="isUpdate ? `${props.record?.uuid}` + ' edit' : 'Metal composition create'" />
+    <Head :title="isUpdate ? `${record?.uuid}` + ' edit' : 'Metal composition create'" />
 
     <div class="dynamic-page">
 
-        <BCard :header="isUpdate ? `${props.record?.uuid}` + ' edit' : 'Metal composition create'" header-tag="header">
+        <BCard :header="isUpdate ? `${record?.uuid}` + ' edit' : 'Metal composition create'" header-tag="header">
             <BRow class="g-3">
                 <BCol md="12">
 
@@ -29,7 +29,7 @@
                                         Company <span class="text-danger">*</span>
                                     </template>
 
-                                    <VSelectInfinityLoadingApi :selectedItem="props.record?.company"
+                                    <VSelectInfinityLoadingApi :selectedItem="record?.company"
                                         fieldName="company_id" :form="saveForm" :apiUrl="route('search.companies')"
                                         :error="saveForm.errors.company_id" selectedLabelKey="name"
                                         selectedValueKey="id" apiLabelKey="name" apiValueKey="id" :multiple="false"
@@ -47,7 +47,7 @@
                                         E waste <span class="text-danger">*</span>
                                     </template>
 
-                                    <VSelectInfinityLoadingApi :selectedItem="props.record?.e_waste"
+                                    <VSelectInfinityLoadingApi :selectedItem="record?.e_waste"
                                         fieldName="e_waste_id" :form="saveForm" :apiUrl="route('search.e-wastes')"
                                         :error="saveForm.errors.e_waste_id" selectedLabelKey="full_name"
                                         selectedValueKey="id" apiLabelKey="full_name" apiValueKey="id" :multiple="false"
@@ -87,7 +87,7 @@
                 <BCol md="12">
                     <div class=" border border-1 p-2">
                         <h5>Metal composition item sync</h5>
-                        <MetalCompositionItemSync :records="props?.metalCompositionItems" :metal-composition="record" />
+                        <MetalCompositionItemSync :records="metalCompositionItems" :metal-composition="record" />
                     </div>
                 </BCol>
             </BRow>
@@ -115,18 +115,18 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
+const { record, metalCompositionItems } = defineProps({
     record: Object,
     metalCompositionItems: Object
 })
 
-const isUpdate = computed(() => !!props.record?.slug)
+const isUpdate = computed(() => !!record?.slug)
 
 const saveForm = useForm({
-    date: props.record?.date ? formatDate(props.record?.date, 'Y-m-d') : null,
-    is_active: props.record?.is_active ?? true,
-    company_id: props.record?.company_id || null,
-    e_waste_id: props.record?.e_waste_id || null,
+    date: record?.date ? formatDate(record?.date, 'Y-m-d') : null,
+    is_active: record?.is_active ?? true,
+    company_id: record?.company_id || null,
+    e_waste_id: record?.e_waste_id || null,
 })
 
 function validateForm() {
@@ -177,7 +177,7 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.metal-compositions.update', { slug: props.record?.slug }),
+            route('back-office.recycle-manager.metal-compositions.update', { slug: record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
@@ -194,7 +194,7 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
-                { text: (isUpdate.value ? `${props.record?.uuid}` + " edit" : 'Metal composition create'), active: true }
+                { text: (isUpdate.value ? `${record?.uuid}` + " edit" : 'Metal composition create'), active: true }
             ],
         })
     )

@@ -49,7 +49,7 @@
 
                 <BCol md="12">
                     <div class="table-container">
-                        <BTable :items="props.records?.data" :fields="tableFields" bordered responsive hover
+                        <BTable :items="records?.data" :fields="tableFields" bordered responsive hover
                             small>
                             <template #cell(sl)="data">
                                 {{ data.index + 1 }}
@@ -112,7 +112,7 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
+const { records } = defineProps({
     records: Object,
 })
 
@@ -126,8 +126,8 @@ const tableFields = [
 ]
 
 const paginationOnly = computed(() => {
-    if (!props.records) return {}
-    const { data, ...rest } = props.records
+    if (!records) return {}
+    const { data, ...rest } = records
     return rest
 })
 

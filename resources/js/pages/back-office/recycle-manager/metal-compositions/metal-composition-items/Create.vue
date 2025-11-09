@@ -90,20 +90,20 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
+const { record, metalComposition } = defineProps({
     record: Object,
     metalComposition: Object
 })
 
 const viteMetalComPositionsUnit = import.meta.env.VITE_METAL_COMPOSITIONS_UNIT;
 
-const isUpdate = computed(() => !!props.record?.slug)
+const isUpdate = computed(() => !!record?.slug)
 
 const saveForm = useForm({
-    weight: props.record?.weight || null,
-    quantity: props.record?.quantity || null,
-    remark: props.record?.remark || null,
-    description: props.record?.description || null,
+    weight: record?.weight || null,
+    quantity: record?.quantity || null,
+    remark: record?.remark || null,
+    description: record?.description || null,
 })
 
 function validateForm() {
@@ -148,12 +148,12 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.metal-compositions.metal-composition-items.update', { metalCompositionSlug: props.metalComposition?.slug, slug: props.record?.slug }),
+            route('back-office.recycle-manager.metal-compositions.metal-composition-items.update', { metalCompositionSlug: metalComposition?.slug, slug: record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
     } else {
-        saveForm.post(route('back-office.recycle-manager.metal-compositions.metal-composition-items.save', { metalCompositionSlug: props.metalComposition?.slug }), requestConfig)
+        saveForm.post(route('back-office.recycle-manager.metal-compositions.metal-composition-items.save', { metalCompositionSlug: metalComposition?.slug }), requestConfig)
     }
 }
 
@@ -165,8 +165,8 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
-                { text: `${props.metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: props.metalComposition?.slug }) },
-                { text: 'Metal composition items', href: route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', { metalCompositionSlug: props.metalComposition?.slug }) },
+                { text: `${metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: metalComposition?.slug }) },
+                { text: 'Metal composition items', href: route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', { metalCompositionSlug: metalComposition?.slug }) },
                 { text: `Item create`, active: true }
             ],
         })

@@ -8,7 +8,7 @@
 
         <BCol md="12">
             <div class="table-container">
-                <BTable :items="props.records?.data" :fields="tableFields" bordered responsive hover small>
+                <BTable :items="records?.data" :fields="tableFields" bordered responsive hover small>
                     <template #cell(sl)="data">
                         {{ data.index + 1 }}
                     </template>
@@ -136,7 +136,7 @@ const deleteProcessing = ref(false)
 const showSaveModal = ref(false)
 const isUpdate = ref(false)
 
-const props = defineProps({
+const { records, metalComposition } = defineProps({
     records: Object,
     metalComposition: Object,
 })
@@ -158,8 +158,8 @@ const tableFields = [
 ]
 
 const paginationOnly = computed(() => {
-    if (!props.records) return {}
-    const { data, ...rest } = props.records
+    if (!records) return {}
+    const { data, ...rest } = records
     return rest
 })
 
@@ -201,7 +201,7 @@ function validateForm() {
 
 function handleDeleteClick(item) {
     if (!item.slug || !item.id) {
-        props.records.data = props.records.data.filter(r => r !== item)
+        records.data = records.data.filter(r => r !== item)
     } else {
         deletingRow.value = item
         showDeleteModal.value = true
@@ -214,7 +214,7 @@ function handleDelete(record) {
     deleteProcessing.value = true
     intertiaJsRoute.delete(
         route('back-office.recycle-manager.metal-compositions.metal-composition-items.sync.delete',
-            { metalCompositionSlug: props?.metalComposition?.slug, slug: record?.slug }),
+            { metalCompositionSlug: metalComposition?.slug, slug: record?.slug }),
         {
             onFinish: () => {
                 showDeleteModal.value = false

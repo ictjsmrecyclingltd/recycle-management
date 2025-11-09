@@ -6,7 +6,7 @@
             <BRow class="g-3">
                 <BCol md="12">
                     <BLink
-                        :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.create', { metalCompositionSlug: props.metalComposition?.slug })"
+                        :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.create', { metalCompositionSlug: metalComposition?.slug })"
                         rel="noopener" class="btn btn-primary">
                         <FontAwesomeIcon icon="plus" class="me-2" /> Create
                     </BLink>
@@ -54,7 +54,7 @@
 
                 <BCol md="12">
                     <div class="table-container">
-                        <BTable :items="props.records?.data" :fields="tableFields" bordered responsive hover small>
+                        <BTable :items="records?.data" :fields="tableFields" bordered responsive hover small>
                             <template #cell(sl)="data">
                                 {{ data.index + 1 }}
                             </template>
@@ -75,14 +75,14 @@
                                 <BDropdown variant="secondary" size="sm" right text="Actions" boundary="document">
                                     <BDropdownItem>
                                         <BButton size="sm" variant="info"
-                                            :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.details', { metalCompositionSlug: props.metalComposition?.slug, slug: data.item.slug })">
+                                            :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.details', { metalCompositionSlug: metalComposition?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="info" class="me-1" /> Details
                                         </BButton>
                                     </BDropdownItem>
 
                                     <BDropdownItem>
                                         <BButton size="sm" variant="primary"
-                                            :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.edit', { metalCompositionSlug: props.metalComposition?.slug, slug: data.item.slug })">
+                                            :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.edit', { metalCompositionSlug: metalComposition?.slug, slug: data.item.slug })">
                                             <FontAwesomeIcon icon="pen" class="me-1" /> Edit
                                         </BButton>
                                     </BDropdownItem>
@@ -155,9 +155,9 @@ const deleteProcessing = ref(false)
 
 const viteMetalComPositionsUnit = import.meta.env.VITE_METAL_COMPOSITIONS_UNIT;
 
-const props = defineProps({
+const { records, metalComposition } = defineProps({
     records: Object,
-    metalComposition: Object,
+    metalComposition: Object
 })
 
 const tableFields = [
@@ -170,8 +170,8 @@ const tableFields = [
 ]
 
 const paginationOnly = computed(() => {
-    if (!props.records) return {}
-    const { data, ...rest } = props.records
+    if (!records) return {}
+    const { data, ...rest } = records
     return rest
 })
 
@@ -218,7 +218,7 @@ const handleDelete = (record) => {
     if (!record || deleteProcessing.value) return
 
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.metal-composition-items.delete', { metalCompositionSlug: props.metalComposition?.slug, slug: record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.metal-composition-items.delete', { metalCompositionSlug: metalComposition?.slug, slug: record?.slug }), {
         onFinish: () => {
             showDeleteModal.value = false
             deletingRow.value = null
@@ -249,7 +249,7 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
-                { text: `${props.metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: props.metalComposition?.slug }) },
+                { text: `${metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: metalComposition?.slug }) },
                 { text: 'Metal composition items', active: true },
             ],
         })

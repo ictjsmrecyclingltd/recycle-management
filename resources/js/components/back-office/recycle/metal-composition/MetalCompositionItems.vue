@@ -33,7 +33,7 @@
 
         <BCol md="12">
             <div class="table-container">
-                <BTable :items="props.records?.data" :fields="tableFields" bordered responsive hover small>
+                <BTable :items="records?.data" :fields="tableFields" bordered responsive hover small>
                     <template #cell(sl)="data">
                         {{ data.index + 1 }}
                     </template>
@@ -72,7 +72,8 @@ defineOptions({ layout: Layout })
 
 const viteMetalComPositionsUnit = import.meta.env.VITE_METAL_COMPOSITIONS_UNIT;
 
-const props = defineProps({
+
+const { records, metalComposition } = defineProps({
     records: Object,
     metalComposition: Object,
 })
@@ -87,8 +88,8 @@ const tableFields = [
 ]
 
 const paginationOnly = computed(() => {
-    if (!props.records) return {}
-    const { data, ...rest } = props.records
+    if (!records) return {}
+    const { data, ...rest } = records
     return rest
 })
 
@@ -101,7 +102,7 @@ const applyFilter = () => {
     if (filterForm.processing) return
 
     const cleanParams = itemListFilterParameters(window.location.search, filterForm.data())
-    intertiaJsRoute.get(route('back-office.recycles.metal-compositions.details.index', { slug: props?.metalComposition?.slug }), cleanParams, {
+    intertiaJsRoute.get(route('back-office.recycles.metal-compositions.details.index', { slug: metalComposition?.slug }), cleanParams, {
         replace: true,
         preserveScroll: true,
         preserveState: true,

@@ -1,9 +1,9 @@
 <template>
 
-    <Head :title="isUpdate ? `${props.record?.name}` + ' edit' : 'Client create'" />
+    <Head :title="isUpdate ? `${record?.name}` + ' edit' : 'Client create'" />
 
     <div class="dynamic-page">
-        <BCard :header="isUpdate ? `${props.record?.name}` + ' edit' : 'Client create'" header-tag="header">
+        <BCard :header="isUpdate ? `${record?.name}` + ' edit' : 'Client create'" header-tag="header">
             <BForm @submit.prevent="handleSave" enctype="multipart/form-data" name="saveForm">
                 <BRow class="g-3">
                     <BCol md="6">
@@ -234,22 +234,22 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
+const { record, company } = defineProps({
     record: Object,
-    company: Object
+    company: Object,
 })
 
-const isUpdate = computed(() => !!props.record?.slug)
+const isUpdate = computed(() => !!record?.slug)
 
 const saveForm = useForm({
-    name: props.record?.name || null,
-    email: props.record?.email || '',
-    gender: props.record?.gender || null,
-    religion: props.record?.religion || null,
-    birth_date: props.record?.birth_date ? formatDate(props.record?.birth_date,'Y-m-d') : null,
-    profession: props.record?.profession || null,
-    marital_status: props.record?.marital_status || null,
-    mobile: props.record?.mobile || null,
+    name: record?.name || null,
+    email: record?.email || '',
+    gender: record?.gender || null,
+    religion: record?.religion || null,
+    birth_date: record?.birth_date ? formatDate(record?.birth_date,'Y-m-d') : null,
+    profession: record?.profession || null,
+    marital_status: record?.marital_status || null,
+    mobile: record?.mobile || null,
     profile_image: null,
 
     password: null,
@@ -336,12 +336,12 @@ function handleSave() {
 
     if (isUpdate.value) {
         intertiaJsRoute.post(
-            route('back-office.recycle-manager.companies.clients.update', { companySlug: props?.company?.slug, slug: props.record?.slug }),
+            route('back-office.recycle-manager.companies.clients.update', { companySlug: company?.slug, slug: record?.slug }),
             { ...saveForm.data(), _method: 'patch' },
             requestConfig
         )
     } else {
-        saveForm.post(route('back-office.recycle-manager.companies.clients.save', { companySlug: props?.company?.slug, }), requestConfig)
+        saveForm.post(route('back-office.recycle-manager.companies.clients.save', { companySlug: company?.slug, }), requestConfig)
     }
 }
 
@@ -353,9 +353,9 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
-                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
-                { text: "Clients", href: route('back-office.recycle-manager.companies.clients.index', { companySlug: props?.company?.slug }) },
-                { text: (isUpdate.value ? `${props.record?.name}` + " edit" : 'Client create'), active: true }
+                { text: `${company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: company?.slug }) },
+                { text: "Clients", href: route('back-office.recycle-manager.companies.clients.index', { companySlug: company?.slug }) },
+                { text: (isUpdate.value ? `${record?.name}` + " edit" : 'Client create'), active: true }
             ],
         })
     )

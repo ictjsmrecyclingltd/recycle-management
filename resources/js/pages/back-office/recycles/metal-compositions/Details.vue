@@ -1,6 +1,6 @@
 <template>
 
-    <Head :title="`${props.record?.uuid}` + ' details'" />
+    <Head :title="`${record?.uuid}` + ' details'" />
     <div class="dynamic-page">
         <BCard>
             <BRow class="g-3">
@@ -58,7 +58,7 @@
                             <BCol md="12">
                                 <BCard>
                                     <h5>Metal composition items</h5>
-                                    <MetalCompositionItems :records="props?.metalCompositionItems" :metal-composition="record" />
+                                    <MetalCompositionItems :records="metalCompositionItems" :metal-composition="record" />
                                 </BCard>
                             </BCol>
                         </BRow>
@@ -83,8 +83,9 @@ defineOptions({ layout: Layout })
 
 const pageReady = inject("pageReady")
 
-const props = defineProps({
-    record: Object,
+
+const { record, metalCompositionItems } = defineProps({
+    records: Object,
     metalCompositionItems: Object
 })
 
@@ -97,7 +98,7 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle' },
                 { text: 'Metal compositions', href: route('back-office.recycles.metal-compositions.index') },
-                { text: `${props.record?.uuid}` + " details", active: true }
+                { text: `${record?.uuid}` + " details", active: true }
             ],
         })
     )

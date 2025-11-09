@@ -1,6 +1,6 @@
 <template>
 
-    <Head :title="`${props.record?.name}` + ' details'" />
+    <Head :title="`${record?.name}` + ' details'" />
     <div class="dynamic-page">
         <BCard>
             <BRow class="g-3">
@@ -101,7 +101,7 @@
                     <BCard>
                         <BButtonGroup>
                             <BButton variant="outline-primary"
-                                :href="route('back-office.recycle-manager.companies.clients.edit', { companySlug: props?.company?.slug, slug: record?.slug })">
+                                :href="route('back-office.recycle-manager.companies.clients.edit', { companySlug: company?.slug, slug: record?.slug })">
                                 <FontAwesomeIcon icon="pen" class="me-2" /> Edit
                             </BButton>
 
@@ -165,14 +165,14 @@ const deleteProcessing = ref(false)
 const activeProcessing = ref(false)
 const inactiveProcessing = ref(false)
 
-const props = defineProps({
+const { record, company } = defineProps({
     record: Object,
-    company: Object
+    company: Object,
 })
 
 const handleDelete = () => {
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.clients.delete', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.companies.clients.delete', { companySlug: company?.slug, slug: record?.slug }), {
         onFinish: () => {
             deleteProcessing.value = false
         }
@@ -181,7 +181,7 @@ const handleDelete = () => {
 
 const handleActive = () => {
     activeProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.clients.active', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.clients.active', { companySlug: company?.slug, slug: record?.slug }), {
         onFinish: () => {
             activeProcessing.value = false
         }
@@ -190,7 +190,7 @@ const handleActive = () => {
 
 const handleInactive = () => {
     inactiveProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.clients.inactive', { companySlug: props?.company?.slug, slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.companies.clients.inactive', { companySlug: company?.slug, slug: record?.slug }), {
         onFinish: () => {
             inactiveProcessing.value = false
         }
@@ -206,9 +206,9 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Companies', href: route('back-office.recycle-manager.companies.index') },
-                { text: `${props?.company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: props?.company?.slug }) },
-                { text: "Clients", href: route('back-office.recycle-manager.companies.clients.index', { companySlug: props?.company?.slug }) },
-                { text: `${props.record?.name}` + " details", active: true }
+                { text: `${company.name}` + " details", href: route('back-office.recycle-manager.companies.details', { slug: company?.slug }) },
+                { text: "Clients", href: route('back-office.recycle-manager.companies.clients.index', { companySlug: company?.slug }) },
+                { text: `${record?.name}` + " details", active: true }
             ],
         })
     )

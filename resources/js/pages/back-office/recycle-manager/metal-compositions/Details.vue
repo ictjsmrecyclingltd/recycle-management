@@ -1,6 +1,6 @@
 <template>
 
-    <Head :title="`${props.record?.uuid}` + ' details'" />
+    <Head :title="`${record?.uuid}` + ' details'" />
     <div class="dynamic-page">
         <BCard>
             <BRow class="g-3">
@@ -30,7 +30,7 @@
                             <BCol md="12">
                                 <BCard>
                                     <h5>Metal composition items</h5>
-                                    <MetalCompositionItems :records="props?.metalCompositionItems" :metal-composition="record" />
+                                    <MetalCompositionItems :records="metalCompositionItems" :metal-composition="record" />
                                 </BCard>
                             </BCol>
                         </BRow>
@@ -154,14 +154,14 @@ const deleteProcessing = ref(false)
 const activeProcessing = ref(false)
 const inactiveProcessing = ref(false)
 
-const props = defineProps({
+const { record, metalCompositionItems } = defineProps({
     record: Object,
     metalCompositionItems: Object
 })
 
 const handleDelete = () => {
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.delete', { slug: props.record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.delete', { slug: record?.slug }), {
         onFinish: () => {
             deleteProcessing.value = false
         }
@@ -170,7 +170,7 @@ const handleDelete = () => {
 
 const handleActive = () => {
     activeProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.active', { slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.active', { slug: record?.slug }), {
         onFinish: () => {
             activeProcessing.value = false
         }
@@ -179,7 +179,7 @@ const handleActive = () => {
 
 const handleInactive = () => {
     inactiveProcessing.value = true
-    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.inactive', { slug: props.record?.slug }), {
+    intertiaJsRoute.patch(route('back-office.recycle-manager.metal-compositions.inactive', { slug: record?.slug }), {
         onFinish: () => {
             inactiveProcessing.value = false
         }
@@ -195,7 +195,7 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
-                { text: `${props.record?.uuid}` + " details", active: true }
+                { text: `${record?.uuid}` + " details", active: true }
             ],
         })
     )

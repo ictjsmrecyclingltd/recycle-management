@@ -84,7 +84,7 @@
                     <BCard>
                         <BButtonGroup>
                             <BButton variant="outline-primary"
-                                :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.edit', { metalCompositionSlug: props.metalComposition?.slug, slug: props.record?.slug })">
+                                :href="route('back-office.recycle-manager.metal-compositions.metal-composition-items.edit', { metalCompositionSlug: metalComposition?.slug, slug: record?.slug })">
                                 <FontAwesomeIcon icon="pen" class="me-2" /> Edit
                             </BButton>
 
@@ -136,14 +136,14 @@ const pageReady = inject("pageReady")
 const showDeleteModal = ref(false)
 const deleteProcessing = ref(false)
 
-const props = defineProps({
+const { record, metalComposition } = defineProps({
     record: Object,
     metalComposition: Object
 })
 
 const handleDelete = () => {
     deleteProcessing.value = true
-    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.metal-composition-items.delete', { slug: props.metalComposition?.slug, slug: props.record?.slug }), {
+    intertiaJsRoute.delete(route('back-office.recycle-manager.metal-compositions.metal-composition-items.delete', { slug: metalComposition?.slug, slug: record?.slug }), {
         onFinish: () => {
             deleteProcessing.value = false
         }
@@ -159,8 +159,8 @@ onMounted(async () => {
                 { text: 'Dashboard', href: route('auth-user.dashboard.index') },
                 { text: 'Recycle manager', href: route('back-office.recycle-manager.index') },
                 { text: 'Metal compositions', href: route('back-office.recycle-manager.metal-compositions.index') },
-                { text: `${props.metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: props.metalComposition?.slug }) },
-                { text: 'Metal composition items', href: route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', { metalCompositionSlug: props.metalComposition?.slug }) },
+                { text: `${metalComposition?.uuid}`, href: route('back-office.recycle-manager.metal-compositions.details', { slug: metalComposition?.slug }) },
+                { text: 'Metal composition items', href: route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', { metalCompositionSlug: metalComposition?.slug }) },
                 { text: `Item` + " details", active: true }
             ],
         })

@@ -95,11 +95,8 @@ import { formatDateTime } from '@/composables/useDateTime'
 
 FontAwesomeLibrary.add(faTrash, faPen, faEye, faEyeSlash)
 
-defineProps({
-    company: {
-        type: Object,
-        required: true,
-    },
+const { company } = defineProps({
+    company: { type: Object, required: true }
 })
 
 const tableFields = [
