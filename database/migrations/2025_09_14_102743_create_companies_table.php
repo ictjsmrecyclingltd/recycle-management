@@ -26,7 +26,7 @@ return new class extends Migration
 
             $table->boolean("is_active")->default(false);
 
-            $table->foreignId('created_by_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('created_by_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

@@ -11,12 +11,12 @@ return new class extends Migration
         Schema::create('metal_composition_items', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique();
-            $table->foreignId('metal_composition_id')->constrained('metal_compositions')->onDelete('cascade');
+            $table->foreignId('metal_composition_id')->constrained('metal_compositions')->cascadeOnDelete();
             $table->text('description')->nullable();
             $table->double('quantity')->default(0);
             $table->double('weight')->default(0);
             $table->text('remark')->nullable();
-            $table->foreignId('created_by_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('created_by_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }

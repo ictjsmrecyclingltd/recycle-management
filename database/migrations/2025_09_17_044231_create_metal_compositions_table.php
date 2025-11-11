@@ -13,11 +13,11 @@ return new class extends Migration
             $table->string('uuid')->unique();
             $table->date('date');
             $table->string('slug')->unique();
-            $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
-            $table->foreignId('e_waste_id')->constrained('e_wastes')->onDelete('cascade');
+            $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
+            $table->foreignId('e_waste_id')->constrained('e_wastes')->cascadeOnDelete();
 
             $table->boolean("is_active")->default(false);
-            $table->foreignId('created_by_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('created_by_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }
