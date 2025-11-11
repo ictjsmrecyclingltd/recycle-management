@@ -51,7 +51,7 @@ class AuthService implements AuthServiceContract
                 ];
             }
 
-            $request->session()->regenerate();
+            session()->regenerate();
 
             return [
                 "status"  => "success",
@@ -110,8 +110,8 @@ class AuthService implements AuthServiceContract
         try {
             if (Auth::check()) {
                 Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
+                session()->invalidate();
+                session()->regenerateToken();
             }
 
             return [
