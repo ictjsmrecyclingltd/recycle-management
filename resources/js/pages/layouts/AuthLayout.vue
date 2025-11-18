@@ -112,34 +112,34 @@
                     <BNav pills vertical>
 
                         <BNavItem :href="route('back-office.recycle-manager.companies.index')"
-                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/companies/*') }">
+                            :link-class="{ active: isCurrentPage('/back-office/recycle-manager/companies/*') }">
                             <FontAwesomeIcon icon="building" class="me-2" /> Companies
                         </BNavItem>
 
                         <BNavItem :href="route('back-office.recycle-manager.metal-compositions.index')"
-                            :link-class="{ active: isCurrentPage('/back-office/recycle-management/metal-compositions/*') }">
+                            :link-class="{ active: isCurrentPage('/back-office/recycle-manager/metal-compositions/*') }">
                             <FontAwesomeIcon icon="recycle" class="me-2" /> Metal compositions
                         </BNavItem>
                     </BNav>
                 </BCollapse>
 
-                <!-- User Management -->
-                <BNavItem role="button" @click.prevent="toggleShowSubMenu('UserManagement')"
+                <!-- User Manager -->
+                <BNavItem role="button" @click.prevent="toggleShowSubMenu('UserManager')"
                     class="d-flex justify-content-between align-items-center" v-if="authUser?.is_administrator">
                     <FontAwesomeIcon icon="users" class="me-2" />
-                    User Management
-                    <FontAwesomeIcon :icon="isSubMenuVisible('UserManagement') ? 'chevron-up' : 'chevron-down'" />
+                    User Manager
+                    <FontAwesomeIcon :icon="isSubMenuVisible('UserManager') ? 'chevron-up' : 'chevron-down'" />
                 </BNavItem>
 
-                <BCollapse :visible="isSubMenuVisible('UserManagement')" class="ms-3" v-if="authUser?.is_administrator">
+                <BCollapse :visible="isSubMenuVisible('UserManager')" class="ms-3" v-if="authUser?.is_administrator">
                     <BNav pills vertical>
                         <BNavItem :href="route('back-office.user-manager.users.index')"
-                            :link-class="{ active: isCurrentPage('/back-office/user-management/users/*') }">
+                            :link-class="{ active: isCurrentPage('/back-office/user-manager/users/*') }">
                             <FontAwesomeIcon icon="user" class="me-2" />
                             Users
                         </BNavItem>
                         <!-- <BNavItem href="#"
-                            :link-class="{ active: isCurrentPage('/back-office/user-management/user-roles/*') }">
+                            :link-class="{ active: isCurrentPage('/back-office/user-manager/user-roles/*') }">
                             <FontAwesomeIcon icon="user-tag" class="me-2" />
                             User Roles
                         </BNavItem> -->
@@ -249,7 +249,7 @@ const flashMessage = computed(() => page.props.flashMessage);
 const searchForm = reactive({ search: "", errors: {} });
 
 const subMenus = ref({
-    UserManagement: false,
+    UserManager: false,
     RecycleManager: false,
 });
 
@@ -263,7 +263,7 @@ function toggleShowSubMenu(key) {
 
 function isSubMenuVisible(key) {
     const routeMap = {
-        UserManagement: '/back-office/user-management/*',
+        UserManager: '/back-office/user-manager/*',
         RecycleManager: '/back-office/recycle-manager/*',
     };
     const inRoute = isCurrentPage(routeMap[key] || '');
