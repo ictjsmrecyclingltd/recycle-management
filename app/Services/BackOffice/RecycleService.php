@@ -1,14 +1,13 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\RecycleServiceContract;
 use App\Models\MetalComposition;
 use App\Models\MetalCompositionItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 
-class RecycleService implements RecycleServiceContract
+class RecycleService
 {
     public function metalComposition($slug): MetalComposition
     {

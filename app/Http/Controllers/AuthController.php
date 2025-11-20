@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Contracts\Service\AuthServiceContract;
+use App\Services\AuthService;
 use App\Http\Requests\AuthUserAccountRequest;
 use App\Http\Requests\AuthUserProfileRequest;
 use App\Http\Requests\ForgotPasswordRequest;
@@ -13,9 +13,9 @@ use Inertia\Inertia;
 
 class AuthController extends Controller
 {
-    protected AuthServiceContract $authService;
+    protected AuthService $authService;
 
-    public function __construct(AuthServiceContract $authService)
+    public function __construct(AuthService $authService)
     {
         $this->middleware('guest')->only(['login', 'register', 'forgotPassword', 'resetPassword']);
         $this->middleware('guest')->only(['loginForm', 'registerForm', 'forgetPasswordForm', 'resetPasswordIndex']);

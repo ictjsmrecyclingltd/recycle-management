@@ -1,7 +1,6 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\MetalCompositionItemServiceContract;
 use App\Http\Requests\MetalCompositionItemRequest;
 use App\Models\MetalComposition;
 use App\Models\MetalCompositionItem;
@@ -13,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class MetalCompositionItemService implements MetalCompositionItemServiceContract
+class MetalCompositionItemService
 {
     public function new (): MetalCompositionItem
     {

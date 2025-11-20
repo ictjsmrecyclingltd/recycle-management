@@ -1,7 +1,6 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\SettingServiceContract;
 use App\Helpers\ArtisanCommandHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -9,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Exception;
 
-class SettingService implements SettingServiceContract
+class SettingService
 {
     public function queueStart(): array
     {

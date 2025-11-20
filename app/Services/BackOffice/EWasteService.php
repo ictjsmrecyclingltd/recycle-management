@@ -2,7 +2,6 @@
 namespace App\Services\BackOffice;
 
 use App\Models\Company;
-use App\Contracts\Service\BackOffice\EWasteServiceContract;
 use App\Http\Requests\EWasteRequest;
 use App\Models\EWaste;
 use Exception;
@@ -13,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class EWasteService implements EWasteServiceContract
+class EWasteService
 {
     public function new (): EWaste
     {

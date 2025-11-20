@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers\BackOffice;
 
-use App\Contracts\Service\BackOffice\ClientServiceContract;
-use App\Contracts\Service\BackOffice\CompanyServiceContract;
-use App\Contracts\Service\BackOffice\EWasteServiceContract;
-use App\Contracts\Service\BackOffice\MetalCompositionItemServiceContract;
-use App\Contracts\Service\BackOffice\MetalCompositionServiceContract;
+use App\Services\BackOffice\ClientService;
+use App\Services\BackOffice\CompanyService;
+use App\Services\BackOffice\EWasteService;
+use App\Services\BackOffice\MetalCompositionItemService;
+use App\Services\BackOffice\MetalCompositionService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Requests\CompanyRequest;
@@ -18,18 +18,18 @@ use Inertia\Inertia;
 
 class RecycleManagerController extends Controller
 {
-    protected CompanyServiceContract $companyService;
-    protected EWasteServiceContract $eWasteService;
-    protected ClientServiceContract $clientService;
-    protected MetalCompositionServiceContract $metalCompositionService;
-    protected MetalCompositionItemServiceContract $metalCompositionItemService;
+    protected CompanyService $companyService;
+    protected EWasteService $eWasteService;
+    protected ClientService $clientService;
+    protected MetalCompositionService $metalCompositionService;
+    protected MetalCompositionItemService $metalCompositionItemService;
 
     public function __construct(
-        CompanyServiceContract $companyService,
-        EWasteServiceContract $eWasteService,
-        ClientServiceContract $clientService,
-        MetalCompositionServiceContract $metalCompositionService,
-        MetalCompositionItemServiceContract $metalCompositionItemService
+        CompanyService $companyService,
+        EWasteService $eWasteService,
+        ClientService $clientService,
+        MetalCompositionService $metalCompositionService,
+        MetalCompositionItemService $metalCompositionItemService
     ) {
         $this->companyService              = $companyService;
         $this->eWasteService               = $eWasteService;

@@ -1,7 +1,6 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\MetalCompositionServiceContract;
 use App\Http\Requests\MetalCompositionRequest;
 use App\Models\MetalComposition;
 use Exception;
@@ -12,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class MetalCompositionService implements MetalCompositionServiceContract
+class MetalCompositionService
 {
     public function new (): MetalComposition
     {

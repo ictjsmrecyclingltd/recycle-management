@@ -1,16 +1,16 @@
 <?php
 namespace App\Http\Controllers\BackOffice;
 
-use App\Contracts\Service\BackOffice\RecycleServiceContract;
+use App\Services\BackOffice\RecycleService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class RecycleController extends Controller
 {
-    protected RecycleServiceContract $recycleService;
+    protected RecycleService $recycleService;
 
-    public function __construct(RecycleServiceContract $recycleService)
+    public function __construct(RecycleService $recycleService)
     {
         $this->recycleService = $recycleService;
         $this->middleware(['auth', 'verified']);

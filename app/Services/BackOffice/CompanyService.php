@@ -1,7 +1,6 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\CompanyServiceContract;
 use App\Helpers\MediaHelper;
 use App\Http\Requests\CompanyRequest;
 use App\Models\Company;
@@ -13,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class CompanyService implements CompanyServiceContract
+class CompanyService
 {
     public function new (): Company
     {

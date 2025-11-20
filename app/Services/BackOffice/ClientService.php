@@ -1,7 +1,6 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Contracts\Service\BackOffice\ClientServiceContract;
 use App\Helpers\MediaHelper;
 use App\Http\Requests\ClientRequest;
 use App\Models\Company;
@@ -15,7 +14,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class ClientService implements ClientServiceContract
+class ClientService
 {
     public function new (): Client
     {
