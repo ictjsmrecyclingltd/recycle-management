@@ -3,18 +3,17 @@ namespace App\Observers;
 
 use App\Models\EWaste;
 use Illuminate\Support\Str;
+use App\Jobs\CleanupEWasteRelationsJob;
 
 class EWasteObserver
 {
-    public function creating(EWaste $record): void
+    public function creating(EWaste $eWaste): void
     {
-        $record->lot_number = $record->lot_number ?? Str::random(10);
+        $eWaste->lot_number = $eWaste->lot_number ?? Str::random(10);
     }
 
-    public function deleting(EWaste $record): void
+    public function deleting(EWaste $eWaste): void
     {
-        if ($record->activities()->count() > 0) {
-            $record->activities()->delete();
-        }
+        CleanupEWasteRelationsJob::dispatchIf($eWaste->id);
     }
 }

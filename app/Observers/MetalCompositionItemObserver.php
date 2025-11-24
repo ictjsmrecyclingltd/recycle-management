@@ -2,13 +2,12 @@
 namespace App\Observers;
 
 use App\Models\MetalCompositionItem;
+use App\Jobs\CleanupMetalCompositionItemRelationsJob;
 
 class MetalCompositionItemObserver
 {
-    public function deleting(MetalCompositionItem $record): void
+    public function deleting(MetalCompositionItem $metalCompositionItem): void
     {
-        if ($record->activities()->count() > 0) {
-            $record->activities()->delete();
-        }
+        CleanupMetalCompositionItemRelationsJob::dispatchIf($metalCompositionItem->id);
     }
 }

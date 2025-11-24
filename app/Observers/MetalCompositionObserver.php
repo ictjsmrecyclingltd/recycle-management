@@ -3,22 +3,17 @@ namespace App\Observers;
 
 use App\Models\MetalComposition;
 use Illuminate\Support\Str;
+use App\Jobs\CleanupMetalCompositionRelationsJob;
 
 class MetalCompositionObserver
 {
-    public function creating(MetalComposition $record): void
+    public function creating(MetalComposition $metalComposition): void
     {
-        $record->uuid = Str::uuid();
+        $metalComposition->uuid = Str::uuid();
     }
 
-    public function deleting(MetalComposition $record): void
+    public function deleting(MetalComposition $metalComposition): void
     {
-        if ($record->activities()->count() > 0) {
-            $record->activities()->delete();
-        }
-
-        if ($record->metalCompositions()->count() > 0) {
-            $record->metalCompositions()->delete();
-        }
+        CleanupMetalCompositionRelationsJob::dispatchIf($metalComposition->id);
     }
 }

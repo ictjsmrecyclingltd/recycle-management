@@ -3,30 +3,17 @@ namespace App\Observers;
 
 use App\Models\Company;
 use Illuminate\Support\Str;
+use App\Jobs\CleanupCompanyRelationsJob;
 
 class CompanyObserver
 {
-    public function creating(Company $record): void
+    public function creating(Company $company): void
     {
-        $record->unique_id = Str::uuid();
+        $company->unique_id = Str::uuid();
     }
 
-    public function deleting(Company $record): void
+    public function deleting(Company $company): void
     {
-        if ($record->activities()->count() > 0) {
-            $record->activities()->delete();
-        }
-
-        if ($record->eWastes()->count() > 0) {
-            $record->eWastes()->delete();
-        }
-
-        if ($record->getMedia($record->media_collection_name)->count() > 0) {
-            $record->clearMediaCollection($record->media_collection_name);
-        }
-
-        if($record->users()->count() > 0){
-            $record->users()->detach();
-        }
+        CleanupCompanyRelationsJob::dispatchIf($company->id);
     }
 }
