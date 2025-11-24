@@ -2,22 +2,12 @@
 namespace App\Observers;
 
 use App\Models\User;
-use Illuminate\Support\Str;
+use App\Jobs\CleanupUserRelationsJob;
 
 class UserObserver
 {
-    public function deleting(User $record): void
+    public function deleting(User $user): void
     {
-        if ($record->activities()->count() > 0) {
-            $record->activities()->delete();
-        }
-
-        if ($record->getMedia($record->media_collection_name)->count() > 0) {
-            $record->clearMediaCollection($record->media_collection_name);
-        }
-
-        if ($record->companies()->count() > 0) {
-            $record->companies()->detach();
-        }
+        CleanupUserRelationsJob::dispatchSync($user->id);
     }
 }
