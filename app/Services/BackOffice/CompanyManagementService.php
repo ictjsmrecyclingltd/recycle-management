@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class CompanyService
+class CompanyManagementService
 {
     public function new (): Company
     {

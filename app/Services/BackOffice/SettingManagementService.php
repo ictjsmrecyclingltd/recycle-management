@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Exception;
 
-class SettingService
+class SettingManagementService
 {
     public function queueStart(): array
     {

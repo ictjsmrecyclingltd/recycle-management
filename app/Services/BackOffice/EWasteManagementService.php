@@ -1,8 +1,9 @@
 <?php
 namespace App\Services\BackOffice;
 
-use App\Http\Requests\MetalCompositionRequest;
-use App\Models\MetalComposition;
+use App\Models\Company;
+use App\Http\Requests\EWasteRequest;
+use App\Models\EWaste;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,23 +12,22 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Facades\LogBatch;
 
-class MetalCompositionService
+class EWasteManagementService
 {
-    public function new (): MetalComposition
+    public function new (): EWaste
     {
-        return new MetalComposition();
+        return new EWaste();
     }
 
-    public function record($slug): MetalComposition
+    public function record(Company $company, $slug): EWaste
     {
-        return MetalComposition::where("slug", $slug)->firstOrFail();
+        return EWaste::where("company_id", $company->id)->where("slug", $slug)->firstOrFail();
     }
 
-    public function lazyLoad( MetalComposition $record): MetalComposition
+    public function lazyLoad( Company $company, EWaste $record): EWaste
     {
         $record->load([
-            'company'    => fn($query)    => $query->latest()->take(5),
-            'eWaste'     => fn($query)     => $query->latest()->take(5),
+            'company',
             'createdBy',
             'activities' => fn($query) => $query->latest()->take(5),
             'activities.causer',
@@ -36,11 +36,11 @@ class MetalCompositionService
         return $record;
     }
 
-    public function search(Request $request)
+    public function search(Request $request, Company $company)
     {
         $perPage = 10;
 
-        $records = MetalComposition::query()->with(['company', "eWaste"]);
+        $records = EWaste::query()->with('company');
         if ($request->filled("per_page")) {
             $perPage = $request->input('per_page', $perPage);
         }
@@ -54,25 +54,25 @@ class MetalCompositionService
             $records = $records->where("created_by_id", $request->input('created_by_id'));
         }
 
-        if ($request->filled("company_id")) {
-            $records = $records->where("company_id", $request->input('company_id'));
-        }
-
-        if ($request->filled("e_waste_id")) {
-            $records = $records->where("e_waste_id", $request->input('e_waste_id'));
-        }
-
         if ($request->filled("date")) {
             $date    = $request->input('date');
             $date    = is_string($date) ? new \DateTime($date) : $date;
-            $records = $records->whereDate("date", '<=', $date);
+            $records = $records->whereDate("created_at", '<=', $date);
         }
-        $records = $records->orderBy("id", "desc")->paginate($perPage)->appends($request->all());
+
+        if ($request->filled("search")) {
+            $records = $records->where('name', 'like', '%' . $request->input('search') . '%')
+                ->orWhere('brief', 'like', '%' . $request->input('search') . '%')
+                ->orWhere('description', 'like', '%' . $request->input('search') . '%')
+                ->orWhere('weight', 'like', '%' . $request->input('search') . '%')
+                ->orWhere('lot_number', 'like', '%' . $request->input('search') . '%');
+        }
+        $records = $records->where('company_id', $company->id)->orderBy("id", "desc")->paginate($perPage)->appends($request->all());
 
         return $records;
     }
 
-    public function save(MetalCompositionRequest $request, MetalComposition $record): array
+    public function save(EWasteRequest $request, Company $company, EWaste $record): array
     {
         DB::beginTransaction();
         try {
@@ -80,13 +80,12 @@ class MetalCompositionService
 
             LogBatch::startBatch();
 
-            $record->uuid       = Str::uuid();
-            $record->date       = $request->input('date', now());
-            $record->company_id = $request->input('company_id');
-            $record->e_waste_id = $request->input('e_waste_id');
-
-            $record->is_active = $request->input("is_active") ? true : false;
-
+            $record->name        = $request->input('name');
+            $record->is_active   = $request->input("is_active") ? true : false;
+            $record->description = $request->input('description');
+            $record->weight      = $request->input('weight', 0);
+            $record->company_id  = $company->id;
+            $record->lot_number  = $request->input('lot_number') ?? Str::random(10);
             if ($isCreate) {
                 $record->created_by_id = $record->created_by_id ?? Auth::id();
             }
@@ -97,25 +96,24 @@ class MetalCompositionService
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal-composition.save.success"),
-                'record'  => $record,
+                "message" => __("status-messages.e_waste.save.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Metal Composition save failed.", [
+            Log::error("E Waste save failed.", [
                 'exception'    => $ex,
                 'request_data' => $request->input(),
             ]);
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal-composition.save.failed"),
+                "message" => __("status-messages.e_waste.save.failed"),
             ];
         }
     }
 
-    public function active(MetalComposition $record): array
+    public function active(Company $company, EWaste $record): array
     {
         DB::beginTransaction();
         try {
@@ -129,24 +127,24 @@ class MetalCompositionService
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal-composition.active.success"),
+                "message" => __("status-messages.e_waste.active.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Metal Composition active failed.", [
+            Log::error("E Waste active failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal-composition.active.failed"),
+                "message" => __("status-messages.e_waste.active.failed"),
             ];
         }
     }
 
-    public function inactive(MetalComposition $record): array
+    public function inactive(Company $company, EWaste $record): array
     {
         DB::beginTransaction();
         try {
@@ -160,24 +158,24 @@ class MetalCompositionService
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal-composition.inactive.success"),
+                "message" => __("status-messages.e_waste.inactive.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Metal Composition inactive failed.", [
+            Log::error("E Waste inactive failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal-composition.inactive.failed"),
+                "message" => __("status-messages.e_waste.inactive.failed"),
             ];
         }
     }
 
-    public function delete(MetalComposition $record): array
+    public function delete(Company $company, EWaste $record): array
     {
         DB::beginTransaction();
         try {
@@ -190,21 +188,20 @@ class MetalCompositionService
 
             return [
                 "status"  => "success",
-                "message" => __("status-messages.metal-composition.delete.success"),
+                "message" => __("status-messages.e_waste.delete.success"),
             ];
         } catch (Exception $ex) {
             DB::rollback();
 
-            Log::error("Metal Composition delete failed.", [
+            Log::error("E Waste delete failed.", [
                 'exception'    => $ex,
                 'request_data' => $record,
             ]);
 
             return [
                 "status"  => "error",
-                "message" => __("status-messages.metal-composition.delete.failed"),
+                "message" => __("status-messages.e_waste.delete.failed"),
             ];
         }
     }
-
 }

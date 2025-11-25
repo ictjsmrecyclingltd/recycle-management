@@ -1,11 +1,11 @@
 <?php
 namespace App\Http\Controllers\BackOffice;
 
-use App\Services\BackOffice\ClientService;
-use App\Services\BackOffice\CompanyService;
-use App\Services\BackOffice\EWasteService;
-use App\Services\BackOffice\MetalCompositionItemService;
-use App\Services\BackOffice\MetalCompositionService;
+use App\Services\BackOffice\ClientManagementService;
+use App\Services\BackOffice\CompanyManagementService;
+use App\Services\BackOffice\EWasteManagementService;
+use App\Services\BackOffice\MetalCompositionItemManagementService;
+use App\Services\BackOffice\MetalCompositionManagementService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientRequest;
 use App\Http\Requests\CompanyRequest;
@@ -18,24 +18,24 @@ use Inertia\Inertia;
 
 class RecycleManagerController extends Controller
 {
-    protected CompanyService $companyService;
-    protected EWasteService $eWasteService;
-    protected ClientService $clientService;
-    protected MetalCompositionService $metalCompositionService;
-    protected MetalCompositionItemService $metalCompositionItemService;
+    protected CompanyManagementService $companyManagementService;
+    protected EWasteManagementService $eWasteManagementService;
+    protected ClientManagementService $clientManagementService;
+    protected MetalCompositionManagementService $metalCompositionManagementService;
+    protected MetalCompositionItemManagementService $metalCompositionItemManagementService;
 
     public function __construct(
-        CompanyService $companyService,
-        EWasteService $eWasteService,
-        ClientService $clientService,
-        MetalCompositionService $metalCompositionService,
-        MetalCompositionItemService $metalCompositionItemService
+        CompanyManagementService $companyManagementService,
+        EWasteManagementService $eWasteManagementService,
+        ClientManagementService $clientManagementService,
+        MetalCompositionManagementService $metalCompositionManagementService,
+        MetalCompositionItemManagementService $metalCompositionItemManagementService
     ) {
-        $this->companyService              = $companyService;
-        $this->eWasteService               = $eWasteService;
-        $this->clientService               = $clientService;
-        $this->metalCompositionService     = $metalCompositionService;
-        $this->metalCompositionItemService = $metalCompositionItemService;
+        $this->companyManagementService              = $companyManagementService;
+        $this->eWasteManagementService               = $eWasteManagementService;
+        $this->clientManagementService               = $clientManagementService;
+        $this->metalCompositionManagementService     = $metalCompositionManagementService;
+        $this->metalCompositionItemManagementService = $metalCompositionItemManagementService;
         $this->middleware(['auth', 'verified', 'administrator.only']);
     }
 
@@ -47,10 +47,10 @@ class RecycleManagerController extends Controller
     // Company
     public function companyIndex(Request $request)
     {
-        $record = $this->companyService->new();
+        $record = $this->companyManagementService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->companyService->search($request);
+        $records = $this->companyManagementService->search($request);
 
         return Inertia::render('back-office/recycle-manager/companies/Index', [
             'records' => $records,
@@ -59,9 +59,9 @@ class RecycleManagerController extends Controller
 
     public function companyDetails(Request $request, $slug)
     {
-        $record = $this->companyService->record($slug);
+        $record = $this->companyManagementService->record($slug);
 
-        $record = $this->companyService->lazyLoad( $record);
+        $record = $this->companyManagementService->lazyLoad( $record);
 
         Gate::authorize('create', $record);
 
@@ -72,7 +72,7 @@ class RecycleManagerController extends Controller
 
     public function companyCreate()
     {
-        $record = $this->companyService->new();
+        $record = $this->companyManagementService->new();
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/Create', [
@@ -82,8 +82,8 @@ class RecycleManagerController extends Controller
 
     public function companyEdit(Request $request, $slug)
     {
-        $record = $this->companyService->record($slug);
-        $record = $this->companyService->lazyLoad( $record);
+        $record = $this->companyManagementService->record($slug);
+        $record = $this->companyManagementService->lazyLoad( $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/Create', [
@@ -93,10 +93,10 @@ class RecycleManagerController extends Controller
 
     public function companySave(CompanyRequest $request)
     {
-        $record = $this->companyService->new();
+        $record = $this->companyManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->companyService->save($request, $record);
+        $result = $this->companyManagementService->save($request, $record);
 
         return to_route('back-office.recycle-manager.companies.index')->with('flash_message', [
             'message' => $result['message'],
@@ -106,10 +106,10 @@ class RecycleManagerController extends Controller
 
     public function companyUpdate(CompanyRequest $request, $slug)
     {
-        $record = $this->companyService->record($slug);
+        $record = $this->companyManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->companyService->save($request, $record);
+        $result = $this->companyManagementService->save($request, $record);
 
         return to_route('back-office.recycle-manager.companies.index')->with('flash_message', [
             'message' => $result['message'],
@@ -119,10 +119,10 @@ class RecycleManagerController extends Controller
 
     public function companyActive($slug)
     {
-        $record = $this->companyService->record($slug);
+        $record = $this->companyManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->companyService->active($record);
+        $result = $this->companyManagementService->active($record);
 
         return to_route('back-office.recycle-manager.companies.index')->with('flash_message', [
             'message' => $result['message'],
@@ -132,10 +132,10 @@ class RecycleManagerController extends Controller
 
     public function companyInactive($slug)
     {
-        $record = $this->companyService->record($slug);
+        $record = $this->companyManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->companyService->inactive($record);
+        $result = $this->companyManagementService->inactive($record);
 
         return to_route('back-office.recycle-manager.companies.index')->with('flash_message', [
             'message' => $result['message'],
@@ -145,10 +145,10 @@ class RecycleManagerController extends Controller
 
     public function companyDelete($slug)
     {
-        $record = $this->companyService->record($slug);
+        $record = $this->companyManagementService->record($slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->companyService->delete($record);
+        $result = $this->companyManagementService->delete($record);
 
         return to_route('back-office.recycle-manager.companies.index')->with('flash_message', [
             'message' => $result['message'],
@@ -159,12 +159,12 @@ class RecycleManagerController extends Controller
     // EWaste
     public function eWasteIndex(Request $request, $companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->eWasteService->new();
+        $record = $this->eWasteManagementService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->eWasteService->search($request, $company);
+        $records = $this->eWasteManagementService->search($request, $company);
 
         return Inertia::render('back-office/recycle-manager/companies/e-wastes/Index', [
             'records' => $records,
@@ -174,11 +174,11 @@ class RecycleManagerController extends Controller
 
     public function eWasteDetails(Request $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->eWasteService->record($company, $slug);
+        $record = $this->eWasteManagementService->record($company, $slug);
 
-        $record = $this->eWasteService->lazyLoad( $company, $record);
+        $record = $this->eWasteManagementService->lazyLoad( $company, $record);
 
         Gate::authorize('create', $record);
 
@@ -190,9 +190,9 @@ class RecycleManagerController extends Controller
 
     public function eWasteCreate($companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->eWasteService->new();
+        $record = $this->eWasteManagementService->new();
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/e-wastes/Create', [
@@ -203,10 +203,10 @@ class RecycleManagerController extends Controller
 
     public function eWasteEdit(Request $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->eWasteService->record($company, $slug);
-        $record = $this->eWasteService->lazyLoad( $company, $record);
+        $record = $this->eWasteManagementService->record($company, $slug);
+        $record = $this->eWasteManagementService->lazyLoad( $company, $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/e-wastes/Create', [
@@ -217,12 +217,12 @@ class RecycleManagerController extends Controller
 
     public function eWasteSave(EWasteRequest $request, $companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->eWasteService->new();
+        $record = $this->eWasteManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->eWasteService->save($request, $company, $record);
+        $result = $this->eWasteManagementService->save($request, $company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -232,11 +232,11 @@ class RecycleManagerController extends Controller
 
     public function eWasteUpdate(EWasteRequest $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->eWasteService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->eWasteManagementService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->eWasteService->save($request, $company, $record);
+        $result = $this->eWasteManagementService->save($request, $company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -246,11 +246,11 @@ class RecycleManagerController extends Controller
 
     public function eWasteActive($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->eWasteService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->eWasteManagementService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->eWasteService->active($company, $record);
+        $result = $this->eWasteManagementService->active($company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -260,11 +260,11 @@ class RecycleManagerController extends Controller
 
     public function eWasteInactive($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->eWasteService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->eWasteManagementService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->eWasteService->inactive($company, $record);
+        $result = $this->eWasteManagementService->inactive($company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -274,11 +274,11 @@ class RecycleManagerController extends Controller
 
     public function eWasteDelete($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->eWasteService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->eWasteManagementService->record($company, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->eWasteService->delete($company, $record);
+        $result = $this->eWasteManagementService->delete($company, $record);
 
         return to_route('back-office.recycle-manager.companies.e-wastes.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -289,12 +289,12 @@ class RecycleManagerController extends Controller
     // Client
     public function clientIndex(Request $request, $companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->clientService->new();
+        $record = $this->clientManagementService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->clientService->search($request, $company);
+        $records = $this->clientManagementService->search($request, $company);
 
         return Inertia::render('back-office/recycle-manager/companies/clients/Index', [
             'records' => $records,
@@ -304,11 +304,11 @@ class RecycleManagerController extends Controller
 
     public function clientDetails(Request $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->clientService->record($company, $slug);
+        $record = $this->clientManagementService->record($company, $slug);
 
-        $record = $this->clientService->lazyLoad( $company, $record);
+        $record = $this->clientManagementService->lazyLoad( $company, $record);
 
         Gate::authorize('create', $record);
 
@@ -320,9 +320,9 @@ class RecycleManagerController extends Controller
 
     public function clientCreate($companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->clientService->new();
+        $record = $this->clientManagementService->new();
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/clients/Create', [
@@ -333,10 +333,10 @@ class RecycleManagerController extends Controller
 
     public function clientEdit(Request $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->clientService->record($company, $slug);
-        $record = $this->clientService->lazyLoad( $company, $record);
+        $record = $this->clientManagementService->record($company, $slug);
+        $record = $this->clientManagementService->lazyLoad( $company, $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/clients/Create', [
@@ -347,12 +347,12 @@ class RecycleManagerController extends Controller
 
     public function clientSave(ClientRequest $request, $companySlug)
     {
-        $company = $this->companyService->record($companySlug);
+        $company = $this->companyManagementService->record($companySlug);
 
-        $record = $this->clientService->new();
+        $record = $this->clientManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->clientService->save($request, $company, $record);
+        $result = $this->clientManagementService->save($request, $company, $record);
 
         return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -362,11 +362,11 @@ class RecycleManagerController extends Controller
 
     public function clientUpdate(ClientRequest $request, $companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->clientManagementService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->clientService->save($request, $company, $record);
+        $result = $this->clientManagementService->save($request, $company, $record);
 
         return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -376,11 +376,11 @@ class RecycleManagerController extends Controller
 
     public function clientActive($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->recordOnlyTrash($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->clientManagementService->recordOnlyTrash($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->clientService->active($company, $record);
+        $result = $this->clientManagementService->active($company, $record);
 
         return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -390,11 +390,11 @@ class RecycleManagerController extends Controller
 
     public function clientInactive($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->record($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->clientManagementService->record($company, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->clientService->inactive($company, $record);
+        $result = $this->clientManagementService->inactive($company, $record);
 
         return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -404,11 +404,11 @@ class RecycleManagerController extends Controller
 
     public function clientDelete($companySlug, $slug)
     {
-        $company = $this->companyService->record($companySlug);
-        $record  = $this->clientService->recordWithTrash($company, $slug);
+        $company = $this->companyManagementService->record($companySlug);
+        $record  = $this->clientManagementService->recordWithTrash($company, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->clientService->delete($company, $record);
+        $result = $this->clientManagementService->delete($company, $record);
 
         return to_route('back-office.recycle-manager.companies.clients.index', ['companySlug' => $company->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -419,10 +419,10 @@ class RecycleManagerController extends Controller
     // MetalComposition
     public function metalCompositionIndex(Request $request)
     {
-        $record = $this->metalCompositionService->new();
+        $record = $this->metalCompositionManagementService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->metalCompositionService->search($request);
+        $records = $this->metalCompositionManagementService->search($request);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Index', [
             'records' => $records,
@@ -431,10 +431,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionDetails(Request $request, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $record = $this->metalCompositionManagementService->record($slug);
 
-        $record                = $this->metalCompositionService->lazyLoad( $record);
-        $metalCompositionItems = $this->metalCompositionItemService->search($request, $record);
+        $record                = $this->metalCompositionManagementService->lazyLoad( $record);
+        $metalCompositionItems = $this->metalCompositionItemManagementService->search($request, $record);
 
         Gate::authorize('create', $record);
 
@@ -446,7 +446,7 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionCreate()
     {
-        $record = $this->metalCompositionService->new();
+        $record = $this->metalCompositionManagementService->new();
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
@@ -457,9 +457,9 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionEdit(Request $request, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
-        $record = $this->metalCompositionService->lazyLoad( $record);
-        $metalCompositionItems = $this->metalCompositionItemService->search($request, $record);
+        $record = $this->metalCompositionManagementService->record($slug);
+        $record = $this->metalCompositionManagementService->lazyLoad( $record);
+        $metalCompositionItems = $this->metalCompositionItemManagementService->search($request, $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Create', [
@@ -470,10 +470,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionSave(MetalCompositionRequest $request)
     {
-        $record = $this->metalCompositionService->new();
+        $record = $this->metalCompositionManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->metalCompositionService->save($request, $record);
+        $result = $this->metalCompositionManagementService->save($request, $record);
 
         if (isset($result["record"]) && ! ($result["record"] == null) && isset(($result["record"]->id))) {
 
@@ -491,10 +491,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionUpdate(metalCompositionRequest $request, $slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $record = $this->metalCompositionManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->save($request, $record);
+        $result = $this->metalCompositionManagementService->save($request, $record);
 
         return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
             'message' => $result['message'],
@@ -504,10 +504,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionActive($slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $record = $this->metalCompositionManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->active($record);
+        $result = $this->metalCompositionManagementService->active($record);
 
         return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
             'message' => $result['message'],
@@ -517,10 +517,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionInactive($slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $record = $this->metalCompositionManagementService->record($slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionService->inactive($record);
+        $result = $this->metalCompositionManagementService->inactive($record);
 
         return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
             'message' => $result['message'],
@@ -530,10 +530,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionDelete($slug)
     {
-        $record = $this->metalCompositionService->record($slug);
+        $record = $this->metalCompositionManagementService->record($slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->metalCompositionService->delete($record);
+        $result = $this->metalCompositionManagementService->delete($record);
 
         return to_route('back-office.recycle-manager.metal-compositions.index')->with('flash_message', [
             'message' => $result['message'],
@@ -544,12 +544,12 @@ class RecycleManagerController extends Controller
     // Metal Composition Item
     public function metalCompositionItemIndex(Request $request, $metalCompositionSlug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->new();
+        $record = $this->metalCompositionItemManagementService->new();
         Gate::authorize('viewAny', $record);
 
-        $records = $this->metalCompositionItemService->search($request, $metalComposition);
+        $records = $this->metalCompositionItemManagementService->search($request, $metalComposition);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/metal-composition-items/Index', [
             'records'          => $records,
@@ -559,11 +559,11 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemDetails(Request $request, $metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->record($metalComposition, $slug);
+        $record = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
 
-        $record = $this->metalCompositionItemService->lazyLoad( $metalComposition, $record);
+        $record = $this->metalCompositionItemManagementService->lazyLoad( $metalComposition, $record);
 
         Gate::authorize('create', $record);
 
@@ -575,9 +575,9 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemCreate($metalCompositionSlug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->new();
+        $record = $this->metalCompositionItemManagementService->new();
         Gate::authorize('create', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/metal-composition-items/Create', [
@@ -588,10 +588,10 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemEdit(Request $request, $metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->record($metalComposition, $slug);
-        $record = $this->metalCompositionItemService->lazyLoad( $metalComposition, $record);
+        $record = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
+        $record = $this->metalCompositionItemManagementService->lazyLoad( $metalComposition, $record);
         Gate::authorize('update', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/metal-composition-items/Create', [
@@ -602,12 +602,12 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemSave(MetalCompositionItemRequest $request, $metalCompositionSlug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->new();
+        $record = $this->metalCompositionItemManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->save($request, $metalComposition, $record);
 
         return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -617,11 +617,11 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemUpdate(MetalCompositionItemRequest $request, $metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->save($request, $metalComposition, $record);
 
         return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -631,11 +631,11 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemDelete($metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->metalCompositionItemService->delete($metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->delete($metalComposition, $record);
 
         return to_route('back-office.recycle-manager.metal-compositions.metal-composition-items.index', ['metalCompositionSlug' => $metalComposition->slug])->with('flash_message', [
             'message' => $result['message'],
@@ -645,12 +645,12 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemSyncSave(MetalCompositionItemRequest $request, $metalCompositionSlug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
 
-        $record = $this->metalCompositionItemService->new();
+        $record = $this->metalCompositionItemManagementService->new();
         Gate::authorize('create', $record);
 
-        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->save($request, $metalComposition, $record);
 
         return back()->with('flash_message', [
             'message' => $result['message'],
@@ -660,11 +660,11 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemSyncUpdate(MetalCompositionItemRequest $request, $metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
         Gate::authorize('update', $record);
 
-        $result = $this->metalCompositionItemService->save($request, $metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->save($request, $metalComposition, $record);
 
         return back()->with('flash_message', [
             'message' => $result['message'],
@@ -674,11 +674,11 @@ class RecycleManagerController extends Controller
 
     public function metalCompositionItemSyncDelete($metalCompositionSlug, $slug)
     {
-        $metalComposition = $this->metalCompositionService->record($metalCompositionSlug);
-        $record           = $this->metalCompositionItemService->record($metalComposition, $slug);
+        $metalComposition = $this->metalCompositionManagementService->record($metalCompositionSlug);
+        $record           = $this->metalCompositionItemManagementService->record($metalComposition, $slug);
         Gate::authorize('delete', $record);
 
-        $result = $this->metalCompositionItemService->delete($metalComposition, $record);
+        $result = $this->metalCompositionItemManagementService->delete($metalComposition, $record);
 
         return back()->with('flash_message', [
             'message' => $result['message'],
