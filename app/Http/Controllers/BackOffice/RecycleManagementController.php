@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class RecycleController extends Controller
+class RecycleManagementController extends Controller
 {
     protected RecycleManagementService $recycleManagementService;
 

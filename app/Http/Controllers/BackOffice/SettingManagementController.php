@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-class SettingController extends Controller
+class SettingManagementController extends Controller
 {
     protected SettingManagementService $settingManagementService;
 
