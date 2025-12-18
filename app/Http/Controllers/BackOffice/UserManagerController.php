@@ -36,7 +36,7 @@ class UserManagerController extends Controller
         ]);
     }
 
-    public function details(Request $request, $slug)
+    public function userDetails(Request $request, $slug)
     {
         $record = $this->userManagementService->record($slug);
         $record = $this->userManagementService->lazyLoad( $record);
