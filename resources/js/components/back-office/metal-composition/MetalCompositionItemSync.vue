@@ -33,7 +33,7 @@
                         </BDropdown>
                     </template>
                 </BTable>
-                <Pagination :pagination="paginationOnly" />
+                <ModelPagination :pagination="paginationOnly" />
             </div>
         </BCol>
     </BRow>
@@ -113,7 +113,7 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
-import Pagination from '@/components/common/model/Pagination.vue'
+import ModelPagination from '@/components/common/model/ModelPagination.vue'
 import TinyMCEEditor from '@/components/common/tinymce/TinyMCEEditor.vue'
 
 import { ref, computed, onMounted, nextTick } from 'vue'

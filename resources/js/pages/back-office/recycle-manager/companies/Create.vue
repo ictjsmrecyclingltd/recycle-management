@@ -210,7 +210,7 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
-import SelectMediaFromMediaLibery from '@/components/back-office/media/SelectFromMediaLibery.vue'
+import SelectMediaFromMediaLibery from '@/components/back-office/media/MediaSelectFromMediaLibery.vue'
 
 import { computed, onMounted, nextTick, inject } from 'vue'
 import { Head, useForm, router as intertiaJsRoute } from '@inertiajs/vue3'

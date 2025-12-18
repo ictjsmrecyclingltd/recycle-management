@@ -15,7 +15,7 @@
 import { computed, inject, ref } from 'vue'
 import Editor from '@tinymce/tinymce-vue'
 import { BFormInput } from 'bootstrap-vue-next'
-import SelectMediaFromMediaLibery from '@/components/back-office/media/SelectFromMediaLibery.vue'
+import SelectMediaFromMediaLibery from '@/components/back-office/media/MediaSelectFromMediaLibery.vue'
 import axios from 'axios'
 
 import 'tinymce/tinymce'

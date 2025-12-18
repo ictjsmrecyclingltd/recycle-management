@@ -132,7 +132,7 @@
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
 import MetalCompositionItems from '@/components/back-office/metal-composition/MetalCompositionItems.vue'
-import RecentActivities from '@/components/back-office/activity-log/RecentModelActivities.vue'
+import RecentActivities from '@/components/back-office/activity-log/ActivityLogRecentModelActivities.vue'
 
 import { ref, computed, onMounted, nextTick, inject } from 'vue'
 import { Head, router as intertiaJsRoute } from '@inertiajs/vue3'

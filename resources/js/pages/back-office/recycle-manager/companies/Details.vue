@@ -112,13 +112,13 @@
 
                 <BCol md="12">
                     <BCard header="Recent e-wastes" header-tag="header">
-                        <RecentEWastes :company="record" />
+                        <CompanyRecentEWastes :company="record" />
                     </BCard>
                 </BCol>
 
                 <BCol md="12">
                     <BCard header="Recent clients" header-tag="header">
-                        <RecentClients :company="record" />
+                        <CompanyRecentClients :company="record" />
                     </BCard>
                 </BCol>
 
@@ -186,9 +186,9 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
-import RecentEWastes from '@/components/back-office/company/RecentEWastes.vue'
-import RecentClients from '@/components/back-office/company/RecentClients.vue'
-import RecentActivities from '@/components/back-office/activity-log/RecentModelActivities.vue'
+import CompanyRecentEWastes from '@/components/back-office/company/CompanyRecentEWastes.vue'
+import CompanyRecentClients from '@/components/back-office/company/CompanyRecentClients.vue'
+import RecentActivities from '@/components/back-office/activity-log/ActivityLogRecentModelActivities.vue'
 
 import { ref, onMounted, nextTick, inject } from 'vue'
 import { Head, router as intertiaJsRoute } from '@inertiajs/vue3'

@@ -24,7 +24,7 @@
                                 'media-item',
                                 { 'border-primary': isSelected(media.id), 'border-2': isSelected(media.id) }
                             ]" @click="toggleMedia(media)">
-                                <Preview :media="media" />
+                                <MediaPreview :media="media" />
                             </BCard>
                         </BCol>
                     </BRow>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import Preview from './Preview.vue'
+import MediaPreview from './MediaPreview.vue'
 import { ref, watch, computed } from 'vue'
 import axios from 'axios'
 import { BModal, BButton, BFormInput, BRow, BCol, BCard, BSpinner } from 'bootstrap-vue-next'

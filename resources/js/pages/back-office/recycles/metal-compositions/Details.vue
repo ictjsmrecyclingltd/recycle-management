@@ -72,7 +72,7 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
-import MetalCompositionItems from '@/components/back-office/recycle/metal-composition/MetalCompositionItems.vue'
+import MetalCompositionItems from '@/components/back-office/recycle/RecycleMetalCompositionItems.vue'
 
 import { onMounted, nextTick, inject } from 'vue'
 import { Head } from '@inertiajs/vue3'

@@ -155,7 +155,7 @@
                                 </BDropdown>
                             </template>
                         </BTable>
-                        <Pagination :pagination="paginationOnly" />
+                        <ModelPagination :pagination="paginationOnly" />
                     </div>
                 </BCol>
             </BRow>
@@ -176,7 +176,7 @@
 
 <script setup>
 import Layout from '@/pages/layouts/AuthLayout.vue'
-import Pagination from '@/components/common/model/Pagination.vue'
+import ModelPagination from '@/components/common/model/ModelPagination.vue'
 import VSelectInfinityLoadingApi from '@/components/common/v-select/VSelectInfinityLoadingApi.vue'
 
 import { ref, computed, onMounted, nextTick, inject } from 'vue'
