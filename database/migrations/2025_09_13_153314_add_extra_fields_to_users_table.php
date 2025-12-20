@@ -32,13 +32,13 @@ return new class extends Migration {
             $table->dropColumn([
                 'is_default',
                 'is_administrator',
-                'is_developer',
+                'is_client',
                 'marital_status',
                 'religion',
                 'gender',
                 'mobile',
                 'profession',
-                'soft_deleted_at',
+
             ]);
             $table->dropForeign(['created_by_id']);
             $table->dropColumn('created_by_id');
