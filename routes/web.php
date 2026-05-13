@@ -71,8 +71,7 @@ Route::prefix('search')->name('search.')->group(function () {
         Route::get('media-model/{model}/{slugOrId}', [SearchController::class, 'mediaModel'])->name('media-model');
     });
 
-    Route::get('user/{slugOrId}', [SearchController::class, 'user'])
-        ->name('user');
+    Route::middleware(['cache.headers:private;max_age=60'])->get('user/{slugOrId}', [SearchController::class, 'user'])->name('user');
 });
 
 Route::middleware('auth')->group(function () {
