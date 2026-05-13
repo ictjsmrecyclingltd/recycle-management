@@ -9,18 +9,18 @@ class EWasteSeeder extends Seeder
 {
     public function run(): void
     {
-        if (env("DB_CONNECTION") === 'sqlite') {
+        if (config('database.default') === 'sqlite') {
             EWaste::query()->delete();
             DB::statement("DELETE FROM sqlite_sequence WHERE name='e_wastes'");
         }
 
-        if (env("DB_CONNECTION") === 'mysql') {
+        if (config('database.default') === 'mysql') {
             DB::statement('SET FOREIGN_KEY_CHECKS=0;');
             EWaste::truncate();
             DB::statement('SET FOREIGN_KEY_CHECKS=1;');
         }
 
-        if (in_array(env("DB_CONNECTION"), ['pgsql', 'sqlsrv'])) {
+        if (in_array(config('database.default'), ['pgsql', 'sqlsrv'])) {
             EWaste::truncate();
         }
 

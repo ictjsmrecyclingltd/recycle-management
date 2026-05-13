@@ -10,18 +10,18 @@ class MetalCompositionItemSeeder extends Seeder
 {
     public function run(): void
     {
-        if (env("DB_CONNECTION") === 'sqlite') {
+        if (config('database.default') === 'sqlite') {
             MetalCompositionItem::query()->delete();
             DB::statement("DELETE FROM sqlite_sequence WHERE name='metal_composition_items'");
         }
 
-        if (env("DB_CONNECTION") === 'mysql') {
+        if (config('database.default') === 'mysql') {
             DB::statement('SET FOREIGN_KEY_CHECKS=0;');
             MetalCompositionItem::truncate();
             DB::statement('SET FOREIGN_KEY_CHECKS=1;');
         }
 
-        if (in_array(env("DB_CONNECTION"), ['pgsql', 'sqlsrv'])) {
+        if (in_array(config('database.default'), ['pgsql', 'sqlsrv'])) {
             MetalCompositionItem::truncate();
         }
 
