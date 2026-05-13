@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Services\SearchService;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
 class SearchController extends Controller
 {
@@ -14,134 +15,103 @@ class SearchController extends Controller
         $this->middleware(['auth', 'verified'])->only(['user']);
     }
 
-    // ─────────────────────────────────────────────
-    // Static System Options
-    // ─────────────────────────────────────────────
-
-    public function genders(Request $request)
+    public function genders(Request $request): JsonResponse
     {
-        $records = $this->searchService->genders($request);
-        return response()->json($records);
+        return response()->json($this->searchService->genders($request));
     }
 
-    public function perPages(Request $request)
+    public function perPages(Request $request): JsonResponse
     {
-        $records = $this->searchService->perPages($request);
-        return response()->json($records);
+        return response()->json($this->searchService->perPages($request));
     }
 
-    public function religions(Request $request)
+    public function religions(Request $request): JsonResponse
     {
-        $records = $this->searchService->religions($request);
-        return response()->json($records);
+        return response()->json($this->searchService->religions($request));
     }
 
-    public function maritalStatuses(Request $request)
+    public function maritalStatuses(Request $request): JsonResponse
     {
-        $records = $this->searchService->maritalStatuses($request);
-        return response()->json($records);
+        return response()->json($this->searchService->maritalStatuses($request));
     }
 
-    public function activityLogEvents(Request $request)
+    public function activityLogEvents(Request $request): JsonResponse
     {
-        $records = $this->searchService->activityLogEvents($request);
-        return response()->json($records);
+        return response()->json($this->searchService->activityLogEvents($request));
     }
 
-    public function activityLogSubjectTypes(Request $request)
+    public function activityLogSubjectTypes(Request $request): JsonResponse
     {
-        $records = $this->searchService->activityLogSubjectTypes($request);
-        return response()->json($records);
+        return response()->json($this->searchService->activityLogSubjectTypes($request));
     }
 
-    public function mediaRoles(Request $request)
+    public function mediaRoles(Request $request): JsonResponse
     {
-        $records = $this->searchService->mediaRoles($request);
-        return response()->json($records);
+        return response()->json($this->searchService->mediaRoles($request));
     }
 
-    public function recordStatuses(Request $request)
+    public function recordStatuses(Request $request): JsonResponse
     {
-        $records = $this->searchService->recordStatuses($request);
-        return response()->json($records);
+        return response()->json($this->searchService->recordStatuses($request));
     }
 
-    // ─────────────────────────────────────────────
-    // Dynamic Models
-    // ─────────────────────────────────────────────
-
-    public function users(Request $request)
+    public function users(Request $request): JsonResponse
     {
-        $records = $this->searchService->users($request);
-        return response()->json($records);
+        return response()->json($this->searchService->users($request));
     }
 
-    public function clients(Request $request)
+    public function clients(Request $request): JsonResponse
     {
-        $records = $this->searchService->clients($request);
-        return response()->json($records);
+        return response()->json($this->searchService->clients($request));
     }
 
-    public function companies(Request $request)
+    public function companies(Request $request): JsonResponse
     {
-        $records = $this->searchService->companies($request);
-        return response()->json($records);
+        return response()->json($this->searchService->companies($request));
     }
 
-    public function eWastes(Request $request)
+    public function eWastes(Request $request): JsonResponse
     {
-        $records = $this->searchService->eWastes($request);
-        return response()->json($records);
+        return response()->json($this->searchService->eWastes($request));
     }
 
-    public function medias(Request $request)
+    public function medias(Request $request): JsonResponse
     {
-        $records = $this->searchService->medias($request);
-        return response()->json($records);
+        return response()->json($this->searchService->medias($request));
     }
 
-    public function mediaModels(Request $request)
+    public function mediaModels(Request $request): JsonResponse
     {
-        $records = $this->searchService->mediaModels($request);
-        return response()->json($records);
+        return response()->json($this->searchService->mediaModels($request));
     }
 
-    public function mediaCollections(Request $request)
+    public function mediaCollections(Request $request): JsonResponse
     {
-        $records = $this->searchService->mediaCollections($request);
-        return response()->json($records);
+        return response()->json($this->searchService->mediaCollections($request));
     }
 
-    // ─────────────────────────────────────────────
-    //
-    // ─────────────────────────────────────────────
-    public function user($slugOrId)
+    public function user(string|int $slugOrId): JsonResponse
     {
-        $record = $this->searchService->user($slugOrId);
-        return response()->json($record);
+        return response()->json($this->searchService->user($slugOrId));
     }
 
-    public function client($slugOrId)
+    public function client(string|int $slugOrId): JsonResponse
     {
-        $record = $this->searchService->client($slugOrId);
-        return response()->json($record);
+        return response()->json($this->searchService->client($slugOrId));
     }
 
-    public function company($slugOrId)
+    public function company(string|int $slugOrId): JsonResponse
     {
-        $record = $this->searchService->company($slugOrId);
-        return response()->json($record);
+        return response()->json($this->searchService->company($slugOrId));
     }
 
-    public function eWaste($slugOrId)
+    public function eWaste(string|int $slugOrId): JsonResponse
     {
-        $record = $this->searchService->eWaste($slugOrId);
-        return response()->json($record);
+        return response()->json($this->searchService->eWaste($slugOrId));
     }
 
-    public function mediaModel($model, $slugOrId)
+    public function mediaModel(string $model, string|int $slugOrId): JsonResponse
     {
-        $record = $this->searchService->mediaModel($model, $slugOrId);
-        return response()->json($record);
+        return response()->json($this->searchService->mediaModel($model, $slugOrId));
     }
 }

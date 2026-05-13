@@ -42,33 +42,37 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::prefix('search')->name('search.')->group(function () {
-    // System
-    Route::get('per-pages', [SearchController::class, 'perPages'])->name('per-pages');
-    Route::get('genders', [SearchController::class, 'genders'])->name('genders');
-    Route::get('religions', [SearchController::class, 'religions'])->name('religions');
-    Route::get('marital-statuses', [SearchController::class, 'maritalStatuses'])->name('marital-statuses');
-    Route::get('media-roles', [SearchController::class, 'mediaRoles'])->name('media-roles');
+    Route::middleware('cache.headers:public;max_age=3600')->group(function () {
+        Route::get('per-pages', [SearchController::class, 'perPages'])->name('per-pages');
+        Route::get('genders', [SearchController::class, 'genders'])->name('genders');
+        Route::get('religions', [SearchController::class, 'religions'])->name('religions');
+        Route::get('marital-statuses', [SearchController::class, 'maritalStatuses'])->name('marital-statuses');
+        Route::get('media-roles', [SearchController::class, 'mediaRoles'])->name('media-roles');
 
-    Route::get('activity-log-events', [SearchController::class, 'activityLogEvents'])->name('activity-log-events');
-    Route::get('activity-log-subject-types', [SearchController::class, 'activityLogSubjectTypes'])->name('activity-log-subject-types');
+        Route::get('activity-log-events', [SearchController::class, 'activityLogEvents'])->name('activity-log-events');
+        Route::get('activity-log-subject-types', [SearchController::class, 'activityLogSubjectTypes'])->name('activity-log-subject-types');
 
-    Route::get('record-statuses', [SearchController::class, 'recordStatuses'])->name('record-statuses');
+        Route::get('record-statuses', [SearchController::class, 'recordStatuses'])->name('record-statuses');
 
-    // Model || DB
-    Route::get('users', [SearchController::class, 'users'])->name('users');
-    Route::get('clients', [SearchController::class, 'clients'])->name('clients');
-    Route::get('companies', [SearchController::class, 'companies'])->name('companies');
-    Route::get('e-wastes', [SearchController::class, 'eWastes'])->name('e-wastes');
-    Route::get('medias', [SearchController::class, 'medias'])->name('medias');
+        Route::get('media-models', [SearchController::class, 'mediaModels'])->name('media-models');
+        Route::get('media-collections', [SearchController::class, 'mediaCollections'])->name('media-collections');
+    });
 
-    Route::get('media-models', [SearchController::class, 'mediaModels'])->name('media-models');
-    Route::get('media-collections', [SearchController::class, 'mediaCollections'])->name('media-collections');
+    Route::middleware('cache.headers:public;max_age=60')->group(function () {
+        Route::get('users', [SearchController::class, 'users'])->name('users');
+        Route::get('clients', [SearchController::class, 'clients'])->name('clients');
+        Route::get('companies', [SearchController::class, 'companies'])->name('companies');
+        Route::get('e-wastes', [SearchController::class, 'eWastes'])->name('e-wastes');
+        Route::get('medias', [SearchController::class, 'medias'])->name('medias');
 
-    //
-    Route::get('user/{slugOrId}', [SearchController::class, 'user'])->name('user');
-    Route::get('client/{slugOrId}', [SearchController::class, 'client'])->name('client');
-    Route::get('company/{slugOrId}', [SearchController::class, 'company'])->name('company');
-    Route::get('media-model/{model}/{slugOrId}', [SearchController::class, 'mediaModel'])->name('media-model');
+        Route::get('client/{slugOrId}', [SearchController::class, 'client'])->name('client');
+        Route::get('company/{slugOrId}', [SearchController::class, 'company'])->name('company');
+        Route::get('e-waste/{slugOrId}', [SearchController::class, 'eWaste'])->name('e-waste');
+        Route::get('media-model/{model}/{slugOrId}', [SearchController::class, 'mediaModel'])->name('media-model');
+    });
+
+    Route::get('user/{slugOrId}', [SearchController::class, 'user'])
+        ->name('user');
 });
 
 Route::middleware('auth')->group(function () {
