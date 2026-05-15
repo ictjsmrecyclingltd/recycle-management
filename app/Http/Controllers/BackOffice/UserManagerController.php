@@ -41,7 +41,7 @@ class UserManagerController extends Controller
         $record = $this->userManagementService->record($slug);
         $record = $this->userManagementService->lazyLoad( $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/user-manager/users/Details', [
             'record' => $record,

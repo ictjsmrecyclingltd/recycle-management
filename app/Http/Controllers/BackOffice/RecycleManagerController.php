@@ -63,7 +63,7 @@ class RecycleManagerController extends Controller
 
         $record = $this->companyManagementService->lazyLoad( $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/Details', [
             'record' => $record,
@@ -180,7 +180,7 @@ class RecycleManagerController extends Controller
 
         $record = $this->eWasteManagementService->lazyLoad( $company, $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/e-wastes/Details', [
             'record'  => $record,
@@ -310,7 +310,7 @@ class RecycleManagerController extends Controller
 
         $record = $this->clientManagementService->lazyLoad( $company, $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/recycle-manager/companies/clients/Details', [
             'record'  => $record,
@@ -436,7 +436,7 @@ class RecycleManagerController extends Controller
         $record                = $this->metalCompositionManagementService->lazyLoad( $record);
         $metalCompositionItems = $this->metalCompositionItemManagementService->search($request, $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/Details', [
             'record'                => $record,
@@ -565,7 +565,7 @@ class RecycleManagerController extends Controller
 
         $record = $this->metalCompositionItemManagementService->lazyLoad( $metalComposition, $record);
 
-        Gate::authorize('create', $record);
+        Gate::authorize('view', $record);
 
         return Inertia::render('back-office/recycle-manager/metal-compositions/metal-composition-items/Details', [
             'record'           => $record,
